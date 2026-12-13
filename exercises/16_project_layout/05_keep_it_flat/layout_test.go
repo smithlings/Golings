@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/smiduweorc/golings/internal/gotool"
+	"github.com/smithlings/golings/internal/gotool"
 )
 
 const project = "testdata/project"

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/smiduweorc/golings/internal/gotool"
+	"github.com/smithlings/golings/internal/gotool"
 )
 
 const shop = "testdata/shop"

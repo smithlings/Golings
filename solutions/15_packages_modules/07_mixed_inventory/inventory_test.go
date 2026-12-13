@@ -3,7 +3,7 @@ package inventory
 import (
 	"testing"
 
-	"github.com/smiduweorc/golings/internal/gotool"
+	"github.com/smithlings/golings/internal/gotool"
 )
 
 const inventory = "testdata/inventory"

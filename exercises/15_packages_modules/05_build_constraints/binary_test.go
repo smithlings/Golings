@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/smiduweorc/golings/internal/gotool"
+	"github.com/smithlings/golings/internal/gotool"
 )
 
 func TestBinaryName(t *testing.T) {

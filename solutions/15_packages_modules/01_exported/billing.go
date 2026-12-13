@@ -14,7 +14,7 @@
 //     Line type's fields and the Total function. Leave taxRate private.
 package billing
 
-import "github.com/smiduweorc/golings/solutions/15_packages_modules/01_exported/invoice"
+import "github.com/smithlings/golings/solutions/15_packages_modules/01_exported/invoice"
 
 // Due returns what a customer owes for an order of coffee and pastries.
 func Due() int {

@@ -1,4 +1,4 @@
-module github.com/smiduweorc/golings
+module github.com/smithlings/golings
 
 go 1.27
 

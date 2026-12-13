@@ -16,7 +16,7 @@ a project.
 ## Usage
 
 ```
-git clone https://github.com/smiduweorc/golings && cd golings
+git clone https://github.com/smithlings/golings && cd golings
 go run ./cmd/golings watch
 ```
 

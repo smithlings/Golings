@@ -19,7 +19,7 @@
 //  3. Update the import and the calls below.
 package receipt
 
-import "github.com/smiduweorc/golings/exercises/15_packages_modules/02_package_naming/utils"
+import "github.com/smithlings/golings/exercises/15_packages_modules/02_package_naming/utils"
 
 // Line renders one receipt line, normalising the price the customer typed.
 func Line(item, price string) (string, error) {

@@ -1,0 +1,21 @@
+// A sub-slice like packet[:4] is a window onto the same array. Writing
+// through it changes the original. To hand out an independent copy, clone:
+//
+//	own := slices.Clone(s) // new array, same elements
+//
+// The older built-in copy(dst, src) copies min(len(dst), len(src))
+// elements. Copying into a nil or empty dst copies nothing, and that is
+// the bug in this exercise.
+//
+// TODO:
+//  1. Run the test: Header returns nothing.
+//  2. Replace the copy call with slices.Clone so Header returns its own
+//     copy of the first four bytes.
+package clone
+
+import "slices"
+
+// Header returns a copy of the first four bytes of packet.
+func Header(packet []byte) []byte {
+	return slices.Clone(packet[:4])
+}

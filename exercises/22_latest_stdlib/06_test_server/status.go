@@ -1,0 +1,37 @@
+// I AM NOT DONE
+
+// Go 1.27 added httptest.NewTestServer. It serves a handler over an
+// in-memory network, closes itself when the test ends, and fails the test
+// if the handler panics. The server is reachable only through srv.Client(),
+// and requests sent with that client reach it whatever host the URL names.
+//
+//	srv := httptest.NewTestServer(t, handler)
+//	resp, err := srv.Client().Get("http://status.example.com/healthz")
+//
+// That only works if the code under test sends requests through the client
+// it is given. Code that calls http.Get always uses http.DefaultClient, so
+// neither a test nor a caller who needs a timeout or a proxy can swap in
+// another client.
+//
+// TODO:
+//  1. Make Healthy send its request through client.
+package status
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+)
+
+// Healthy reports whether GET baseURL+"/healthz" answers 200 OK.
+func Healthy(ctx context.Context, client *http.Client, baseURL string) error {
+	resp, err := http.Get(baseURL + "/healthz")
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("healthz: status %d", resp.StatusCode)
+	}
+	return nil
+}

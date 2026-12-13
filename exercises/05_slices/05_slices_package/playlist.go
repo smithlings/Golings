@@ -1,0 +1,30 @@
+// I AM NOT DONE
+
+// The slices package (Go 1.21) has functions for the searches and edits
+// that used to be hand-written loops:
+//
+//	slices.Contains(s, v)      // bool
+//	slices.Index(s, v)         // position, or -1
+//	s = slices.Insert(s, i, v) // v now at position i
+//	s = slices.Delete(s, i, j) // removes s[i:j]
+//
+// Insert and Delete return the new slice: always assign the result.
+//
+// TODO: implement the three functions with the slices package, no loops.
+//  1. Has reports whether song is in the playlist.
+//  2. AddAfter puts song right after the first occurrence of after,
+//     or at the end if after is missing.
+//  3. Remove deletes the first occurrence of song, if any.
+package playlist
+
+func Has(list []string, song string) bool {
+	return false
+}
+
+func AddAfter(list []string, after, song string) []string {
+	return list
+}
+
+func Remove(list []string, song string) []string {
+	return list
+}

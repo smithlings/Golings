@@ -1,0 +1,14 @@
+# YAML cannot be indented with tabs, so this file uses spaces.
+pre-commit:
+  commands:
+    gofmt:
+      glob: "*.go"
+      run: test -z "$(gofmt -l {staged_files})"
+    vet:
+      glob: "{cmd,solutions}/**/*.go"
+      run: go vet ./cmd/... ./solutions/...
+
+commit-msg:
+  commands:
+    conventional:
+      run: head -n1 {1} | grep -qE '^(feat|fix|docs|chore|refactor|test|ci)(\([a-z0-9_-]+\))?!?: [a-z]'

@@ -1,0 +1,31 @@
+// Go passes every argument by value: the function gets a copy. To let a
+// function change the caller's variable, pass a pointer to it. &x takes
+// the address of x, and *p reads or writes the value p points at.
+//
+//	func Double(n *int) { *n *= 2 } // writes through the pointer
+//	x := 4
+//	Double(&x)                      // x is now 8
+//
+// Assigning to the pointer itself (p = ...) only changes the local copy
+// of the address, never the caller's variable.
+//
+// TODO:
+//  1. Deposit changes a copy of the account. Make it take *Account so the
+//     test's Deposit(&acct, 500) updates acct. (Fields are reached the
+//     same way through a pointer: a.Balance.)
+//  2. Reset is meant to zero the caller's counter, but it repoints its own
+//     copy of the pointer. Make it write through the pointer instead.
+package account
+
+type Account struct {
+	Owner   string
+	Balance int // cents
+}
+
+func Deposit(a *Account, cents int) {
+	a.Balance += cents
+}
+
+func Reset(counter *int) {
+	*counter = 0
+}

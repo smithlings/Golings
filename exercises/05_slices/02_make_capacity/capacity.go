@@ -1,0 +1,26 @@
+// I AM NOT DONE
+
+// A slice has a length (elements you can read) and a capacity (room in the
+// backing array before append must reallocate). make sets both:
+//
+//	ids := make([]int, 3)     // len 3, cap 3: [0 0 0]
+//	ids = make([]int, 0, 3)   // len 0, cap 3: [], ready for 3 appends
+//
+// When you know the final size, allocate once, and pick the form that
+// matches how you fill the slice. make([]T, n) followed by append gives you
+// n zeros and then your values.
+//
+// TODO:
+//  1. Run the test and look at the extra zeros.
+//  2. Fix the make call so Squares returns exactly n values and never
+//     reallocates (its capacity is n).
+package capacity
+
+// Squares returns 1, 4, 9, ..., n*n.
+func Squares(n int) []int {
+	out := make([]int, n)
+	for i := range n {
+		out = append(out, (i+1)*(i+1))
+	}
+	return out
+}

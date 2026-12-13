@@ -1,0 +1,29 @@
+// I AM NOT DONE
+
+// A nil slice and an empty slice both have length 0, both range zero times,
+// and you can append to both. Most code should not care which it has.
+//
+// The difference shows at boundaries. encoding/json writes a nil slice as
+// null and an empty slice as []. A JavaScript client doing tags.map(...)
+// crashes on null.
+//
+//	var a []string  // nil: json "null"
+//	b := []string{} // empty, not nil: json "[]"
+//
+// TODO:
+//  1. Run the test and see "null" in the JSON.
+//  2. Change one line so Tags always returns a non-nil slice.
+package tags
+
+import "strings"
+
+// Tags splits a comma-separated tag list, skipping blanks.
+func Tags(raw string) []string {
+	var tags []string
+	for tag := range strings.SplitSeq(raw, ",") {
+		if tag = strings.TrimSpace(tag); tag != "" {
+			tags = append(tags, tag)
+		}
+	}
+	return tags
+}

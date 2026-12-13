@@ -1,0 +1,35 @@
+// Mixed: variables, strings, conversions and the error-as-value habit.
+//
+// A badge line looks like "name:level", for example "ada:3". Parse it and
+// render it. strings.Cut splits on the first separator and tells you
+// whether it was found:
+//
+//	key, value, ok := strings.Cut("ada:3", ":") // "ada", "3", true
+//
+// %q in a format string prints a quoted string, handy in error messages.
+//
+// TODO: implement Badge so that
+//   - "ada:3"  returns "ADA (level 3)", nil
+//   - "ada"    returns an error that mentions the input, quoted
+//   - "ada:x"  returns an error (no wrapping yet, report it)
+//
+// strings.ToUpper and strconv.Atoi will help.
+package badge
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+func Badge(line string) (string, error) {
+	name, raw, ok := strings.Cut(line, ":")
+	if !ok {
+		return "", fmt.Errorf("badge %q: missing ':'", line)
+	}
+	level, err := strconv.Atoi(raw)
+	if err != nil {
+		return "", fmt.Errorf("badge %q: level is not a number", line)
+	}
+	return fmt.Sprintf("%s (level %d)", strings.ToUpper(name), level), nil
+}

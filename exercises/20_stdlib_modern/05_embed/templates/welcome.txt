@@ -1,0 +1,2 @@
+Welcome to golings, {{.Name}}!
+Your first exercise is {{.First}}.

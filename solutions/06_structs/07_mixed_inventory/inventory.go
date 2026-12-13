@@ -1,0 +1,68 @@
+// Mixed: structs, pointer receivers, slices and errors.
+//
+// An Inventory holds items in a slice, at most one Item per SKU.
+//
+//	Add(sku, qty)    an error unless qty > 0. An existing SKU grows by
+//	                 qty, and a new SKU is appended.
+//	Remove(sku, qty) error if the SKU is missing or has fewer than qty.
+//	                 An item that reaches 0 is deleted from the slice.
+//	Items()          a copy of the items sorted by SKU, so callers cannot
+//	                 change the inventory through it.
+//
+// slices.IndexFunc(items, func(it Item) bool { ... }) finds by predicate.
+// The zero Inventory must be ready to use.
+//
+// TODO: implement the three methods.
+package inventory
+
+import (
+	"cmp"
+	"fmt"
+	"slices"
+)
+
+type Item struct {
+	SKU string
+	Qty int
+}
+
+type Inventory struct {
+	items []Item
+}
+
+func (inv *Inventory) Add(sku string, qty int) error {
+	if qty <= 0 {
+		return fmt.Errorf("add %s: quantity %d must be positive", sku, qty)
+	}
+	if i := inv.index(sku); i >= 0 {
+		inv.items[i].Qty += qty
+		return nil
+	}
+	inv.items = append(inv.items, Item{SKU: sku, Qty: qty})
+	return nil
+}
+
+func (inv *Inventory) Remove(sku string, qty int) error {
+	i := inv.index(sku)
+	if i < 0 {
+		return fmt.Errorf("remove %s: not in inventory", sku)
+	}
+	if inv.items[i].Qty < qty {
+		return fmt.Errorf("remove %s: have %d, want %d", sku, inv.items[i].Qty, qty)
+	}
+	inv.items[i].Qty -= qty
+	if inv.items[i].Qty == 0 {
+		inv.items = slices.Delete(inv.items, i, i+1)
+	}
+	return nil
+}
+
+func (inv *Inventory) Items() []Item {
+	items := slices.Clone(inv.items)
+	slices.SortFunc(items, func(a, b Item) int { return cmp.Compare(a.SKU, b.SKU) })
+	return items
+}
+
+func (inv *Inventory) index(sku string) int {
+	return slices.IndexFunc(inv.items, func(it Item) bool { return it.SKU == sku })
+}

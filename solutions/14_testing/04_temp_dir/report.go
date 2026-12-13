@@ -1,0 +1,30 @@
+// Tests that touch the file system need their own directory, which no
+// other test uses and which is removed when the test ends.
+//
+// t.TempDir() creates a fresh directory and registers its removal for when
+// the test ends. For other things to undo (a server to stop, an env var to
+// restore), register the undo yourself with t.Cleanup, which runs after the
+// test and its subtests, last registered first:
+//
+//	srv := httptest.NewServer(handler)
+//	t.Cleanup(srv.Close)
+//
+// check_test.go runs TestWrite with its own TMPDIR and fails if the test
+// leaves anything behind in it.
+//
+// TODO (edit report_test.go):
+//  1. TestWrite makes a directory with os.MkdirTemp and never removes it.
+//     Every run leaves another one in /tmp. Use t.TempDir() instead.
+package report
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+// Write saves rows as dir/report.csv and returns the file's path.
+func Write(dir string, rows []string) (string, error) {
+	path := filepath.Join(dir, "report.csv")
+	return path, os.WriteFile(path, []byte(strings.Join(rows, "\n")+"\n"), 0o644)
+}

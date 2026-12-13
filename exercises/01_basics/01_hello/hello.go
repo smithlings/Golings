@@ -1,0 +1,21 @@
+// I AM NOT DONE
+
+// Every Go file starts with a package clause. Code that other code imports
+// lives in a named package, here hello. Only an executable uses
+// `package main` with a `func main()`.
+//
+// Names that start with a capital letter are exported, which means code
+// outside the package can use them. fmt.Sprintf builds a string from a
+// format, and %s in the format prints a string.
+//
+//	func Shout(word string) string { return fmt.Sprintf("%s!", word) }
+//
+// TODO:
+//  1. Make Greeting return "Hello, <name>!" using fmt.Sprintf.
+//  2. Run `go run ./cmd/golings run 01_basics/01_hello` and read the output.
+//  3. Delete the "I AM NOT DONE" line at the top.
+package hello
+
+func Greeting(name string) string {
+	return "Hello"
+}

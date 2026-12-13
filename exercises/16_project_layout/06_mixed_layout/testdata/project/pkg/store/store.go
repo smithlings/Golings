@@ -1,0 +1,43 @@
+// Package store keeps the short links in memory.
+package store
+
+import (
+	"fmt"
+	"sync"
+
+	"github.com/acme/shorty/src/utils"
+)
+
+// Store maps short codes to URLs. It is safe for concurrent use.
+type Store struct {
+	mu    sync.Mutex
+	next  int
+	links map[string]string
+}
+
+// New returns an empty store. Codes start at 1000 so they are never
+// shorter than two characters.
+func New() *Store {
+	return &Store{next: 1000}
+}
+
+// add stores rawURL and returns its short code.
+func (s *Store) add(rawURL string) (string, error) {
+	if !utils.ValidURL(rawURL) {
+		return "", fmt.Errorf("%q is not an http(s) URL", rawURL)
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	c := utils.Encode(s.next)
+	s.next++
+	s.links[c] = rawURL
+	return c, nil
+}
+
+// Lookup returns the URL stored under c.
+func (s *Store) Lookup(c string) (string, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	u, ok := s.links[c]
+	return u, ok
+}

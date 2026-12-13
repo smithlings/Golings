@@ -1,0 +1,33 @@
+// I AM NOT DONE
+
+// Mixed: type parameters, iterators, closures, structs and maps.
+//
+// Build two small generic helpers and chain them:
+//
+//	paid := Filter(slices.Values(orders), func(o Order) bool { return o.Paid })
+//	byCustomer := GroupBy(paid, func(o Order) string { return o.Customer })
+//
+// TODO:
+//  1. Filter returns a new iterator that yields only the values keep
+//     accepts. It must be lazy (nothing runs until someone ranges over it)
+//     and must stop when its consumer stops.
+//  2. GroupBy ranges over seq and returns a map from key(v) to every v
+//     with that key, in the order they arrived.
+package pipeline
+
+import "iter"
+
+type Order struct {
+	ID       string
+	Customer string
+	Cents    int
+	Paid     bool
+}
+
+func Filter[V any](seq iter.Seq[V], keep func(V) bool) iter.Seq[V] {
+	return seq
+}
+
+func GroupBy[K comparable, V any](seq iter.Seq[V], key func(V) K) map[K][]V {
+	return nil
+}

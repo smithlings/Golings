@@ -92,8 +92,5 @@ MIT. See [LICENSE](LICENSE).
 ## Lore
 
 The name and the format come from [rustlings](https://github.com/rust-lang/rustlings).
-The chapter order started as the table of contents of *Go Programming
-Language For Dummies*. Chapters on errors, testing and project layout were
-added because the book covers them briefly or not at all, and chapters on
-generics and the newest release because they came out after it. It is the only Smiduweorc
-project not named after an insect.
+
+This started as something for my friends and I to play and learn go. Some of us have been using it prior to major std lib changes like `slices` came out.

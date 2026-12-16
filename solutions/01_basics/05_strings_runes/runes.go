@@ -25,3 +25,8 @@ func Initial(s string) string {
 	}
 	return ""
 }
+
+func InitialIdiomatic(s string) string {
+	_, width := utf8.DecodeRuneInString(s)
+	return s[:width]
+}

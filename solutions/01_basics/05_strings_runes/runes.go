@@ -7,10 +7,16 @@
 //	for i, r := range "café" { ... } // r is 'c', 'a', 'f', 'é'
 //	utf8.RuneCountInString("café")   // 4
 //
+// utf8.DecodeRuneInString(s) returns the first rune of s and its width in
+// bytes. For "é" the width is 2, so s[:width] is the whole character.
+//
 // TODO:
-//  1. Make Length count characters (runes), not bytes.
+//  1. Make Length count characters (runes), not bytes. Import "unicode/utf8".
 //  2. Make Initial return the first character as a string, even when that
 //     character is more than one byte. Return "" for an empty string.
+//  3. Make InitialIdiomatic do the same as Initial without ranging over the
+//     string. Use utf8.DecodeRuneInString and slice the string.
+//  4. Attempt the hard challenge.
 package runes
 
 import "unicode/utf8"

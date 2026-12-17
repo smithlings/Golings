@@ -8,7 +8,7 @@
 //
 // Inside methods, T is the same T as in the type. Since Go 1.27 a method
 // can also declare extra type parameters of its own, which
-// 22_latest_stdlib/07_generic_methods covers.
+// 24_latest_stdlib/07_generic_methods covers.
 //
 // TODO:
 //  1. Read the compiler error on Add.

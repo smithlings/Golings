@@ -16,7 +16,7 @@ with only the methods it calls, and the package that implements it returns
 a concrete type. 09_consumer_interface checks this across a small module
 with two packages: "the bigger the interface, the weaker the abstraction".
 
-The last exercise, 10_mixed_invoice_total, is a small package of five
+The mixed exercise, 10_mixed_invoice_total, is a small package of five
 files rather than one function. Most of it is already written the way Go
 is usually written. Read all of it, decide which spots are worth changing,
 and leave the rest alone: in real code, knowing what not to touch is half

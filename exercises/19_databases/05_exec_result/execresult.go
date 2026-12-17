@@ -19,6 +19,8 @@
 //
 // Ask yourself: How does the caller tell an UPDATE that matched no row from one
 // that did?
+//
+// Done when: AddCourse returns the id of the row it inserted.
 package execresult
 
 import (

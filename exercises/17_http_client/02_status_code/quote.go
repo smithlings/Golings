@@ -13,6 +13,9 @@
 //     does not answer 200 OK. Never hand an error page back as a quote.
 //
 // Ask yourself: Why does client.Get return no error for a 503 response?
+//
+// Done when: Quote returns an error that mentions the status for any answer
+// other than 200 OK, and no quote.
 package quote
 
 import (

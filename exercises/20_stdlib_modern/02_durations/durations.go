@@ -17,6 +17,9 @@
 //
 // Ask yourself: What does a bare number mean, and why is that a bug for a
 // timeout?
+//
+// Done when: ParseTimeout accepts "1m30s" and "250ms" and rejects "250".
+// Backoff(3) is 600 milliseconds.
 package durations
 
 import (

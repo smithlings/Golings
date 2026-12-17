@@ -17,6 +17,9 @@
 //
 // Ask yourself: What does the client see if you set the header after
 // WriteHeader?
+//
+// Done when: A JSON response carries Content-Type: application/json, and the
+// client sees that header.
 package courses
 
 import (

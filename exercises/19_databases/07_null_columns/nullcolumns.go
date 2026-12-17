@@ -17,6 +17,9 @@
 //
 // Ask yourself: How does a pointer differ from a sql.NullString for a missing
 // value?
+//
+// Done when: A NULL description gives a nil Description, and a stored one gives
+// a pointer to its text.
 package nullcolumns
 
 import (

@@ -83,6 +83,14 @@ the runner does not read.
   mostly works. It still fails as shipped: a test parses the file with
   `go/ast` and reports the habit, and a table case catches the bug the
   untidy code hides. The message names the problem, not the fix.
+- **Hints.** Every exercise has `solutions/<path>/HINTS.md`: a line of
+  instructions, then 2 to 4 `## ` sections. `golings hint <name>` shows one
+  more each time. They go from far to near: the first says where to look
+  or which idea applies, the middle ones explain the mechanism, and only
+  the last comes close to the fix without being the code. The heading is
+  the hint in a few words; the text under it says more. A recall
+  exercise's first hint must not name the recalled idea, only the
+  symptom; an A/B exercise's hints cover the code, never the choice.
 - **Recall.** The last exercise of chapters 08 to 26 brings back an
   earlier idea without naming it. guides/recall.md has the rules and the
   plan.

@@ -3,17 +3,11 @@
 // A map value is a reference to the map's data. Passing a map to a function
 // and writing to it changes the caller's map, because no copy is made.
 //
-// When you need a modified version without touching the original, clone it
-// first (Go 1.21):
+// The maps package (Go 1.21) has Clone (a shallow copy), Copy (write every
+// entry of one map into another) and Equal (same keys and values).
 //
-//	own := maps.Clone(m)   // shallow copy
-//	maps.Copy(own, extra)  // write every entry of extra into own
-//	maps.Equal(a, b)       // same keys and values
-//
-// TODO:
-//  1. Run the test: applying overrides for one environment corrupts the
-//     shared defaults for the next.
-//  2. Fix WithOverrides so defaults is never modified.
+// Done when: WithOverrides returns the defaults with the overrides applied,
+// and defaults is never modified.
 package config
 
 // WithOverrides returns defaults with overrides applied on top.

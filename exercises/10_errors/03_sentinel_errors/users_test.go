@@ -9,7 +9,7 @@ func TestName(t *testing.T) {
 	d := &Directory{names: map[int]string{1: "Ada"}}
 	_, err := d.Name(7)
 	if !errors.Is(err, ErrNotFound) {
-		t.Fatalf("Name(7) error %v does not wrap ErrNotFound: use %%w", err)
+		t.Fatalf("Name(7) error %v does not wrap ErrNotFound", err)
 	}
 	if err.Error() != "user 7: not found" {
 		t.Errorf("Name(7) error = %q, want %q", err, "user 7: not found")

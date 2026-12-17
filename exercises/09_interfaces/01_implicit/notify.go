@@ -12,10 +12,12 @@
 //
 //	var _ Closer = (*Conn)(nil)
 //
-// TODO:
-//  1. Read the compiler error: *SMSNotifier does not satisfy Notifier.
-//  2. Fix SMSNotifier's Notify so its signature matches the interface, and
-//     return an error for messages over 160 bytes. Leave Notifier alone.
+// Read the compiler error: *SMSNotifier does not satisfy Notifier.
+//
+// Done when: the package compiles with *SMSNotifier satisfying Notifier
+// (Notifier itself unchanged), NotifyAll sends one message through each
+// notifier (an EmailNotifier and an SMSNotifier), and an SMS over 160
+// bytes is an error.
 package notify
 
 import "fmt"

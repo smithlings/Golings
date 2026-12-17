@@ -14,8 +14,12 @@
 //
 // TODO:
 //  1. Run the exercise: plain ASCII works, accented letters do not.
-//  2. Rewrite Offsets with range over the string so it returns the byte
-//     offset of every occurrence of target.
+//  2. Rewrite Offsets so it returns the byte offset of every occurrence
+//     of target, accented or not.
+//
+// Done when: Offsets returns the byte offset where each occurrence of
+// target starts, multi-byte characters included, and nil when target does
+// not occur.
 package offsets
 
 // Offsets returns the byte offset of every occurrence of target in s,

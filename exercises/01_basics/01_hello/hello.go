@@ -11,9 +11,11 @@
 //	func Shout(word string) string { return fmt.Sprintf("%s!", word) }
 //
 // TODO:
-//  1. Make Greeting return "Hello, <name>!" using fmt.Sprintf.
+//  1. Make Greeting greet the name it is given.
 //  2. Run `go run ./cmd/golings run 01_basics/01_hello` and read the output.
 //  3. Delete the "I AM NOT DONE" line at the top.
+//
+// Done when: Greeting("Gopher") returns "Hello, Gopher!".
 package hello
 
 func Greeting(name string) string {

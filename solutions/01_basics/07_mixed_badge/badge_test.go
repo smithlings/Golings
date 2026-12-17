@@ -16,6 +16,6 @@ func TestBadge(t *testing.T) {
 		}
 	}
 	if _, err := Badge("ada"); err != nil && !strings.Contains(err.Error(), `"ada"`) {
-		t.Errorf("error %q should quote the bad input with %%q", err)
+		t.Errorf("error %q should contain the bad input, quoted", err)
 	}
 }

@@ -5,21 +5,11 @@
 // after top-level value") because it expects a single value.
 //
 // A json.Decoder reads one value per Decode call. Call it in a loop until
-// it returns io.EOF, which means the input ended cleanly:
+// it returns io.EOF, which means the input ended cleanly. Any other error
+// is a real one.
 //
-//	for {
-//		var m Metric
-//		if err := dec.Decode(&m); err == io.EOF {
-//			break
-//		} else if err != nil {
-//			return err
-//		}
-//		// use m
-//	}
-//
-// TODO:
-//  1. Rewrite CountLevels to decode one Entry at a time with a json.Decoder.
-//  2. Count entries per level. Return any error other than io.EOF.
+// Done when: CountLevels returns how many entries of each level a stream of
+// one-object-per-line JSON holds, and an error for a malformed line.
 package logs
 
 import (

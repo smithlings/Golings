@@ -9,9 +9,8 @@
 //
 //	maps.DeleteFunc(m, func(k string, v int) bool { return v == 0 })
 //
-// TODO:
-//  1. Make Evict remove every session last seen more than ttl before now.
-//  2. Return how many sessions were removed (compare len before and after).
+// Done when: Evict removes every session last seen more than ttl before now,
+// keeps the rest, and returns how many it removed.
 package sessions
 
 import "time"

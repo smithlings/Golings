@@ -6,25 +6,20 @@
 // type:
 //
 //	switch v := value.(type) {
-//	case int:
-//		return v * 2
-//	case nil:
-//		return 0
-//	default:
-//		return -1
+//	case time.Duration:
+//		fmt.Println(v.Seconds()) // v is a time.Duration here
 //	}
 //
 // A type assertion asks for one type. The one-value form panics if it is
-// wrong, and the comma-ok form never panics:
-//
-//	c, ok := w.(io.Closer) // ok is false if w has no Close method
+// wrong, and the comma-ok form never panics.
 //
 // That second form is how optional behaviour is checked: "if this writer
 // can also flush, flush it".
 //
-// TODO:
-//  1. Rewrite Describe as a type switch that handles every case in the test.
-//  2. Fix Flush so it does not panic for writers without a Flush method.
+// Done when: Describe returns the text in the test's table for each value
+// (a string, int, bool, []string, nil, and "unsupported <type>" for anything
+// else), and Flush flushes a writer that can flush and returns nil, without
+// panicking, for one that cannot.
 package describe
 
 import (

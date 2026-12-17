@@ -26,7 +26,7 @@ func TestRetrySucceeds(t *testing.T) {
 		t.Errorf("Retry(5, op) = %v, want nil", err)
 	}
 	if *calls != 3 {
-		t.Errorf("op called %d times, want 3: stop at the first success", *calls)
+		t.Errorf("op called %d times, want 3 after it first succeeded", *calls)
 	}
 }
 

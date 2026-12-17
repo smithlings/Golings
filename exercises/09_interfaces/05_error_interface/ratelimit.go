@@ -9,13 +9,12 @@
 // assertion. (The errors chapter shows errors.As, which also looks inside
 // wrapped errors.)
 //
-//	type NotFoundError struct{ Path string }
-//	func (e *NotFoundError) Error() string { return e.Path + ": not found" }
+// Read the compiler error: *RateLimitError is not an error yet.
+// time.Duration prints itself.
 //
-// TODO:
-//  1. Read the compiler error: *RateLimitError is not an error yet.
-//  2. Give it an Error method so the message reads
-//     "rate limited: retry after 30s" (time.Duration prints itself).
+// Done when: the package compiles, Take(0) returns a *RateLimitError whose
+// message reads "rate limited: retry after 30s", and the caller can read
+// RetryAfter from it.
 package ratelimit
 
 import "time"

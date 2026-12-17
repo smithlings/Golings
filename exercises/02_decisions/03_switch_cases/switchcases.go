@@ -11,8 +11,11 @@
 //	}
 //
 // TODO:
-//  1. Fix IsSafeMethod so it reports GET, HEAD, OPTIONS and TRACE as safe,
-//     listing the values in one case.
+//  1. Run the exercise and work out why only TRACE counts as safe.
+//  2. Fix IsSafeMethod so it reports GET, HEAD, OPTIONS and TRACE as safe.
+//
+// Done when: IsSafeMethod returns true for exactly GET, HEAD, OPTIONS and
+// TRACE (case-sensitive) and false for every other method.
 package switchcases
 
 // IsSafeMethod reports whether an HTTP method is defined as safe

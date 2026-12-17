@@ -16,7 +16,7 @@ func TestBatches(t *testing.T) {
 		t.Errorf("Batches = %q, want %q", got, want)
 	}
 	if ids[0] != 15 {
-		t.Errorf("Batches reordered the caller's slice: clone before sorting")
+		t.Errorf("Batches reordered the caller's slice")
 	}
 }
 

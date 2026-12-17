@@ -9,10 +9,8 @@
 //
 // Giving it a name and methods makes call sites read well.
 //
-// TODO: implement the Set methods:
-//  1. Add puts every name in the set.
-//  2. Has reports membership.
-//  3. Missing returns the names in want that are not in the set, sorted.
+// Done when: Add puts every name in the Set once, Has reports membership,
+// and Missing returns the names in want that are not in the set, sorted.
 package sets
 
 type Set map[string]struct{}

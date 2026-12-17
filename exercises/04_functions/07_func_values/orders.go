@@ -19,6 +19,10 @@
 //     least min.
 //  3. Implement Paid: a plain function usable as a predicate directly,
 //     Filter(orders, Paid).
+//
+// Done when: Filter with Paid, with MinTotal(10000), or with both
+// combined keeps exactly the matching Order values, in their original
+// order.
 package orders
 
 type Order struct {

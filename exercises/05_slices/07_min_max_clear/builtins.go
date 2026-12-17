@@ -12,8 +12,11 @@
 // copy of the slice header. The caller's elements stay as they were.
 //
 // TODO:
-//  1. Rewrite Clamp as one line with min and max.
-//  2. Make Reset zero the caller's counters with clear.
+//  1. Clamp has a bug. Rewrite it as one line with the new built-ins.
+//  2. Make Reset zero the caller's counters.
+//
+// Done when: Clamp(v, 0, 100) gives 0 for -5, 50 for 50 and 100 for 250,
+// and Reset leaves the caller's slice as all zeros, same length.
 package builtins
 
 // Clamp limits v to the range [lo, hi].

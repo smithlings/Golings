@@ -15,10 +15,13 @@
 // It fits when each case is "everything below, plus more".
 //
 // TODO:
-//  1. Make Permissions cumulative with fallthrough. An admin gets
+//  1. Make Permissions cumulative. An admin gets
 //     delete, write and read, in that order. An editor gets write and
 //     read. A viewer gets read.
 //  2. An unknown role gets no permissions (nil).
+//
+// Done when: Permissions returns delete, write, read for "admin"; write,
+// read for "editor"; read for "viewer"; and nil for any other role.
 package permissions
 
 func Permissions(role string) []string {

@@ -11,8 +11,10 @@
 //
 // TODO:
 //  1. Run the test: Header returns nothing.
-//  2. Replace the copy call with slices.Clone so Header returns its own
-//     copy of the first four bytes.
+//  2. Make Header return its own copy of the first four bytes.
+//
+// Done when: Header returns the first four bytes of the packet, and
+// changing the result leaves the packet unchanged.
 package clone
 
 // Header returns a copy of the first four bytes of packet.

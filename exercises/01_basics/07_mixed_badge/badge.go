@@ -15,7 +15,10 @@
 //   - "ada"    returns an error that mentions the input, quoted
 //   - "ada:x"  returns an error (no wrapping yet, report it)
 //
-// strings.ToUpper and strconv.Atoi will help.
+// The strings and strconv packages have what you need.
+//
+// Done when: Badge("ada:3") returns "ADA (level 3)", nil, and Badge
+// returns an error for "ada", "ada:x" and "", quoting the input for "ada".
 package badge
 
 func Badge(line string) (string, error) {

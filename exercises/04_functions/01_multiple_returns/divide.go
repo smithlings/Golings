@@ -18,6 +18,9 @@
 //  1. Run the exercise and read the panic: integer division by zero.
 //  2. Make Split return ErrZeroWays (and zero for both amounts) when ways
 //     is 0 or negative, instead of dividing.
+//
+// Done when: Split(1000, 3) returns 333, 1, nil, and Split with 0 or
+// negative ways returns 0, 0 and an error matching ErrZeroWays.
 package divide
 
 import "errors"

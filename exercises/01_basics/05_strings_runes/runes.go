@@ -21,7 +21,11 @@
 //  2. Make Initial return the first character as a string, even when that
 //     character is more than one byte. Return "" for an empty string.
 //  3. Make InitialIdiomatic do the same as Initial without ranging over the
-//     string. Use utf8.DecodeRuneInString and slice the string.
+//     string or converting it.
+//
+// Done when: Length counts characters, not bytes, and Initial and
+// InitialIdiomatic return the whole first character, even a multi-byte
+// one, or "" for "".
 package runes
 
 func Length(s string) int {

@@ -15,6 +15,9 @@
 //  2. AddAfter puts song right after the first occurrence of after,
 //     or at the end if after is missing.
 //  3. Remove deletes the first occurrence of song, if any.
+//
+// Done when: Has, AddAfter and Remove behave as listed, including a
+// missing anchor (append at the end) and a missing song (no change).
 package playlist
 
 func Has(list []string, song string) bool {

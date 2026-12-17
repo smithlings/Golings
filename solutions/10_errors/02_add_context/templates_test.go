@@ -31,6 +31,6 @@ func TestLoadMissing(t *testing.T) {
 		t.Errorf("error = %q, want the cause from os.ReadFile at the end", err)
 	}
 	if !errors.Is(err, fs.ErrNotExist) {
-		t.Errorf("errors.Is(err, fs.ErrNotExist) = false, want true: wrap the cause with %%w, because %%v keeps only its text")
+		t.Errorf("errors.Is(err, fs.ErrNotExist) = false, want true: the error kept the text of its cause but not the cause itself")
 	}
 }

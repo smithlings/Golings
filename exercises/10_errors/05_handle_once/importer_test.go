@@ -20,7 +20,7 @@ func TestImportAddsLineNumber(t *testing.T) {
 		t.Errorf("error = %q, want it to start with %q", err, "line 2: sku B-2: ")
 	}
 	if !errors.Is(err, strconv.ErrSyntax) {
-		t.Errorf("the strconv cause is lost: wrap with %%w at every layer")
+		t.Errorf("errors.Is(err, strconv.ErrSyntax) = false, want true: the strconv cause is lost")
 	}
 	if logs.Len() != 0 {
 		t.Errorf("Import logged, but it returns the error, so the caller handles it:\n%s", logs.String())

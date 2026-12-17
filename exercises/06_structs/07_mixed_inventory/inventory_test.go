@@ -46,6 +46,6 @@ func TestItemsIsACopy(t *testing.T) {
 	inv.Add("pen", 1)
 	inv.Items()[0].Qty = 100
 	if got := inv.Items()[0].Qty; got != 1 {
-		t.Errorf("changing the result of Items changed the inventory (Qty %d): return a copy", got)
+		t.Errorf("changing the result of Items changed the inventory (Qty %d)", got)
 	}
 }

@@ -6,15 +6,14 @@
 //
 //	type Queue[T any] struct{ items []T }
 //
-//	func (q *Queue[T]) Push(v T) { q.items = append(q.items, v) }
-//
 // Inside methods, T is the same T as in the type. Since Go 1.27 a method
 // can also declare extra type parameters of its own, which
 // 27_latest_stdlib/07_generic_methods covers.
 //
-// TODO:
-//  1. Read the compiler error on Add.
-//  2. Fix Add's receiver so the Set compiles and works for any comparable T.
+// Read the compiler error on Add.
+//
+// Done when: the package compiles, and a Set made with NewSet holds strings
+// or ints with Add, Has and Len counting each value once.
 package set
 
 type Set[T comparable] struct {

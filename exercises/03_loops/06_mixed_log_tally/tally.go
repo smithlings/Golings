@@ -11,9 +11,10 @@
 // Blank lines are skipped but still count toward line numbers. A line
 // that is exactly "EOF" ends the log: nothing after it counts.
 //
-// TODO: implement Tally. You will want range with an index, a switch
-// with several values in one case, strings.Cut (or strings.Fields), and a
-// labeled break for "EOF".
+// TODO: implement Tally.
+//
+// Done when: Tally returns 2 errors, 1 warning and first error on line 4
+// for the log in the test, and 0, 0, -1 for a log with no problems.
 package tally
 
 func Tally(lines []string) (errors, warnings, firstError int) {

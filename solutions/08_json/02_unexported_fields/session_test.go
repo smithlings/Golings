@@ -13,6 +13,6 @@ func TestRoundTrip(t *testing.T) {
 		t.Fatalf("Encode returned %v", err)
 	}
 	if string(out) != in {
-		t.Errorf("round trip changed the data:\n got %s\nwant %s\nuserID is unexported, so encoding/json skips it both ways and reports nothing; its tag changes nothing", out, in)
+		t.Errorf("round trip changed the data:\n got %s\nwant %s\nand no error was reported", out, in)
 	}
 }

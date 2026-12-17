@@ -15,6 +15,10 @@
 //  2. Rewrite PortOrDefault so it still declares n and err in the if
 //     statement, and returns n only when it parsed and is a port number
 //     from 1 to 65535. Anything else returns DefaultPort.
+//
+// Done when: PortOrDefault returns the parsed number when it is a port from
+// 1 to 65535, and DefaultPort for anything else, including text that is not
+// a number.
 package ifinit
 
 import "strconv"

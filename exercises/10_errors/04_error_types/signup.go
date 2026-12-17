@@ -10,11 +10,8 @@
 //		fmt.Println(pe.Path)
 //	}
 //
-// Use a pointer receiver for Error() and return &FieldError{...}, then ask
-// for *FieldError.
-//
-// TODO:
-//  1. Fix BadField so it finds a *FieldError even when it is wrapped.
+// Done when: BadField returns the field of a *FieldError found anywhere in
+// the error chain Validate returns, and "" for an unrelated error.
 package signup
 
 import (

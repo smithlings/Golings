@@ -11,10 +11,9 @@
 // slices.Collect turns an iterator into a slice. cmp.Or chains tie-breakers
 // (see 05_slices/06_sort_func).
 //
-// TODO: implement TopN so it returns the n most frequent words:
-//  1. highest count first
-//  2. equal counts in alphabetical order
-//  3. fewer than n words means return them all
+// Done when: TopN returns the n most frequent words, highest count first and
+// equal counts in alphabetical order, or every word when there are fewer
+// than n.
 package topn
 
 // TopN returns the n words with the highest counts.

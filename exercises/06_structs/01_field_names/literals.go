@@ -14,6 +14,9 @@
 // TODO:
 //  1. Rewrite the literal in Default with field names, and set Name to "dev".
 //  2. Leave TLS out entirely: its zero value, false, is what you want.
+//
+// Done when: Default returns a Server named "dev" on localhost port 8080
+// without TLS.
 package literals
 
 type Server struct {

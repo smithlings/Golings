@@ -2,16 +2,10 @@
 
 // encoding/json works by reflection, and reflection can only reach exported
 // fields, the ones starting with a capital letter. A struct tag sets the
-// key a field uses in the JSON:
+// key a field uses in the JSON.
 //
-//	type Account struct {
-//		Name  string `json:"name"`
-//		Owner int    `json:"owner_id"`
-//	}
-//
-// TODO:
-//  1. Fix the struct so the user ID is encoded and decoded under the key
-//     "user_id".
+// Done when: Decode followed by Encode gives back the test's JSON unchanged,
+// with the user ID under the key "user_id".
 package session
 
 import "encoding/json"

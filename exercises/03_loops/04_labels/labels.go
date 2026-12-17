@@ -18,10 +18,14 @@
 //
 // TODO:
 //  1. FirstFree should return the first free seat scanning row by row.
-//     It returns the last row's instead. Fix it with a labeled break.
+//     It returns the last row's instead.
 //  2. CountBeforeEnd should count lines up to (not including) "END",
 //     skipping blank lines. The break inside the switch does not stop the
-//     loop. Fix it with a label.
+//     loop.
+//
+// Done when: FirstFree returns the first free seat's row, column and true
+// (false when all are taken), and CountBeforeEnd counts the non-blank
+// lines before "END".
 package labels
 
 // FirstFree returns the row and column of the first seat that is not

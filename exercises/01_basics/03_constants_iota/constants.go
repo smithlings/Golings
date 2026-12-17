@@ -18,6 +18,9 @@
 //  1. Turn the hand-numbered constants into an iota block with the same
 //     type, keeping Unknown as 0 so the zero value means "not set".
 //  2. Make Critical equal 4 without writing the number 4.
+//
+// Done when: Unknown, Debug, Info, Warn and Critical are the Level values
+// 0 to 4 in that order, and the zero value of Level is Unknown.
 package constants
 
 type Level int

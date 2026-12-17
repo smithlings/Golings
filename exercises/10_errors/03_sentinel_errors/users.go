@@ -9,12 +9,9 @@
 // looks through every layer of %w wrapping. Comparing with == only matches
 // the bare value and breaks the moment anyone adds context.
 //
-//	if errors.Is(err, ErrExpired) { ... }
-//
-// TODO:
-//  1. Make Name return an error that wraps ErrNotFound, with the message
-//     "user <id>: not found".
-//  2. Make Greeting detect it with errors.Is instead of ==.
+// Done when: for a Directory without user 7, Name(7) returns an error that
+// errors.Is finds ErrNotFound in, with the message "user 7: not found",
+// and Greeting greets a known user by name and an unknown one as "guest".
 package users
 
 import (

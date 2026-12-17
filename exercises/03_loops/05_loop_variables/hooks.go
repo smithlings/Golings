@@ -9,8 +9,10 @@
 //	}
 //
 // TODO:
-//  1. Fix ShutdownHooks so each hook names its own service. Delete the
-//     variable that is no longer needed.
+//  1. Fix ShutdownHooks so each hook names its own service.
+//
+// Done when: each hook from ShutdownHooks returns "stopping <service>" for
+// its own service, and Addresses returns pointers to 80 and 443 in order.
 package hooks
 
 // ShutdownHooks returns one function per service. Calling one returns the

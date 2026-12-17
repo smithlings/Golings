@@ -9,9 +9,8 @@
 // A struct whose zero value should be usable creates its map lazily, on
 // first write, by checking for nil.
 //
-// TODO:
-//  1. Make Register create the map when it is nil, so `var r Registry`
-//     works without a constructor.
+// Done when: a zero-value Registry (`var r Registry`) accepts Register
+// without panicking, and Handler then returns what was registered.
 package registry
 
 type Registry struct {

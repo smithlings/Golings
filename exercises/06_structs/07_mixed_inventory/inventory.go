@@ -15,6 +15,10 @@
 // The zero Inventory must be ready to use.
 //
 // TODO: implement the three methods.
+//
+// Done when: Add, Remove and Items on an Inventory behave as above: the
+// Item list is sorted, drops items at 0, and returns a copy; bad Add and Remove
+// calls return an error.
 package inventory
 
 type Item struct {

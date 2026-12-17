@@ -12,7 +12,10 @@
 //
 // TODO:
 //  1. Read the compile error.
-//  2. Fix Equal by comparing the fields, using slices.Equal for Stops.
+//  2. Fix Equal so it compares every field of the two routes.
+//
+// Done when: Route.Equal is true for routes with the same From, To and
+// Stops, and false when the Stops differ.
 package route
 
 type Route struct {

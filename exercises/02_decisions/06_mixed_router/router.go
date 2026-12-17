@@ -15,8 +15,8 @@
 //     and 404 otherwise
 //   - every other path gives 404
 //
-// Use a switch for the method, and an if with an init statement for the
-// parse.
+// Done when: Status returns 200, 404 or 405 for each method and path as
+// listed above.
 package router
 
 func Status(method, path string) int {

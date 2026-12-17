@@ -17,6 +17,9 @@
 // TODO:
 //  1. Sort newest first: higher Major first, then higher Minor.
 //  2. Break remaining ties by Name, A to Z.
+//
+// Done when: SortNewestFirst orders a []Release by Major descending, then
+// Minor descending, then Name ascending.
 package releases
 
 import (

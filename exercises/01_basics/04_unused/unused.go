@@ -13,6 +13,9 @@
 //  1. Run the exercise and read the compiler errors.
 //  2. Fix them without adding code that pretends to use the values:
 //     remove what is not needed, use _ where a value must be received.
+//
+// Done when: the package compiles and FirstWord returns the first
+// space-separated word of a line, or "" for an empty line.
 package unused
 
 import (

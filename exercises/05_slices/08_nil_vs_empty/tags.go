@@ -12,7 +12,10 @@
 //
 // TODO:
 //  1. Run the test and see "null" in the JSON.
-//  2. Change one line so Tags always returns a non-nil slice.
+//  2. Change one line so Tags always encodes as a JSON array.
+//
+// Done when: Tags("go, cli ,") is [go cli], and Tags of "" or " , ,"
+// encodes as [] rather than null.
 package tags
 
 import "strings"

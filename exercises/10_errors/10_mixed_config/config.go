@@ -16,7 +16,9 @@
 //     e.g. fmt.Errorf("%w: workers must be at least 1", ErrInvalid).
 //     The rules are that addr is not empty and workers is at least 1.
 //
-// TODO: implement Load.
+// Done when: Load returns a Config as listed above: Default for a missing
+// file, wrapped errors for unreadable files and bad JSON, and every invalid
+// value reported in one error wrapping ErrInvalid.
 package config
 
 import "errors"

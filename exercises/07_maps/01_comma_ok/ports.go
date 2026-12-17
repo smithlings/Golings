@@ -7,9 +7,8 @@
 //	price, ok := prices["espresso"]
 //	if !ok { ... } // not on the menu, as opposed to free
 //
-// TODO:
-//  1. Use the comma-ok form in PortFor.
-//  2. Return an error naming the service when it is not registered.
+// Done when: PortFor returns the registered port, and for a service that is
+// not registered returns an error that names the service.
 package ports
 
 // PortFor returns the port a service listens on.

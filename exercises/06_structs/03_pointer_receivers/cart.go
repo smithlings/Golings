@@ -15,6 +15,9 @@
 // TODO:
 //  1. Run the test: Add runs but the cart stays empty.
 //  2. Fix the receivers so Add changes the cart, and keep them consistent.
+//
+// Done when: on a Cart, after Add("coffee", 450) and Add("bagel", 300), Count is 2
+// and TotalCents is 750.
 package cart
 
 type Cart struct {

@@ -5,19 +5,13 @@
 // on close, and a full disk or a dropped upload is reported there. A bare
 // defer throws that error away and the function reports success.
 //
-// The fix uses a named result, which a deferred function can still change
-// after the return statement has set it:
+// A deferred function can still change a named result after the return
+// statement has set it. errors.Join keeps both of two errors, and is nil
+// when both are nil.
 //
-//	func save(...) (err error) {
-//		...
-//		defer func() { err = errors.Join(err, f.Close()) }()
-//
-// errors.Join keeps both errors if writing and closing both fail, and is
-// nil when both are nil.
-//
-// TODO:
-//  1. Make Write return the error from Close, while still closing on every
-//     path, including when a write fails.
+// Done when: Write closes the writer on every path and returns nil on
+// success, the Close error when only closing fails, and both errors when a
+// write and the close fail.
 package report
 
 import (

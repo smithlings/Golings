@@ -11,9 +11,11 @@
 // A pointer to an array (*[9]rune) shares it instead.
 //
 // TODO:
-//  1. WithMark should return a new board and leave the caller's board alone.
-//     Change the parameter from a pointer to a plain array value, and Go
-//     makes the copy for you.
+//  1. WithMark should return a new board and leave the caller's board
+//     alone. Let Go make the copy for you.
+//
+// Done when: WithMark(board, pos, mark) returns a board with mark at pos,
+// and the board passed in is unchanged.
 package arrays
 
 // WithMark returns a copy of board with mark placed at pos.

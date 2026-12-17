@@ -13,10 +13,8 @@
 // time.Duration encodes as a bare number of nanoseconds, which is hard to
 // read. Duration here encodes as "1h30m0s", but it cannot decode yet.
 //
-// TODO:
-//  1. Add UnmarshalJSON on *Duration: decode the JSON string, then parse it
-//     with time.ParseDuration.
-//  2. Return the parse error for text like "soon".
+// Done when: a Job's Every (a Duration) decodes from "1h30m", survives a
+// json.Marshal and json.Unmarshal round trip, and "soon" is an error.
 package duration
 
 import (

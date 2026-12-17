@@ -19,6 +19,6 @@ func TestWithOverrides(t *testing.T) {
 		t.Errorf("prod = %v, want %v: dev's override leaked into the defaults", prod, want)
 	}
 	if !maps.Equal(defaults, original) {
-		t.Errorf("defaults changed to %v: clone before writing", defaults)
+		t.Errorf("defaults changed to %v, want them untouched", defaults)
 	}
 }

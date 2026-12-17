@@ -11,6 +11,9 @@
 //
 // TODO:
 //  1. Fix WithArg so appending never writes into the caller's array.
+//
+// Done when: two WithArg calls on the same base slice return two
+// independent commands, each ending in its own arg.
 package aliasing
 
 // WithArg returns base followed by arg.

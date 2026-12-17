@@ -4,7 +4,7 @@ import "testing"
 
 func TestLabel(t *testing.T) {
 	if got := Label(8080); got != "port 8080" {
-		t.Errorf("Label(8080) = %q, want %q: string(rune(n)) is the character with code n, not its digits; use strconv.Itoa", got, "port 8080")
+		t.Errorf("Label(8080) = %q, want %q: string(rune(n)) is the character with code n, not its digits", got, "port 8080")
 	}
 }
 
@@ -19,6 +19,6 @@ func TestParsePort(t *testing.T) {
 
 func TestAverage(t *testing.T) {
 	if got := Average(1, 2); got != 1.5 {
-		t.Errorf("Average(1, 2) = %v, want 1.5: (a + b) / 2 on ints truncates before float64 sees it; convert before dividing", got)
+		t.Errorf("Average(1, 2) = %v, want 1.5: (a + b) / 2 on ints truncates before float64 sees it", got)
 	}
 }

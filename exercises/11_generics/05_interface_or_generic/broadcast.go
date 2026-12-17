@@ -8,11 +8,10 @@
 // a type parameter when the same type has to come back out (a slice of T, a
 // map of K to V) or when you need operators like < and +.
 //
-//	func Save(w io.Writer, data []byte) error // not func Save[W io.Writer]
+// Read the compiler error: one call passes two different writer types.
 //
-// TODO:
-//  1. Read the compiler error: one call passes two different writer types.
-//  2. Remove the needless type parameter so any mix of writers works.
+// Done when: Broadcast writes the message to every writer it is given, even
+// a mix such as a *bytes.Buffer and a *strings.Builder in one call.
 package broadcast
 
 import "io"

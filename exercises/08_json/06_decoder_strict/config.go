@@ -2,18 +2,14 @@
 
 // json.Unmarshal wants the whole input as a []byte. json.NewDecoder reads
 // from any io.Reader (a file, an HTTP body) and has options Unmarshal does
-// not, such as rejecting keys that match no field:
-//
-//	dec := json.NewDecoder(r)
-//	dec.DisallowUnknownFields()
-//	err := dec.Decode(&v)
+// not, such as DisallowUnknownFields, which rejects keys that match no
+// field.
 //
 // Config files need this. Without it a misspelt key is ignored and the
 // setting keeps its default without any error.
 //
-// TODO:
-//  1. Replace io.ReadAll + json.Unmarshal in Load with a json.Decoder.
-//  2. Make it reject unknown fields, so the misspelt key in the test fails.
+// Done when: Load reads a valid Config from r, and returns an error for a
+// key that matches no field, such as a misspelt "timout_seconds".
 package config
 
 import (

@@ -6,21 +6,12 @@
 // test, and anything else with a Write method. The same goes for io.Reader
 // on the reading side.
 //
-//	func Render(w io.Writer, p Page) error {
-//		_, err := fmt.Fprintf(w, "<h1>%s</h1>", p.Title)
-//		return err
-//	}
+// bufio.Scanner reads an io.Reader line by line. Check its Err method once
+// the loop ends.
 //
-// bufio.Scanner reads an io.Reader line by line:
-//
-//	sc := bufio.NewScanner(r)
-//	for sc.Scan() { line := sc.Text() }
-//	return sc.Err()
-//
-// TODO:
-//  1. Make WriteReport take an io.Writer instead of an *os.File.
-//  2. Make CountErrors take an io.Reader instead of a file path, and count
-//     the lines that contain "level=error" with a bufio.Scanner.
+// Done when: WriteReport writes a []Row to any io.Writer, such as a
+// bytes.Buffer, and CountErrors counts the lines read from an io.Reader
+// that contain "level=error".
 package report
 
 import (

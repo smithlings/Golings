@@ -14,6 +14,8 @@
 //  1. Run the test and look at the extra zeros.
 //  2. Fix the make call so Squares returns exactly n values and never
 //     reallocates (its capacity is n).
+//
+// Done when: Squares(4) returns [1 4 9 16] with capacity 4.
 package capacity
 
 // Squares returns 1, 4, 9, ..., n*n.

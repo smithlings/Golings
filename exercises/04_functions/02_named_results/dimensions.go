@@ -14,8 +14,12 @@
 //
 // TODO:
 //  1. Run the exercise and read the "shadowed" errors.
-//  2. Fix ParseDimensions so it assigns to the named results instead of
-//     declaring new variables. Keep the named results.
+//  2. Fix ParseDimensions so the parsed values reach the caller. Keep the
+//     named results.
+//
+// Done when: ParseDimensions("1920x1080") returns 1920, 1080, nil,
+// "800x" returns 800, 0, nil, and "1920", "widexhigh" and "1920xtall"
+// return an error.
 package dimensions
 
 import (

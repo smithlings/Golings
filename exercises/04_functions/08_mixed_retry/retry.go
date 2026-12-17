@@ -15,6 +15,10 @@
 //   - otherwise it returns "after N attempts: <last error>", wrapping the
 //     last error with %w
 //   - attempts of 0 or less returns ErrNoAttempts without calling op
+//
+// Done when: Retry stops at the first success, returns an error matching
+// the last error and reading "after N attempts: <last error>" when all
+// fail, and returns ErrNoAttempts for attempts < 1 without calling op.
 package retry
 
 import "errors"

@@ -12,10 +12,9 @@
 //
 //	var semver = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
 //
-// TODO:
-//  1. Change ParseRate to return (int, error) instead of panicking.
-//  2. Add MustParseRate(s string) int, which calls ParseRate and panics if
-//     it fails. Use it for DefaultRate.
+// Done when: ParseRate returns (int, error), with an error instead of a
+// panic for bad input, MustParseRate(s string) int panics on bad input, and
+// DefaultRate is 100.
 package rate
 
 import (

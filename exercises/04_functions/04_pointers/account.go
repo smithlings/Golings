@@ -12,11 +12,14 @@
 // of the address, never the caller's variable.
 //
 // TODO:
-//  1. Deposit changes a copy of the account. Make it take *Account so the
-//     test's Deposit(&acct, 500) updates acct. (Fields are reached the
-//     same way through a pointer: a.Balance.)
-//  2. Reset is meant to zero the caller's counter, but it repoints its own
-//     copy of the pointer. Make it write through the pointer instead.
+//  1. Deposit changes a copy of the account. Make it change the caller's
+//     account instead. (Fields are reached the same way through a
+//     pointer: a.Balance.)
+//  2. Reset is meant to zero the caller's counter, but it only changes
+//     its own copy of the pointer. Make it zero the caller's counter.
+//
+// Done when: Deposit(&acct, 500) adds 500 to the Account's Balance, and
+// Reset(&failures) sets failures to 0.
 package account
 
 type Account struct {

@@ -14,10 +14,9 @@
 // detail and the ability to inspect it. Leave "failed to" and "error:" out
 // of messages, because every layer would repeat them.
 //
-// TODO:
-//  1. Return an error whose message is `load template "<name>": <cause>`,
-//     with <name> quoted by %q.
-//  2. Wrap the cause with %w so errors.Is(err, fs.ErrNotExist) still works.
+// Done when: Load returns the file's contents, and for a missing template an
+// error reading `load template "<name>": <cause>` (name quoted as %q does)
+// for which errors.Is(err, fs.ErrNotExist) is still true.
 package templates
 
 import (

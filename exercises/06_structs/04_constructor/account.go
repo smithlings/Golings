@@ -18,6 +18,10 @@
 //  1. an empty owner is an error
 //  2. a negative overdraft limit is an error
 //  3. otherwise return the account and a nil error
+//
+// Done when: NewAccount returns an error for an empty owner or a negative
+// limit, and otherwise an account whose Owner matches and whose Withdraw
+// allows the balance down to -limit and no further.
 package account
 
 type Account struct {

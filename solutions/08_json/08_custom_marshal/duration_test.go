@@ -14,7 +14,7 @@ type Job struct {
 func TestDecode(t *testing.T) {
 	var j Job
 	if err := json.Unmarshal([]byte(`{"name":"backup","every":"1h30m"}`), &j); err != nil {
-		t.Fatalf("Unmarshal returned %v: does *Duration have an UnmarshalJSON method?", err)
+		t.Fatalf("Unmarshal returned %v, want nil", err)
 	}
 	if time.Duration(j.Every) != 90*time.Minute {
 		t.Errorf("Every = %v, want 1h30m0s", time.Duration(j.Every))

@@ -16,7 +16,10 @@
 //
 // TODO:
 //  1. Run the exercise and read the compile error.
-//  2. Fix InvoiceTotal so it passes its slice to Total.
+//  2. Fix InvoiceTotal so it adds up its line items.
+//
+// Done when: Total() is 0, Total(250, 1999, 1) is 2250, and
+// InvoiceTotal([]int{1200, 300, 45}) is 1545.
 package invoice
 
 // Total adds amounts in cents.

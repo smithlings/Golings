@@ -12,8 +12,11 @@
 //
 // TODO:
 //  1. Run the exercise and read the panic.
-//  2. Reorder the conditions in UsesTLS so that a nil *Config or a nil
-//     TLS field returns false instead of panicking.
+//  2. Make UsesTLS return false for a nil *Config or a nil TLS field
+//     instead of panicking.
+//
+// Done when: UsesTLS returns true only for a Config whose TLS has a
+// CertFile, and false without panicking for nil, no TLS, or no cert.
 package shortcircuit
 
 type TLS struct {

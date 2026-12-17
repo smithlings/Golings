@@ -16,8 +16,11 @@
 // Logger: a function that takes a Logger will not accept a Job.
 //
 // TODO:
-//  1. Embed Timestamps in Article so the test can call a.Touch and read
-//     a.Created and a.Updated directly.
+//  1. Change Article so the test can call a.Touch and read a.Created and
+//     a.Updated directly, without duplicating Timestamps' code.
+//
+// Done when: calling Touch on an Article twice leaves Created at the first
+// time and Updated at the second.
 package article
 
 import "time"

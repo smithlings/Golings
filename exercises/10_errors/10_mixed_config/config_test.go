@@ -43,7 +43,7 @@ func TestBadJSON(t *testing.T) {
 		t.Errorf("error = %q, want it to start with %q", err, "load config "+path+": ")
 	}
 	if _, ok := errors.AsType[*json.SyntaxError](err); !ok {
-		t.Errorf("error = %v, want it to wrap the *json.SyntaxError with %%w", err)
+		t.Errorf("error = %v, want it to wrap the *json.SyntaxError", err)
 	}
 }
 
@@ -54,7 +54,7 @@ func TestInvalidValuesAllReported(t *testing.T) {
 	}
 	for _, want := range []string{"addr", "workers"} {
 		if !strings.Contains(err.Error(), want) {
-			t.Errorf("error %q does not mention %s: report every invalid field", err, want)
+			t.Errorf("error %q does not mention %s: every invalid field should be reported", err, want)
 		}
 	}
 }

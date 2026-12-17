@@ -30,6 +30,13 @@ exercise, and `verify` checks them all. The answers are in `solutions/`,
 with the same paths. Look there after you have a passing answer, to compare
 your answer with ours.
 
+Some later exercises ask more of you than a passing test. With a
+`PREDICT.md`, nothing runs until you answer its questions. A staged
+exercise adds tests one stage at a time, and the runner prints what each
+stage cost you next to what it cost the reference solution. The runner
+keeps your first predictions and the code from each stage in `.golings/`,
+which git ignores.
+
 ## Chapters
 
 | Chapter | Covers |
@@ -55,9 +62,11 @@ your answer with ours.
 | 19_databases | database/sql with SQLite: placeholders, rows, transactions, NULL |
 | 20_stdlib_modern | slog, durations, flag sets, embed, os.Root, html/template |
 | 21_ecosystem | testify, go-cmp, errgroup, cobra, x/time/rate |
-| 22_latest_stdlib | what is new in Go 1.27, rebuilt for every release |
+| 22_idioms | rewriting code that works but reads badly, and the bugs untidy code hides |
+| 23_instinct | predicting before running, shrinking a bug to a reproduction, paying for a design in later stages |
+| 24_latest_stdlib | what is new in Go 1.27, rebuilt for every release |
 
-Chapters 10, 16, 21 and 22 each have a README with more background.
+Chapters 10, 16 and 21 to 24 each have a README with more background.
 
 ## Not included
 

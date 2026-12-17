@@ -56,6 +56,34 @@ with `//go:build mutantN` tags), and each broken copy must make the
 learner's tests fail. Some checks also parse the learner's test file with
 `go/ast` to confirm its structure, such as `for b.Loop()`.
 
+## Judgement exercises
+
+The idioms and instinct chapters check judgement as well as code. Each
+judgement exercise is checked by a test or by the runner, never by notes
+the runner does not read.
+
+- **Code that works.** An idiom exercise may ship code that compiles and
+  mostly works. It still fails as shipped: a test parses the file with
+  `go/ast` and reports the habit, and a table case catches the bug the
+  untidy code hides. The message names the problem, not the fix.
+- **Predictions.** Put a `PREDICT.md` next to the code: a line or two of
+  instructions, then one `## ` heading per question. The runner runs
+  nothing while a heading has no text under it, and it keeps the first
+  filled-in copy in `.golings/predictions/` to show next to later runs.
+  The solution's copy is filled in with the reference answers.
+- **Minimising.** The test proves the bug is still there across several
+  inputs, so that hard-coding a result fails, and counts lines of code with
+  `go/scanner` (01_minimise_repro has the helper).
+- **Stages.** Stage 1 is the plain `_test.go` file. Stage N is
+  `<name>_stageN_test.go`, starting with `//go:build stageN` and then a
+  comment that gives the stage's instructions; the runner prints that
+  comment when the stage is reached. The runner tests stage N with the
+  tags `stage2,...,stageN`. Put the reference code for every stage in
+  `solutions/<path>/testdata/reference/stageN/`: the runner compares the
+  learner's change per stage with the change between those copies. The
+  last stage's copy is the same as the solution. Check each reference
+  copy against its own stage before you ship.
+
 ## Current Go
 
 The repo targets the Go version on the `go` line of `go.mod`. Where older

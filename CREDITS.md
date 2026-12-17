@@ -26,7 +26,7 @@ newer way.
 | 6 Arrays and Slices | 05_slices |
 | 7 Structs | 06_structs |
 | 8 Maps | 07_maps |
-| 9 JSON | 08_json, 22_latest_stdlib/03_json_v2 |
+| 9 JSON | 08_json, 24_latest_stdlib/03_json_v2 |
 | 10 Interfaces | 09_interfaces |
 | 11 Goroutines | 12_goroutines |
 | 12 Channels | 13_channels |
@@ -59,7 +59,7 @@ so 21_ecosystem uses libraries in wide use today.
   layout guide behind 16_project_layout
 - The release notes for every version from [Go 1.18](https://go.dev/doc/go1.18)
   to [Go 1.27](https://go.dev/doc/go1.27), and `api/go1.27.txt` from the Go
-  distribution for 22_latest_stdlib
+  distribution for 24_latest_stdlib
 - The package documentation on [pkg.go.dev](https://pkg.go.dev) for every
   standard package the exercises use
 - Go blog posts:
@@ -85,6 +85,21 @@ so 21_ecosystem uses libraries in wide use today.
   "failed to" out of error messages in 10_errors comes from here.
 - [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562) (UUIDs, version 7
   ordering) and [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) (JSON).
+
+- [smithlings/Golings issue 3](https://github.com/smithlings/Golings/issues/3):
+  the router in 22_idioms/01_router_status, written to look finished and
+  hide a bug.
+- Andreas Zeller and Ralf Hildebrandt, "Simplifying and Isolating
+  Failure-Inducing Input", *IEEE Transactions on Software Engineering*
+  28(2), 2002. Delta debugging, which 23_instinct/01_minimise_repro has
+  the learner do by hand.
+- Andreas Zeller, *Why Programs Fail*, second edition, Morgan Kaufmann,
+  2009, for the scientific method of debugging behind the predictions in
+  22_idioms and 23_instinct.
+- Simon Tatham, [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html),
+  on why a short reproduction is the most useful part of a bug report.
+- [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), for
+  22_idioms.
 
 ## How the exercises are built
 

@@ -83,6 +83,9 @@ the runner does not read.
   mostly works. It still fails as shipped: a test parses the file with
   `go/ast` and reports the habit, and a table case catches the bug the
   untidy code hides. The message names the problem, not the fix.
+- **Recall.** The last exercise of chapters 08 to 26 brings back an
+  earlier idea without naming it. guides/recall.md has the rules and the
+  plan.
 - **Predictions.** Put a `PREDICT.md` next to the code: a line or two of
   instructions, then one `## ` heading per question. The runner runs
   nothing while a heading has no text under it, and it keeps the first

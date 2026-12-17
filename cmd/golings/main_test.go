@@ -1,0 +1,100 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/smithlings/golings/internal/linediff"
+)
+
+func TestStageOf(t *testing.T) {
+	tests := []struct {
+		file string
+		want int
+		ok   bool
+	}{
+		{"truncate_stage2_test.go", 2, true},
+		{"truncate_stage12_test.go", 12, true},
+		{"a_b_stage3_test.go", 3, true},
+		{"truncate_test.go", 0, false},
+		{"truncate_stage1_test.go", 1, false}, // stage 1 is the plain test file
+		{"truncate_stage0_test.go", 0, false},
+		{"truncate_stagex_test.go", 0, false},
+		{"truncate_stage2.go", 0, false},
+		{"stage2_test.go", 0, false},
+	}
+	for _, tc := range tests {
+		got, ok := stageOf(tc.file)
+		if ok != tc.ok || (ok && got != tc.want) {
+			t.Errorf("stageOf(%q) = %d, %v, want %d, %v", tc.file, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
+func write(t *testing.T, dir string, files map[string]string) {
+	t.Helper()
+	for name, body := range files {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestStageCountAndNote(t *testing.T) {
+	dir := t.TempDir()
+	if got := stageCount(dir); got != 1 {
+		t.Errorf("stageCount(empty) = %d, want 1", got)
+	}
+	write(t, dir, map[string]string{
+		"x.go":             "package x\n",
+		"x_test.go":        "package x\n",
+		"x_stage2_test.go": "//go:build stage2\n\n// Stage 2 of 3.\n// Add multi-byte input.\n\npackage x\n// not part of the note\n",
+		"x_stage3_test.go": "//go:build stage3\n\npackage x\n",
+	})
+	if got := stageCount(dir); got != 3 {
+		t.Errorf("stageCount = %d, want 3", got)
+	}
+	tests := []struct {
+		n    int
+		want string
+	}{
+		{1, ""},
+		{2, "Stage 2 of 3.\nAdd multi-byte input."},
+		{3, ""},
+		{4, ""},
+	}
+	for _, tc := range tests {
+		if got := stageNote(dir, tc.n); got != tc.want {
+			t.Errorf("stageNote(%d) = %q, want %q", tc.n, got, tc.want)
+		}
+	}
+}
+
+func TestDescribe(t *testing.T) {
+	tests := []struct {
+		s    linediff.Stats
+		want string
+	}{
+		{linediff.Stats{}, "nothing"},
+		{linediff.Stats{Added: 3, Removed: 1, Files: 1}, "+3 -1 lines in 1 file"},
+		{linediff.Stats{Added: 0, Removed: 4, Files: 2}, "+0 -4 lines in 2 files"},
+	}
+	for _, tc := range tests {
+		if got := describe(tc.s); got != tc.want {
+			t.Errorf("describe(%+v) = %q, want %q", tc.s, got, tc.want)
+		}
+	}
+}
+
+func TestLearning(t *testing.T) {
+	for dir, want := range map[string]bool{
+		"exercises/23_instinct/02_staged_truncate": true,
+		"solutions/23_instinct/02_staged_truncate": false,
+		"exercises": false,
+	} {
+		if got := learning(dir); got != want {
+			t.Errorf("learning(%q) = %v, want %v", dir, got, want)
+		}
+	}
+}

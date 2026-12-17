@@ -26,6 +26,8 @@ jobs:
         run: test -z "$(gofmt -l .)"
       - name: vet
         run: go vet ./cmd/... ./solutions/...
+      - name: runner tests
+        run: go test ./cmd/... ./internal/...
       - name: solutions pass
         run: go run ./cmd/golings verify solutions
       - name: exercises fail as shipped

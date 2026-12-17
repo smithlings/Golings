@@ -46,9 +46,10 @@ func TestRemove(t *testing.T) {
 // at the same path, and compare the two. Seeing what we were going for, and
 // where you disagree with it, is part of the lesson.
 
-// TestNoLoops reads playlist.go and reports any loop in Has, AddAfter or
-// Remove.
-func TestNoLoops(t *testing.T) {
+// TestUsesSlicesNoLoops reads playlist.go and reports any loop in Has,
+// AddAfter or Remove, and any of them that never calls a function from the
+// slices package.
+func TestUsesSlicesNoLoops(t *testing.T) {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, "playlist.go", nil, 0)
 	if err != nil {
@@ -59,13 +60,21 @@ func TestNoLoops(t *testing.T) {
 		if !ok || !slices.Contains([]string{"Has", "AddAfter", "Remove"}, fn.Name.Name) {
 			continue
 		}
+		usesSlices := false
 		ast.Inspect(fn, func(n ast.Node) bool {
-			switch n.(type) {
+			switch n := n.(type) {
 			case *ast.ForStmt, *ast.RangeStmt:
 				t.Errorf("line %d: %s contains a loop, want none in this exercise",
 					fset.Position(n.Pos()).Line, fn.Name.Name)
+			case *ast.SelectorExpr:
+				if id, ok := n.X.(*ast.Ident); ok && id.Name == "slices" {
+					usesSlices = true
+				}
 			}
 			return true
 		})
+		if !usesSlices {
+			t.Errorf("%s never calls a function from the slices package", fn.Name.Name)
+		}
 	}
 }

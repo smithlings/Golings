@@ -10,14 +10,16 @@
 //
 // Insert and Delete return the new slice: always assign the result.
 //
-// TODO: implement the three functions with the slices package, no loops.
+// TODO: implement the three functions with the slices package, no loops
+// (import "slices" and call it in each function).
 //  1. Has reports whether song is in the playlist.
 //  2. AddAfter puts song right after the first occurrence of after,
 //     or at the end if after is missing.
 //  3. Remove deletes the first occurrence of song, if any.
 //
 // Done when: Has, AddAfter and Remove behave as listed, including a
-// missing anchor (append at the end) and a missing song (no change).
+// missing anchor (append at the end) and a missing song (no change), and
+// each of them calls the slices package instead of looping.
 package playlist
 
 func Has(list []string, song string) bool {

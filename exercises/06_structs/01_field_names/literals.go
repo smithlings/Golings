@@ -12,7 +12,7 @@
 // compiling: a positional literal has to list every field, in order.
 //
 // Done when: Default returns a Server named "dev" on localhost port 8080
-// without TLS.
+// without TLS, and its literal names every field it sets.
 package literals
 
 type Server struct {

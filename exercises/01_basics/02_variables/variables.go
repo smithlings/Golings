@@ -11,10 +11,11 @@
 // Use := when you have a value, and var when you want the zero value.
 //
 // TODO:
-//  1. Declare retries and verbose so they start empty.
+//  1. Declare retries and verbose with no value, so they start empty.
 //  2. Declare endpoint with the value it needs.
 //
-// Done when: Defaults returns 0, "https://api.example.com" and false.
+// Done when: Defaults returns 0, "https://api.example.com" and false, and
+// retries and verbose are declared without a value.
 package variables
 
 func Defaults() (int, string, bool) {

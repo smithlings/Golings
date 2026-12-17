@@ -1,8 +1,5 @@
 // A Go switch runs the first matching case and stops. There is no
 // implicit fallthrough, so you never write break at the end of a case.
-// The flip side surprises people coming from C or Java: an empty case
-// does not share the next case's body. It matches, does nothing, and
-// leaves the switch.
 //
 // To match several values, list them in one case:
 //
@@ -12,9 +9,8 @@
 //	}
 //
 // TODO:
-//  1. Run the exercise: GET is reported as unsafe. Work out why.
-//  2. Fix IsSafeMethod by listing values in a case instead of relying on
-//     empty cases. Safe methods are GET, HEAD, OPTIONS and TRACE.
+//  1. Fix IsSafeMethod so it reports GET, HEAD, OPTIONS and TRACE as safe,
+//     listing the values in one case.
 package switchcases
 
 // IsSafeMethod reports whether an HTTP method is defined as safe

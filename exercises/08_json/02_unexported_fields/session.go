@@ -1,18 +1,16 @@
 // I AM NOT DONE
 
 // encoding/json works by reflection, and reflection can only reach exported
-// fields, the ones starting with a capital letter. A lowercase field is
-// skipped when encoding and when decoding, and nothing reports it. A tag
-// on a lowercase field changes nothing.
+// fields, the ones starting with a capital letter. A struct tag sets the
+// key a field uses in the JSON:
 //
 //	type Account struct {
-//		Name    string `json:"name"` // encoded and decoded
-//		balance int                  // invisible to encoding/json
+//		Name  string `json:"name"`
+//		Owner int    `json:"owner_id"`
 //	}
 //
 // TODO:
-//  1. Run the exercise: the session loses its user ID on the round trip.
-//  2. Fix the struct so the user ID is encoded and decoded under the key
+//  1. Fix the struct so the user ID is encoded and decoded under the key
 //     "user_id".
 package session
 

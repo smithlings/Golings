@@ -1,10 +1,6 @@
 // I AM NOT DONE
 
-// SQL NULL means "no value". A Go string cannot hold "no value", so
-// scanning a NULL column into a string fails:
-//
-//	converting NULL to string is unsupported
-//
+// SQL NULL means "no value", and a Go string cannot hold "no value".
 // Scan nullable columns into a type that can say "absent":
 //
 //	var nickname sql.NullString      // .Valid is false for NULL, .String holds the value
@@ -16,8 +12,7 @@
 // description" from an empty one.
 //
 // TODO:
-//  1. Run the exercise: the course with a NULL description fails to scan.
-//  2. Scan description into a type that accepts NULL and fill
+//  1. Scan description into a type that accepts NULL and fill
 //     Course.Description: nil for NULL, a pointer to the text otherwise.
 package nullcolumns
 

@@ -17,7 +17,7 @@ func TestBadField(t *testing.T) {
 	}
 	for _, c := range cases {
 		if got := BadField(Validate(c.email, c.age)); got != c.want {
-			t.Errorf("BadField(Validate(%q, %d)) = %q, want %q", c.email, c.age, got, c.want)
+			t.Errorf("BadField(Validate(%q, %d)) = %q, want %q: err.(*FieldError) only checks the outer error, and Validate wraps it with %%w", c.email, c.age, got, c.want)
 		}
 	}
 	if got := BadField(errors.New("database is down")); got != "" {

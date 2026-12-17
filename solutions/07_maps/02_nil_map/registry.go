@@ -1,16 +1,14 @@
-// The zero value of a map is nil. Reading from a nil map is fine (every
-// key is missing), but writing to one panics:
+// The zero value of a map is nil. Create a map with make or a literal
+// before you store anything in it:
 //
-//	var hits map[string]int
-//	_ = hits["/"]  // 0, fine
-//	hits["/"]++    // panic: assignment to entry in nil map
+//	hits := make(map[string]int)
+//	codes := map[int]string{200: "OK"}
 //
-// Create maps with make(map[K]V) or a literal before writing. A struct
-// whose zero value should be usable creates its map lazily, on first write.
+// A struct whose zero value should be usable creates its map lazily, on
+// first write, by checking for nil.
 //
 // TODO:
-//  1. Run the test and read the panic.
-//  2. Make Register create the map when it is nil, so `var r Registry`
+//  1. Make Register create the map when it is nil, so `var r Registry`
 //     works without a constructor.
 package registry
 

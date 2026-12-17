@@ -1,6 +1,4 @@
-// `go f()` starts f in a new goroutine and returns at once. Nothing waits
-// for it. When the function that started it returns, or main exits, the
-// work may not have happened yet.
+// `go f()` starts f in a new goroutine and returns at once.
 //
 // sync.WaitGroup waits for a group of goroutines. Since Go 1.25, wg.Go
 // starts the goroutine and tracks it in one call:
@@ -12,8 +10,7 @@
 //	wg.Wait() // blocks until every compress call has returned
 //
 // TODO:
-//  1. Run the exercise: NotifyAll returns before any email is sent.
-//  2. Use a sync.WaitGroup and wg.Go so NotifyAll returns only after every
+//  1. Use a sync.WaitGroup and wg.Go so NotifyAll returns only after every
 //     send has finished. Keep the sends concurrent.
 package waitgroup
 

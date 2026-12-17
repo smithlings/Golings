@@ -20,7 +20,7 @@ func TestSameIgnoresUpdatedAt(t *testing.T) {
 	a, b := profile(), profile()
 	b.UpdatedAt = b.UpdatedAt.Add(time.Hour)
 	if !Same(a, b) {
-		t.Errorf("profiles that differ only in UpdatedAt should be the same")
+		t.Errorf("profiles that differ only in UpdatedAt should be the same: DeepEqual has no way to ignore a field (cmpopts.IgnoreFields)")
 	}
 }
 
@@ -29,7 +29,7 @@ func TestSameEmptyIsNil(t *testing.T) {
 	a.Tags, b.Tags = nil, []string{}
 	a.Settings, b.Settings = map[string]string{}, nil
 	if !Same(a, b) {
-		t.Errorf("nil and empty Tags/Settings should compare equal (cmpopts.EquateEmpty)")
+		t.Errorf("nil and empty Tags/Settings should compare equal: reflect.DeepEqual treats a nil slice or map as different from an empty one (cmpopts.EquateEmpty)")
 	}
 }
 

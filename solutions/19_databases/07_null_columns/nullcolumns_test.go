@@ -34,7 +34,7 @@ func TestGetCourse(t *testing.T) {
 
 	c, err = GetCourse(t.Context(), db, 2)
 	if err != nil {
-		t.Fatalf("GetCourse(2) with a NULL description: %v", err)
+		t.Fatalf("GetCourse(2) with a NULL description: %v\nScan cannot put NULL in a string, so the whole row fails instead of giving \"\"", err)
 	}
 	if c.Title != "Draft" || c.Description != nil {
 		t.Errorf("GetCourse(2) = %+v; want Title Draft and a nil Description", c)

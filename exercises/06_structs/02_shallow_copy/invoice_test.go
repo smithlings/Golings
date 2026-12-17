@@ -10,6 +10,6 @@ func TestDuplicateIsIndependent(t *testing.T) {
 	}
 	dup.Lines[0].Qty = 99
 	if original.Lines[0].Qty != 2 {
-		t.Errorf("editing the duplicate changed the original's line to Qty %d: the slice is shared", original.Lines[0].Qty)
+		t.Errorf("editing the duplicate changed the original's line to Qty %d: the struct copy is shallow, so both Lines headers point at one backing array", original.Lines[0].Qty)
 	}
 }

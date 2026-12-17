@@ -2,6 +2,15 @@
 
 package temperature
 
+// A note on the checks in this file. They read your source code to look for
+// one way of writing it, and code rarely has only one right answer: good
+// programmers disagree about style all the time. If your version is correct
+// and a check still rejects it, the check is at fault, not you. This kind of
+// judgement is hard to grade by machine, and we are sorry for the trouble.
+// To move on, comment out your version, copy ours from solutions/ at the
+// same path, and compare the two. Seeing what we were going for, and where
+// you disagree with it, is part of the lesson.
+
 // This file grades your tests. You can read it, but don't edit it.
 
 import (
@@ -39,7 +48,7 @@ func TestCheckHelperReportsCaller(t *testing.T) {
 	}
 	for _, m := range lines {
 		if n, _ := strconv.Atoi(m[1]); n >= first && n <= last {
-			t.Errorf("a failure is reported at temperature_test.go:%d, inside assertTemp, so you can't tell which call failed. Mark the helper.", n)
+			t.Errorf("a failure is reported at temperature_test.go:%d, inside assertTemp. Without t.Helper(), t.Errorf reports its own line, the same for every call, so you can't tell which call failed. Mark the helper.", n)
 			break
 		}
 	}

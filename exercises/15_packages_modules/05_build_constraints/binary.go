@@ -9,9 +9,6 @@
 //   - a build constraint line before the package clause:
 //     //go:build linux || darwin    //go:build !windows    //go:build unix
 //
-// "unix" works in //go:build lines but is not a file name suffix, so
-// x_unix.go with no constraint is compiled on every OS, Windows included.
-//
 // TODO:
 //  1. Try it: GOOS=windows go build ./exercises/15_packages_modules/05_build_constraints
 //  2. Fix suffix_unix.go so it is only compiled on Unix-like systems.

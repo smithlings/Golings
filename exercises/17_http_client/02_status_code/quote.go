@@ -1,9 +1,8 @@
 // I AM NOT DONE
 
 // client.Get returns an error only when no response arrived at all: a DNS
-// failure, a refused connection or a timeout. A 404 or a 503 is still a
-// valid HTTP response, so err is nil and the body holds the server's error
-// page. Check resp.StatusCode yourself.
+// failure, a refused connection or a timeout. Whether the server was happy
+// with the request is in resp.StatusCode, and checking it is your job:
 //
 //	if resp.StatusCode != http.StatusOK {
 //		return fmt.Errorf("get %s: %s", url, resp.Status) // "503 Service Unavailable"

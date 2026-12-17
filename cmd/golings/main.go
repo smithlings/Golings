@@ -17,6 +17,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/smithlings/golings/internal/donewhen"
 	"github.com/smithlings/golings/internal/linediff"
 	"github.com/smithlings/golings/internal/predict"
 )
@@ -35,6 +36,8 @@ const usage = `usage: go run ./cmd/golings <command>
   verify                check every exercise once
   verify solutions      check that every solution passes
   verify shipped        check that every exercise fails and has its marker
+  verify done           check that each "Done when:" line names what its tests use
+  verify compare        check the two designs and their changes in every compare/
   run <name>            check one exercise, e.g. run 03_loops/02_range_int
 `
 
@@ -60,6 +63,10 @@ func main() {
 			err = verify(ctx, "solutions")
 		case os.Args[2] == "shipped":
 			err = verifyShipped(ctx)
+		case os.Args[2] == "done":
+			err = verifyDone()
+		case os.Args[2] == "compare":
+			err = verifyCompare(ctx)
 		default:
 			fmt.Fprint(os.Stderr, usage)
 			os.Exit(2)
@@ -94,9 +101,10 @@ type result struct {
 	cost       []string // one line per stage after the first that has passed
 	refDiffs   []string // what the reference changed in those stages, with why
 	perf       []string // benchmarks against the reference, per passed stage
+	judge      *judging // set once the tests pass in an exercise with compare/
 }
 
-func (r result) done() bool { return r.passed && !r.pending }
+func (r result) done() bool { return r.passed && !r.pending && (r.judge == nil || r.judge.reflected) }
 
 // exercises returns every directory under root that holds a test file, in order.
 func exercises(root string) ([]string, error) {
@@ -105,7 +113,7 @@ func exercises(root string) ([]string, error) {
 		if err != nil {
 			return err
 		}
-		if d.IsDir() && d.Name() == "testdata" {
+		if d.IsDir() && (d.Name() == "testdata" || d.Name() == "compare") {
 			return filepath.SkipDir
 		}
 		if !d.IsDir() && strings.HasSuffix(path, "_test.go") {
@@ -154,6 +162,9 @@ func check(ctx context.Context, dir string) result {
 		r.perf = append(r.perf, perf...)
 	}
 	r.passed = true
+	if learning(dir) && hasCompare(dir) {
+		r.judge = judge(dir)
+	}
 	return r
 }
 
@@ -398,6 +409,8 @@ func list(ctx context.Context) error {
 		case r.done():
 			status = "done"
 			done++
+		case r.judge != nil && !r.judge.reflected:
+			status = "todo (choose)"
 		case r.passed:
 			status = "pass (remove marker)"
 		case len(r.unanswered) > 0:
@@ -459,6 +472,35 @@ func verifyShipped(ctx context.Context) error {
 	return nil
 }
 
+// verifyDone checks every exercise that states a "Done when:" line. An
+// exercise without one is counted but not failed, so the rest can be
+// converted a chapter at a time.
+func verifyDone() error {
+	dirs, err := exercises("exercises")
+	if err != nil {
+		return err
+	}
+	bad, without := 0, 0
+	for _, dir := range dirs {
+		r, err := donewhen.Check(dir)
+		switch {
+		case err != nil:
+			bad++
+			fmt.Printf("ERROR    %s: %v\n", name(dir), err)
+		case !r.Found:
+			without++
+		case len(r.Missing) > 0:
+			bad++
+			fmt.Printf("MISSING  %s: the tests use %s\n", name(dir), strings.Join(r.Missing, ", "))
+		}
+	}
+	fmt.Printf("\n%d with a Done when line, %d incomplete, %d still without one\n", len(dirs)-without, bad, without)
+	if bad > 0 {
+		return fmt.Errorf("%d Done when lines leave out what the tests check", bad)
+	}
+	return nil
+}
+
 func runOne(ctx context.Context, exercise string) error {
 	dir := filepath.Join("exercises", exercise)
 	if _, err := os.Stat(dir); err != nil {
@@ -488,6 +530,11 @@ func report(r result) {
 			fmt.Printf("%s\n\n", r.stageNote)
 		}
 		fmt.Printf("%s\n", strings.TrimRight(r.output, "\n"))
+	case r.judge != nil && !r.judge.reflected:
+		reportJudge(r)
+		if r.pending {
+			fmt.Printf("\nWhen you are done, delete the %q line too.\n", marker)
+		}
 	case r.pending:
 		fmt.Printf("PASS  %s\n\nDelete the %q line to move on.\n", name(r.dir), marker)
 	default:

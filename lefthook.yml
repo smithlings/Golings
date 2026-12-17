@@ -11,4 +11,23 @@ pre-commit:
 commit-msg:
   commands:
     conventional:
-      run: head -n1 {1} | grep -qE '^(feat|fix|docs|chore|refactor|test|ci)(\([a-z0-9_-]+\))?!?: [a-z]'
+      run: |
+        head -n1 {1} | grep -qE '^(feat|fix|docs|chore|refactor|test|ci)(\([a-z0-9_-]+\))?!?: [a-z]'
+
+# The repo changes often. These hooks fetch the upstream branch and say when
+# you are behind it. They never pull or change your files.
+pre-push:
+  commands:
+    behind:
+      run: sh scripts/behind.sh push
+
+post-merge:
+  commands:
+    behind:
+      run: sh scripts/behind.sh note
+
+post-checkout:
+  commands:
+    behind:
+      # {3} is 1 for a branch checkout and 0 for a file checkout.
+      run: test "{3}" = 0 || sh scripts/behind.sh note

@@ -39,7 +39,7 @@ func TestRedeem(t *testing.T) {
 			t.Errorf("Redeem(%q) = %d%%, want %d%%", tt.code, p, tt.wantPercent)
 		}
 		if got := status(err); got != tt.wantStatus {
-			t.Errorf("Redeem(%q) error %q maps to %d, want %d: the caller's errors.Is does not match it. %%v turns a sentinel into plain text, and a fresh errors.New with the same message is a different value", tt.code, err, got, tt.wantStatus)
+			t.Errorf("Redeem(%q) error %q maps to %d, want %d: the caller's errors.Is does not match it. errors.Is compares error values, not their messages", tt.code, err, got, tt.wantStatus)
 		}
 		if err != nil && !strings.Contains(err.Error(), tt.code) {
 			t.Errorf("Redeem(%q) error %q does not name the code", tt.code, err)

@@ -10,10 +10,9 @@
 // testdata/feed is a new one that wants slugs with a length limit. The
 // last release of slug changed something, and blog no longer builds.
 //
-// TODO:
-//  1. testdata/blog builds and prints what it printed before.
-//  2. testdata/feed builds and gets its length-limited slugs.
-//
 // Ask yourself: Which change to slug breaks blog, and why would a new function
 // name avoid it?
+//
+// Done when: testdata/blog builds and prints what it printed before, and
+// testdata/feed builds and prints its length-limited slugs.
 package keepcallers

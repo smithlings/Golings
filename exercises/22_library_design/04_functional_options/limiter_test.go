@@ -17,10 +17,7 @@ func allowed(l *Limiter, n int) int {
 	return ok
 }
 
-// If this file does not compile, New does not yet take options. The usual
-// shape is New(rate int, opts ...Option), where Option is a
-// func(*Limiter) and WithBurst(n) returns one that sets the burst. New
-// sets the defaults first and then applies each option in turn.
+// If this file does not compile, New does not yet take options.
 
 func TestDefaultBurst(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {

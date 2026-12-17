@@ -9,12 +9,11 @@
 //
 // This file is finished. The work is in example_test.go.
 //
-// TODO:
-//  1. go test runs ExampleParse and checks what it prints.
-//  2. The String method of Money has its own example, run by go test,
-//     that shows a negative amount.
-//
 // Ask yourself: What does an Example prove that a comment cannot?
+//
+// Done when: go test runs ExampleParse, the example for Parse, and checks
+// what it prints, and the String method of Money has its own example, run by
+// go test, that shows a negative amount.
 package money
 
 import (

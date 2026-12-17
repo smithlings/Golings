@@ -59,14 +59,14 @@ func TestMiddlewareWithZeroLimiter(t *testing.T) {
 		const client = "203.0.113.7"
 		for i := range DefaultRate {
 			if res := get(h, client); res.StatusCode != http.StatusOK {
-				t.Fatalf("request %d of %d from a new client got %d, want 200. A zero Limiter must allow DefaultRate requests at once, and this one allows fewer. Middleware only passes on what Take decides, so find out what rate and burst Take uses when Rate and Burst are zero", i+1, DefaultRate, res.StatusCode)
+				t.Fatalf("request %d of %d from a new client got %d, want 200. A zero Limiter must allow DefaultRate requests at once, and this one allows fewer. Middleware only passes on what Take decides", i+1, DefaultRate, res.StatusCode)
 			}
 		}
 		res := get(h, client)
 		switch res.StatusCode {
 		case http.StatusTooManyRequests:
 		case http.StatusInternalServerError:
-			t.Fatalf("request %d from the same client got 500, want 429. Middleware answers 429 only when errors.Is(err, ErrLimited) holds, so Take's error does not match ErrLimited. Look at how Take builds it: an error formatted with %%v keeps the text of ErrLimited but not the link to it", DefaultRate+1)
+			t.Fatalf("request %d from the same client got 500, want 429. Middleware answers 429 only when errors.Is(err, ErrLimited) holds, so Take's error does not match ErrLimited", DefaultRate+1)
 		default:
 			t.Fatalf("request %d from the same client got %d, want 429", DefaultRate+1, res.StatusCode)
 		}
@@ -119,7 +119,7 @@ func TestLimitedError(t *testing.T) {
 		lim.Take("198.51.100.4")
 		err := lim.Take("198.51.100.4")
 		if !errors.Is(err, ErrLimited) {
-			t.Fatalf("second Take = %v, want an error that errors.Is matches to ErrLimited: wrap the sentinel with %%w", err)
+			t.Fatalf("second Take = %v, want an error that errors.Is matches to ErrLimited", err)
 		}
 		if !strings.Contains(err.Error(), "198.51.100.4") {
 			t.Errorf("error %q does not name the key", err)

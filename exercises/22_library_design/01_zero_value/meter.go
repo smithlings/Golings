@@ -7,12 +7,11 @@
 // value of every field has to be a valid state, and that includes a nil
 // map, which you can read from but not write to.
 //
-// TODO:
-//  1. A Meter declared with `var m Meter`, or left zero inside another
-//     struct, counts requests correctly.
-//  2. The package has no constructor, since callers no longer need one.
-//
 // Ask yourself: Which field would break a zero Meter if it were a nil map?
+//
+// Done when: a Meter declared with `var m Meter`, or left zero inside
+// another struct, starts at a Count of 0 and counts what Add records, and
+// meter.go has no NewMeter.
 package zerovalue
 
 // Meter counts requests per route.

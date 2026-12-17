@@ -10,7 +10,7 @@ import (
 // hints explain a build failure of each caller.
 var hints = map[string]string{
 	"blog": "blog was written against the first release, where Make took only a title, and it also stores slug.Make in a variable of type func(string) string. Any change to Make's signature, even a variadic parameter, breaks it.",
-	"feed": "feed calls slug.MakeMax(title, max). The length limit needs a name of its own, next to Make, not a new parameter on Make.",
+	"feed": "feed calls slug.MakeMax(title, max).",
 }
 
 // build runs a caller module the way its own team would, against the

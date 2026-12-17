@@ -60,7 +60,7 @@ func TestNoLibraryInterface(t *testing.T) {
 			return true
 		}
 		if _, isIface := ts.Type.(*ast.InterfaceType); isIface && ts.Name.IsExported() {
-			t.Errorf("prices.go exports interface %s with one implementation: callers define the interfaces they need, so delete it and let Load return the struct", ts.Name.Name)
+			t.Errorf("prices.go exports interface %s with one implementation: callers define the interfaces they need, and returning an interface hides the rest of the value from them", ts.Name.Name)
 		}
 		return true
 	})

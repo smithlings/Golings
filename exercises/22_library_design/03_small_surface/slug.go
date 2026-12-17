@@ -6,12 +6,11 @@
 // its package, and you can change it whenever you like. `go doc -all .`
 // lists what you have promised.
 //
-// TODO:
-//  1. The package promises only what its callers need, which is Make.
-//  2. Make behaves exactly as before.
-//
 // Ask yourself: Which exported name would you regret if it stayed in the API
 // forever?
+//
+// Done when: the package exports only what its callers need, and Make turns
+// every title into the same slug as before.
 package slug
 
 import (

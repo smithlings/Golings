@@ -12,10 +12,11 @@
 // The reports and the tests point at middleware.go, because that is where
 // the status codes are written. Ask where middleware.go gets its answers.
 //
-// TODO:
-//  1. A zero Limiter behind Middleware lets each client through
-//     DefaultRate times at once and then answers 429 with a Retry-After.
-//  2. The package keeps the API it exports now.
+// Done when: a zero Limiter behind Middleware lets each client through
+// DefaultRate times at once, then answers 429 with a Retry-After of 1, and
+// lets the client through again once a token is back; the error Take returns
+// when it refuses matches ErrLimited with errors.Is and names the key; and
+// the package exports exactly what it exports now.
 
 // Package ratelimit limits how often each client, such as an IP address or
 // an API key, may make requests, and provides HTTP middleware that

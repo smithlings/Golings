@@ -20,7 +20,7 @@ import (
 func noPanic(t *testing.T, what string) {
 	t.Helper()
 	if r := recover(); r != nil {
-		t.Errorf("%s panicked: %v. A zero Meter holds a nil map: reading it is fine, writing to it panics, so Add has to make the map the first time it writes", what, r)
+		t.Errorf("%s panicked: %v. A zero Meter holds a nil map: reading it is fine, writing to it panics", what, r)
 	}
 }
 

@@ -3,9 +3,8 @@
 // When callers need more than "which condition" (which field, which line,
 // which status code), return a type that implements error and carries it.
 //
-// To get it back out of a wrapped chain, a type assertion err.(*T) is not
-// enough: it only looks at the outer error. errors.As walks the chain, and
-// since Go 1.26 errors.AsType does the same without a target variable:
+// errors.As finds such a type anywhere in a wrapped chain, and since
+// Go 1.26 errors.AsType does the same without a target variable:
 //
 //	if pe, ok := errors.AsType[*fs.PathError](err); ok {
 //		fmt.Println(pe.Path)

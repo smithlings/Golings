@@ -26,7 +26,7 @@ newer way.
 | 6 Arrays and Slices | 05_slices |
 | 7 Structs | 06_structs |
 | 8 Maps | 07_maps |
-| 9 JSON | 08_json, 22_latest_stdlib/03_json_v2 |
+| 9 JSON | 08_json, 27_latest_stdlib/03_json_v2 |
 | 10 Interfaces | 09_interfaces |
 | 11 Goroutines | 12_goroutines |
 | 12 Channels | 13_channels |
@@ -59,7 +59,7 @@ so 21_ecosystem uses libraries in wide use today.
   layout guide behind 16_project_layout
 - The release notes for every version from [Go 1.18](https://go.dev/doc/go1.18)
   to [Go 1.27](https://go.dev/doc/go1.27), and `api/go1.27.txt` from the Go
-  distribution for 22_latest_stdlib
+  distribution for 27_latest_stdlib
 - The package documentation on [pkg.go.dev](https://pkg.go.dev) for every
   standard package the exercises use
 - Go blog posts:
@@ -85,6 +85,48 @@ so 21_ecosystem uses libraries in wide use today.
   "failed to" out of error messages in 10_errors comes from here.
 - [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562) (UUIDs, version 7
   ordering) and [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) (JSON).
+
+- [smithlings/Golings issue 3](https://github.com/smithlings/Golings/issues/3):
+  the router in 24_idioms/01_router_status, written to look finished and
+  hide a bug.
+- Andreas Zeller and Ralf Hildebrandt, "Simplifying and Isolating
+  Failure-Inducing Input", *IEEE Transactions on Software Engineering*
+  28(2), 2002. Delta debugging, which 25_instinct/01_minimise_repro has
+  the learner do by hand.
+- Andreas Zeller, *Why Programs Fail*, second edition, Morgan Kaufmann,
+  2009, for the scientific method of debugging behind the predictions in
+  24_idioms and 25_instinct.
+- Simon Tatham, [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html),
+  on why a short reproduction is the most useful part of a bug report.
+- [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), for
+  24_idioms; its "Interfaces" section and Rob Pike's
+  [Go Proverbs](https://go-proverbs.github.io/) ("The bigger the interface,
+  the weaker the abstraction") for 24_idioms/09_consumer_interface.
+
+- 22_library_design: [Keeping your modules compatible](https://go.dev/blog/module-compatibility);
+  Rob Pike, [Self-referential functions and the design of options](https://commandcenter.blogspot.com/2014/01/self-referential-functions-and-design.html), 2014;
+  [Testable examples in Go](https://go.dev/blog/examples);
+  the token bucket in [golang.org/x/time/rate](https://pkg.go.dev/golang.org/x/time/rate)
+  and the MDN page on [X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For)
+  for 08_mixed_ratelimit.
+- 23_web_app: the [html/template](https://pkg.go.dev/html/template) and
+  [net/http CrossOriginProtection](https://pkg.go.dev/net/http#CrossOriginProtection)
+  documentation; Filippo Valsorda, [CSRF](https://words.filippo.io/csrf/);
+  the [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html);
+  Alex Edwards, *Let's Go*, for layouts, form re-rendering, PRG and sessions.
+- 24_idioms: [Package names](https://go.dev/blog/package-names), and the
+  standard library source in `$(go env GOROOT)/src` for 08_search_std_must.
+- 25_instinct: [Go Fuzzing](https://go.dev/doc/security/fuzz/) and the
+  [Data Race Detector](https://go.dev/doc/articles/race_detector);
+  [The Go Memory Model](https://go.dev/ref/mem) for 10_mixed_race_stats;
+  the Google SRE book, [Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/),
+  on retries multiplying across layers, for 06_stacked_retries.
+- 26_tooling: [cmd/vet](https://pkg.go.dev/cmd/vet),
+  [The cover story](https://go.dev/blog/cover),
+  [Profiling Go programs](https://go.dev/blog/pprof),
+  [gofmt](https://pkg.go.dev/cmd/gofmt), [go/ast](https://pkg.go.dev/go/ast),
+  the [go/types tutorial](https://github.com/golang/example/tree/master/gotypes),
+  and [git bisect](https://git-scm.com/docs/git-bisect).
 
 ## How the exercises are built
 

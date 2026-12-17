@@ -5,6 +5,35 @@ idea and is checked by `go test`. The early chapters cover the language
 itself, and the later ones cover HTTP, databases, testing and how to lay out
 a project.
 
+## About golings
+
+golings teaches what a test can check: syntax, what the standard library
+does, and a good share of Go's idioms. It does not teach most of what makes
+someone good at Go. Taste, judgement about API design, knowing when an
+abstraction is worth its cost, reading a codebase you did not write, and
+debugging something that only breaks under real load are all things a green
+test cannot show you, and I have not found a way to grade them by machine.
+The judgement chapters (22 to 25) are my attempt to get closer, and they are
+still thin.
+
+So I want to be realistic about the limits. This project will fail to teach
+a lot of what I wish it could. Some of the shortcomings I hope to work on
+are exercises that ask for a short written reason next to the code, more
+practice reading other people's code, and clearer ways to show that a
+solution is good and not just passing. I cannot promise when, or that I will
+get all of them right, and some of them may never be checkable by a runner
+at all.
+
+Please do not read `list` as a measure of how much you know. A finished
+chapter means the tests passed, not that you understand the idea well
+enough to use it on a problem nobody has written an exercise for. The
+[Instinct](#not-included) section below says the same thing more bluntly.
+
+What I hope most is that you enjoy the process: the small moment when a
+failing test turns green, or when a bit of Go you did not know makes a
+function shorter. If you finish with a few of those, and then start a
+program of your own, golings has done its job.
+
 ## Requirements
 
 - Go 1.27 or later. With an older `go` on your PATH and the default
@@ -29,6 +58,21 @@ Other commands: `list` shows progress, `run <chapter>/<exercise>` checks one
 exercise, and `verify` checks them all. The answers are in `solutions/`,
 with the same paths. Look there after you have a passing answer, to compare
 your answer with ours.
+
+Some later exercises ask more of you than a passing test. With a
+`PREDICT.md`, nothing runs until you answer its questions. A staged
+exercise adds tests one stage at a time, and the runner prints what each
+stage cost you next to what it cost the reference solution. The runner
+keeps your first predictions and the code from each stage in `.golings/`,
+which git ignores.
+
+Some later exercises also check how your code is written, by reading the
+source. Code rarely has only one right answer, and a correct solution
+written another way can fail those checks. When that happens the check is
+wrong, not you, and we are sorry for the trouble: this is hard to grade by
+machine. Comment out your version, copy ours from `solutions/`, and compare
+the two. Seeing what we were going for, and where you disagree, is part of
+the lesson.
 
 ## Chapters
 
@@ -55,9 +99,14 @@ your answer with ours.
 | 19_databases | database/sql with SQLite: placeholders, rows, transactions, NULL |
 | 20_stdlib_modern | slog, durations, flag sets, embed, os.Root, html/template |
 | 21_ecosystem | testify, go-cmp, errgroup, cobra, x/time/rate |
-| 22_latest_stdlib | what is new in Go 1.27, rebuilt for every release |
+| 22_library_design | usable zero values, accept interfaces and return structs, a small exported surface, options against config structs, Example functions, sentinel errors as API, not breaking callers, rate-limit middleware tracing a bug to the library behind it |
+| 23_web_app | template layouts, XSS and trusted types, form errors with 422, Post/Redirect/Get, handler dependencies, session cookies, CSRF with CrossOriginProtection, a multi-file notes app (sessions, SQLite) to debug |
+| 24_idioms | habits from other languages rewritten the Go way: ok and err checks, zero values over getters, early return, range over index loops, no bool flags, error strings and %w, errors over panic, names that do not stutter, searching the standard library source |
+| 25_instinct | predicting before running, shrinking a bug, breaking code before fixing it, fuzz failures, parts that fail together, a debugging log, blast radius, staged refactors and their cost |
+| 26_tooling | go vet, coverage, pprof, the race detector, gofmt -r rewrites, go/ast and go/types checkers, git bisect |
+| 27_latest_stdlib | what is new in Go 1.27, rebuilt for every release |
 
-Chapters 10, 16, 21 and 22 each have a README with more background.
+Chapters 10, 16 and 21 to 27 each have a README with more background.
 
 ## Not included
 
@@ -65,6 +114,12 @@ Chapters 10, 16, 21 and 22 each have a README with more background.
 - A guided course. The exercises assume you read the comment at the top of
   each file, and the [Go tour](https://go.dev/tour) or a book alongside.
 - unsafe, cgo, reflection and assembly.
+- Instinct. Chapters 24 to 26 show judgement habits once each, but habits
+  come from practice. Build something of your own alongside and after
+  golings: that is where the habits stick. This is a known issue, and I
+  don't think I can possibly address it in this project. I may or may not
+  create a Debuglings in the future, because I believe this is a skill
+  worth teaching way beyond minor syntax.
 
 ## Known quirks
 
@@ -78,6 +133,13 @@ Chapters 10, 16, 21 and 22 each have a README with more background.
   directory every time it runs unsolved. That is the bug it teaches. Delete
   them once you have solved it.
 - Untested on Windows. CI runs Linux and macOS.
+- 26_tooling/07_find_regression needs git. 26_tooling/01_lost_hits fails
+  `go vet` as shipped, on purpose.
+- 24_idioms/08_search_std_must needs the Go source in `$(go env GOROOT)/src`,
+  which some Linux packages split out.
+- `go.mod` pins the toolchain to go1.27.5, and two exercises refuse to run on
+  any other release because their answers depend on it. With the default
+  `GOTOOLCHAIN=auto`, the go command downloads it for you.
 
 ## Guides
 

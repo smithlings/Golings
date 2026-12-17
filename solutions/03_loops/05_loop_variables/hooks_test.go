@@ -11,7 +11,7 @@ func TestShutdownHooks(t *testing.T) {
 	for i, hook := range hooks {
 		want := "stopping " + services[i]
 		if got := hook(); got != want {
-			t.Errorf("hook %d says %q, want %q", i, got, want)
+			t.Errorf("hook %d says %q, want %q: the per-iteration copy covers only variables the for statement declares; current is declared before the loop, so every closure shares it", i, got, want)
 		}
 	}
 }

@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; }
+.error { color: #b00020; }
+nav { display: flex; gap: 1rem; justify-content: flex-end; }
+nav form, article + form { display: inline; }
+.meta, small { color: #666; }
+textarea, input { display: block; width: 100%; margin-bottom: 0.5rem; }

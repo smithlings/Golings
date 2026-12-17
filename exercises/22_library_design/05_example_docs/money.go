@@ -1,0 +1,58 @@
+// I AM NOT DONE
+
+// An Example function in a _test.go file is documentation that cannot go
+// stale. go doc and pkg.go.dev show it next to the name it documents,
+// which they work out from the function's name: Example, then the type,
+// an underscore and the method. go test runs it and compares what it
+// prints with its // Output: comment. Without that comment it is compiled
+// but never run, so nothing stops it from lying.
+//
+// This file is finished. The work is in example_test.go.
+//
+// TODO:
+//  1. go test runs ExampleParse and checks what it prints.
+//  2. The String method of Money has its own example, run by go test,
+//     that shows a negative amount.
+package money
+
+import (
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+// Money is an amount in the smallest unit of a currency, such as cents.
+type Money struct {
+	Cents    int64
+	Currency string
+}
+
+var errFormat = errors.New(`want "<amount> <currency>", such as "12.50 EUR"`)
+
+// Parse reads an amount with two decimals and a three-letter currency code.
+func Parse(s string) (Money, error) {
+	amount, cur, ok := strings.Cut(s, " ")
+	whole, frac, ok2 := strings.Cut(amount, ".")
+	if !ok || !ok2 || len(frac) != 2 || len(cur) != 3 {
+		return Money{}, fmt.Errorf("parse %q: %w", s, errFormat)
+	}
+	neg := strings.HasPrefix(whole, "-")
+	n, err := strconv.ParseInt(strings.TrimPrefix(whole, "-")+frac, 10, 64)
+	if err != nil {
+		return Money{}, fmt.Errorf("parse %q: %w", s, err)
+	}
+	if neg {
+		n = -n
+	}
+	return Money{Cents: n, Currency: cur}, nil
+}
+
+// String formats m as "EUR 12.50" or "EUR -0.05".
+func (m Money) String() string {
+	sign, c := "", m.Cents
+	if c < 0 {
+		sign, c = "-", -c
+	}
+	return fmt.Sprintf("%s %s%d.%02d", m.Currency, sign, c/100, c%100)
+}

@@ -1,0 +1,10 @@
+{{define "title"}}Sign in{{end}}
+{{define "content"}}
+<h1>Sign in</h1>
+<form method="post" action="/login">
+<input name="name" value="{{.Name}}" placeholder="Name" autocomplete="username">
+<input name="password" type="password" placeholder="Password" autocomplete="current-password">
+{{with .Error}}<p class="error">{{.}}</p>{{end}}
+<button>Sign in</button>
+</form>
+{{end}}

@@ -1,15 +1,14 @@
-// Assigning a struct copies its fields. But a slice field is a small header
-// pointing at an array, so the copy points at the same array: the struct
-// copy is shallow.
+// Assigning a struct copies its fields. A slice field is only a small
+// header (pointer, length, capacity), so copying the struct copies that
+// header, not the elements.
 //
-//	b := a           // b.Tags and a.Tags share one backing array
-//	b.Tags[0] = "x"  // a.Tags[0] is now "x" too
+// To give a copy its own elements, clone the slice field too:
 //
-// To make the copy independent, clone the slice field too (slices.Clone).
+//	b := a
+//	b.Tags = slices.Clone(a.Tags)
 //
 // TODO:
-//  1. Run the test: editing a line on the duplicate changes the original.
-//  2. Make Duplicate give the new invoice its own copy of Lines.
+//  1. Make Duplicate give the new invoice its own copy of Lines.
 package invoice
 
 import "slices"

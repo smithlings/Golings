@@ -10,8 +10,7 @@
 //	main.go            package main: `go run .` and `go install` work
 //	todo/todo.go       import "github.com/acme/todo/todo"
 //
-// The official guide is https://go.dev/doc/modules/layout. Read
-// exercises/16_project_layout/README.md for the whole chapter's rules.
+// See https://go.dev/doc/modules/layout and this chapter's README.
 //
 // TODO, inside testdata/project:
 //  1. Move src/main.go to the project root and src/todo/ to todo/.

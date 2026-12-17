@@ -1,17 +1,16 @@
-// An interface value holds two things: a type and a value. It is nil
-// only when both are empty. Store a nil *T in it and the interface now has a
-// type, *T, so it is not nil, even though the pointer inside is.
+// An interface value holds two things: a dynamic type and a value. It is
+// nil only when both are empty, which is what the caller's
+// "if err != nil" checks.
 //
-//	var p *os.PathError = nil
-//	var err error = p
-//	fmt.Println(err == nil) // false
+// A function that returns error says "no error" with a plain nil:
 //
-// This catches out functions that build a typed error in a variable and
-// return it as error: the caller's "if err != nil" fires on success.
+//	if ok {
+//		return nil
+//	}
+//	return &ParseError{Line: n}
 //
 // TODO:
-//  1. Run the exercise: a valid email still comes back as a non-nil error.
-//  2. Fix Validate so the success path returns a true nil error. Keep the
+//  1. Fix Validate so the success path returns a true nil error. Keep the
 //     *ValidationError for the failure path.
 package validate
 

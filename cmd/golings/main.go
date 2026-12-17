@@ -6,17 +6,27 @@ import (
 	"context"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/smithlings/golings/internal/linediff"
+	"github.com/smithlings/golings/internal/predict"
 )
 
 const marker = "// I AM NOT DONE"
+
+// state holds what the runner records about the learner's progress:
+// first predictions and the code as it stood when each stage first passed.
+// It is gitignored.
+const state = ".golings"
 
 const usage = `usage: go run ./cmd/golings <command>
 
@@ -72,9 +82,18 @@ func main() {
 
 type result struct {
 	dir     string
-	passed  bool // go test succeeded
+	passed  bool // go test succeeded at every stage
 	pending bool // the marker is still in a source file
 	output  string
+
+	unanswered []string // questions in PREDICT.md with no answer yet
+	prediction string   // the first filled-in PREDICT.md, for comparison
+	stage      int      // the stage that failed, when passed is false
+	stages     int      // how many stages the exercise has (1 for most)
+	stageNote  string   // the instructions of the stage that failed
+	cost       []string // one line per stage after the first that has passed
+	refDiffs   []string // what the reference changed in those stages, with why
+	perf       []string // benchmarks against the reference, per passed stage
 }
 
 func (r result) done() bool { return r.passed && !r.pending }
@@ -98,12 +117,239 @@ func exercises(root string) ([]string, error) {
 	return slices.Compact(dirs), err
 }
 
+// check runs one exercise. It runs nothing while PREDICT.md has an
+// unanswered question. Then it runs the tests one stage at a time: stage N
+// adds the test files named *_stageN_test.go, which are built only with the
+// stageN tag, so a learner sees a stage only once the one before it passes.
 func check(ctx context.Context, dir string) result {
-	cmd := exec.CommandContext(ctx, "go", "test", "-race", "./"+filepath.ToSlash(dir))
-	out, err := cmd.CombinedOutput()
-	r := result{dir: dir, passed: err == nil, output: string(out)}
-	r.pending = hasMarker(dir)
+	r := result{dir: dir, pending: hasMarker(dir), stages: stageCount(dir)}
+	if doc, err := os.ReadFile(filepath.Join(dir, "PREDICT.md")); err == nil {
+		if r.unanswered = predict.Unanswered(string(doc)); len(r.unanswered) > 0 {
+			r.output = "PREDICT.md has unanswered questions"
+			return r
+		}
+		r.prediction = keepPrediction(dir, doc)
+	}
+	for n := 1; n <= r.stages; n++ {
+		args := []string{"test", "-race"}
+		if n > 1 {
+			var tags []string
+			for i := 2; i <= n; i++ {
+				tags = append(tags, "stage"+strconv.Itoa(i))
+			}
+			args = append(args, "-tags", strings.Join(tags, ","))
+		}
+		out, err := exec.CommandContext(ctx, "go", append(args, "./"+filepath.ToSlash(dir))...).CombinedOutput()
+		r.output = string(out)
+		if err != nil {
+			r.stage = n
+			r.stageNote = stageNote(dir, n)
+			return r
+		}
+		line, ref, perf := recordStage(ctx, dir, n)
+		if line != "" {
+			r.cost = append(r.cost, line)
+			r.refDiffs = append(r.refDiffs, ref...)
+		}
+		r.perf = append(r.perf, perf...)
+	}
+	r.passed = true
 	return r
+}
+
+// stageCount returns 1 plus the highest N of any *_stageN_test.go in dir.
+func stageCount(dir string) int {
+	n := 1
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if s, ok := stageOf(e.Name()); ok {
+			n = max(n, s)
+		}
+	}
+	return n
+}
+
+func stageOf(file string) (int, bool) {
+	base, ok := strings.CutSuffix(file, "_test.go")
+	if !ok {
+		return 0, false
+	}
+	i := strings.LastIndex(base, "_stage")
+	if i < 0 {
+		return 0, false
+	}
+	n, err := strconv.Atoi(base[i+len("_stage"):])
+	return n, err == nil && n >= 2
+}
+
+// stageNote returns the comment block at the top of stage n's test file,
+// below its build line. That comment is the stage's instructions.
+func stageNote(dir string, n int) string {
+	if n < 2 {
+		return ""
+	}
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if s, ok := stageOf(e.Name()); !ok || s != n {
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		if err != nil {
+			return ""
+		}
+		var note []string
+		for line := range strings.Lines(string(data)) {
+			line = strings.TrimRight(line, "\r\n")
+			switch {
+			case strings.HasPrefix(line, "//go:build"), strings.HasPrefix(line, "// Reference:"):
+			case strings.HasPrefix(line, "//"):
+				note = append(note, strings.TrimPrefix(strings.TrimPrefix(line, "//"), " "))
+			case strings.TrimSpace(line) == "" && len(note) == 0:
+			default:
+				return strings.TrimSpace(strings.Join(note, "\n"))
+			}
+		}
+		return strings.TrimSpace(strings.Join(note, "\n"))
+	}
+	return ""
+}
+
+// learning reports whether dir is one of the learner's exercises, as
+// opposed to a solution. Only those leave a record in state.
+func learning(dir string) bool {
+	return strings.HasPrefix(filepath.ToSlash(dir), "exercises/")
+}
+
+// keepPrediction saves the first filled-in PREDICT.md of an exercise and
+// returns the saved copy. Later edits do not replace it: the point is to
+// compare the guess made before the run with what the run showed.
+func keepPrediction(dir string, doc []byte) string {
+	if !learning(dir) {
+		return ""
+	}
+	path := filepath.Join(state, "predictions", name(dir)+".md")
+	if saved, err := os.ReadFile(path); err == nil {
+		return string(saved)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err == nil {
+		os.WriteFile(path, doc, 0o644)
+	}
+	return string(doc)
+}
+
+// recordStage saves the learner's code the first time stage n passes. For
+// n > 1 it returns a line comparing what the stage changed in the learner's
+// code with what it changed in the reference solution, which keeps a copy
+// per stage in testdata/reference/stageN/ under solutions/, and the
+// reference's change itself, headed by the stage's "// Reference:" note.
+// Only code lines count: comments and blank lines are free.
+//
+// When the exercise has benchmarks, it also measures the stage once, when it
+// first passes, and keeps the result in perf.txt next to the snapshot.
+func recordStage(ctx context.Context, dir string, n int) (string, []string, []string) {
+	if !learning(dir) || stageCount(dir) < 2 {
+		return "", nil, nil
+	}
+	snaps := filepath.Join(state, "stages", name(dir))
+	cur := filepath.Join(snaps, "stage"+strconv.Itoa(n))
+	perfFile := filepath.Join(cur, "perf.txt")
+	if _, err := os.Stat(cur); err != nil {
+		if err := copySources(dir, cur); err != nil {
+			return "", nil, nil
+		}
+		if lines := measure(ctx, dir, n); lines != nil {
+			os.WriteFile(perfFile, []byte(strings.Join(lines, "\n")+"\n"), 0o644)
+		}
+	}
+	var perf []string
+	if data, err := os.ReadFile(perfFile); err == nil {
+		perf = strings.Split(strings.TrimSpace(string(data)), "\n")
+	}
+	if n < 2 {
+		return "", nil, perf
+	}
+	prev := filepath.Join(snaps, "stage"+strconv.Itoa(n-1))
+	mine := linediff.Files(readCode(prev), readCode(cur))
+	refs := filepath.Join("solutions", name(dir), "testdata", "reference")
+	refA := readCode(filepath.Join(refs, "stage"+strconv.Itoa(n-1)))
+	refB := readCode(filepath.Join(refs, "stage"+strconv.Itoa(n)))
+	ref := linediff.Files(refA, refB)
+	line := fmt.Sprintf("stage %d touched %s of your code. The reference touched %s.", n, describe(mine), describe(ref))
+	diff := []string{fmt.Sprintf("Stage %d, reference:", n)}
+	if why := referenceNote(dir, n); why != "" {
+		diff = append(diff, "  Why: "+why)
+	}
+	for _, file := range slices.Sorted(maps.Keys(refB)) {
+		for _, l := range linediff.Diff(refA[file], refB[file]) {
+			diff = append(diff, "    "+l)
+		}
+	}
+	return line, diff, perf
+}
+
+// referenceNote returns the text after "// Reference:" in stage n's test
+// file: why the reference solution's change was the size it was.
+func referenceNote(dir string, n int) string {
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if s, ok := stageOf(e.Name()); !ok || s != n {
+			continue
+		}
+		data, _ := os.ReadFile(filepath.Join(dir, e.Name()))
+		for line := range strings.Lines(string(data)) {
+			if why, ok := strings.CutPrefix(strings.TrimSpace(line), "// Reference:"); ok {
+				return strings.TrimSpace(why)
+			}
+		}
+	}
+	return ""
+}
+
+// readCode is readSources with comments and blank lines removed.
+func readCode(dir string) map[string]string {
+	files := readSources(dir)
+	for name, body := range files {
+		files[name] = linediff.CodeOnly(body)
+	}
+	return files
+}
+
+func describe(s linediff.Stats) string {
+	if s.Files == 0 {
+		return "nothing"
+	}
+	files := "file"
+	if s.Files > 1 {
+		files = "files"
+	}
+	return fmt.Sprintf("+%d -%d lines in %d %s", s.Added, s.Removed, s.Files, files)
+}
+
+// readSources returns the non-test .go files directly in dir.
+func readSources(dir string) map[string]string {
+	files := make(map[string]string)
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".go") || strings.HasSuffix(e.Name(), "_test.go") {
+			continue
+		}
+		if data, err := os.ReadFile(filepath.Join(dir, e.Name())); err == nil {
+			files[e.Name()] = string(data)
+		}
+	}
+	return files
+}
+
+func copySources(from, to string) error {
+	if err := os.MkdirAll(to, 0o755); err != nil {
+		return err
+	}
+	for file, body := range readSources(from) {
+		if err := os.WriteFile(filepath.Join(to, file), []byte(body), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func hasMarker(dir string) bool {
@@ -154,6 +400,10 @@ func list(ctx context.Context) error {
 			done++
 		case r.passed:
 			status = "pass (remove marker)"
+		case len(r.unanswered) > 0:
+			status = "todo (predict first)"
+		case r.stages > 1:
+			status = fmt.Sprintf("todo (stage %d of %d)", r.stage, r.stages)
 		}
 		fmt.Printf("%-50s %s\n", name(r.dir), status)
 	}
@@ -224,13 +474,63 @@ func runOne(ctx context.Context, exercise string) error {
 
 func report(r result) {
 	switch {
+	case len(r.unanswered) > 0:
+		fmt.Printf("PREDICT  %s\n\nAnswer every question in PREDICT.md before the tests run.\n", name(r.dir))
+		fmt.Println("A wrong guess is fine. Comparing it with what happens is the lesson.")
+		fmt.Println()
+		for _, q := range r.unanswered {
+			fmt.Printf("  - %s\n", q)
+		}
+		return
 	case !r.passed:
-		fmt.Printf("FAIL  %s\n\n%s\n", name(r.dir), r.output)
+		fmt.Printf("FAIL  %s%s\n\n", name(r.dir), stageLabel(r))
+		if r.stageNote != "" {
+			fmt.Printf("%s\n\n", r.stageNote)
+		}
+		fmt.Printf("%s\n", strings.TrimRight(r.output, "\n"))
 	case r.pending:
 		fmt.Printf("PASS  %s\n\nDelete the %q line to move on.\n", name(r.dir), marker)
 	default:
 		fmt.Printf("DONE  %s\n", name(r.dir))
 	}
+	if len(r.cost) > 0 {
+		fmt.Println("\nWhat each stage cost:")
+		for _, line := range r.cost {
+			fmt.Printf("  %s\n", line)
+		}
+		fmt.Println("\nThis is not a grade. A small change can be a patch you will regret and a")
+		fmt.Println("big one can be the right rebuild. The runner cannot judge a design. People")
+		fmt.Println("can: show your stage diffs to someone you trust, or post them where Go")
+		fmt.Println("programmers review code, and ask what they would have done. Your code")
+		fmt.Printf("as it stood after each stage is in %s.\n", filepath.Join(state, "stages", name(r.dir)))
+		if len(r.perf) > 0 {
+			fmt.Println("\nSpeed and memory, measured once when each stage first passed:")
+			for _, line := range r.perf {
+				fmt.Printf("  %s\n", line)
+			}
+			fmt.Println("Faster is not automatically better. Ask whether the difference matters")
+			fmt.Println("for how the code is used before you trade readability for it.")
+		}
+		if r.passed {
+			fmt.Println()
+			for _, line := range r.refDiffs {
+				fmt.Println(line)
+			}
+		}
+	}
+	if r.prediction != "" {
+		fmt.Printf("\nYour first prediction (kept in %s):\n", filepath.Join(state, "predictions"))
+		for _, s := range predict.Parse(r.prediction) {
+			fmt.Printf("  %s\n%s\n", s.Question, indent(s.Answer))
+		}
+	}
+}
+
+func stageLabel(r result) string {
+	if r.stages < 2 {
+		return ""
+	}
+	return fmt.Sprintf("  (stage %d of %d)", r.stage, r.stages)
 }
 
 func watch(ctx context.Context) error {

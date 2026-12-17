@@ -1,3 +1,6 @@
 # The source book is copyrighted; keep your own copy out of the repo.
 *.pdf
 /golings
+
+# What the runner records about your progress.
+/.golings/

@@ -10,9 +10,6 @@
 //		return func() int { n++; return n }
 //	}
 //
-// Where the variable is declared decides how long it lives: declared
-// inside the literal, it is fresh on every call.
-//
 // TODO:
 //  1. Run the exercise: every ID ends in 1.
 //  2. Fix NewIDGenerator so each generator keeps its own counter across

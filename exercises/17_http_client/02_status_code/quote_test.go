@@ -25,7 +25,7 @@ func TestQuote(t *testing.T) {
 
 	got, err = Quote(srv.Client(), srv.URL+"/down")
 	if err == nil {
-		t.Fatalf("Quote(/down) = %q, nil. A 503 must be an error, not a quote", got)
+		t.Fatalf("Quote(/down) = %q, nil. A 503 is still a valid HTTP response, so client.Get gives err == nil and the body is the error page. It must be an error, not a quote", got)
 	}
 	if !strings.Contains(err.Error(), "503") {
 		t.Errorf("error %q should mention the status, 503", err)

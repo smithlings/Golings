@@ -10,7 +10,7 @@
 //	type Text interface { ~string } // string, and any type Name string
 //
 // TODO:
-//  1. Read the compiler error: Cents and Celsius do not satisfy Number.
+//  1. Run the exercise and read the compiler error.
 //  2. Fix Number so named types built on its types are accepted too.
 package money
 

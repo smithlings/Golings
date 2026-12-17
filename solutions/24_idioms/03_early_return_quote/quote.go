@@ -1,0 +1,60 @@
+// Go code keeps the happy path at the left margin. Check for each problem,
+// return as soon as you find one, and carry on unindented. A reader can then
+// read the left edge of a function to see what it does when all goes well,
+// and each error sits next to the check that produced it.
+//
+// Nesting each check inside the last does the opposite: the error for a
+// check ends up far below it, and a branch with no else is hard to see.
+// Open almost any function in $(go env GOROOT)/src/strconv or net/url for
+// the usual shape.
+//
+// TODO:
+//  1. Restructure Quote so no if is nested more than two deep.
+//  2. Every order in the test table must get its listed cost or error.
+package quote
+
+import "errors"
+
+var (
+	ErrNoCountry = errors.New("no destination country")
+	ErrBadWeight = errors.New("weight must be positive")
+	ErrTooHeavy  = errors.New("parcel over 30 kg")
+	ErrNoRoute   = errors.New("no route to country")
+)
+
+// Order is a parcel to ship.
+type Order struct {
+	Country     string
+	WeightGrams int
+	Express     bool
+}
+
+type rate struct{ base, perKg int }
+
+var rates = map[string]rate{
+	"DE": {base: 499, perKg: 100},
+	"FR": {base: 699, perKg: 150},
+}
+
+// Quote returns the shipping cost in cents: the country's base rate plus its
+// rate for every started kilogram, doubled for express.
+func Quote(o Order) (int, error) {
+	if o.Country == "" {
+		return 0, ErrNoCountry
+	}
+	if o.WeightGrams <= 0 {
+		return 0, ErrBadWeight
+	}
+	if o.WeightGrams > 30000 {
+		return 0, ErrTooHeavy
+	}
+	r, ok := rates[o.Country]
+	if !ok {
+		return 0, ErrNoRoute
+	}
+	cost := r.base + r.perKg*((o.WeightGrams+999)/1000)
+	if o.Express {
+		cost *= 2
+	}
+	return cost, nil
+}

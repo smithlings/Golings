@@ -17,6 +17,8 @@
 //  1. Run the exercise: the race detector flags the append.
 //  2. Pre-size the result slice and write each size at its file's index,
 //     so the output order matches the input order.
+//
+// Ask yourself: Why does writing scores[i] need no lock when append does?
 package resultsbyindex
 
 import "sync"

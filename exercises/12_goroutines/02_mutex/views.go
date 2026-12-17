@@ -22,6 +22,9 @@
 // TODO:
 //  1. Run the exercise and read the race report.
 //  2. Add a sync.Mutex to Views and lock it in both Hit and Count.
+//
+// Ask yourself: Which reads would race if they skipped the lock, and why is the
+// lock next to the data?
 package mutex
 
 // Views counts page views per path. Handlers call Hit concurrently.

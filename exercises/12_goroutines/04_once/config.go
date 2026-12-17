@@ -18,6 +18,9 @@
 // TODO:
 //  1. Make Config load the settings exactly once, even when many request
 //     handlers call it at the same time. One line is enough.
+//
+// Ask yourself: What happens to the other callers while the first call is still
+// running?
 package once
 
 var loads int // how many times the file was read, checked by the test

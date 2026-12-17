@@ -7,9 +7,9 @@
 // A *template.Template is not one template but a set of named templates
 // that can call each other. Each name exists once in a set: define it
 // again and the new body replaces the old one. Parse adds to the set it
-// is called on and hands back that same set. Clone is the one method that
-// gives you a separate set, so later definitions in the copy leave the
-// original alone.
+// is called on and hands back that same set, so two pages parsed into one
+// set are really one set. If a set must stay as it is, it has to be
+// copied first, and *template.Template has a method for that.
 //
 // Done when: Render draws every page inside the layout with its own title
 // and content, whatever order the pages are parsed in, and no two pages

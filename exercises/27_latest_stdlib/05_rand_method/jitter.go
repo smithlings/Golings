@@ -5,7 +5,10 @@
 // method that matches the top-level rand.N.
 //
 //	r := rand.New(rand.NewPCG(1, 2)) // seeded: same numbers every run
-//	d := r.N(500 * time.Millisecond) // a time.Duration in [0, 500ms)
+//	die := r.N(6) + 1                // an int from 1 to 6
+//
+// The argument can be any integer type, including time.Duration, and the
+// result has that type.
 //
 // Before 1.27 only the top-level rand.N was generic, and code with its own
 // *Rand wrote time.Duration(r.Int64N(int64(max))). When a function takes a

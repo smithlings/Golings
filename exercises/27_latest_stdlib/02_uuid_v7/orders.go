@@ -13,7 +13,8 @@
 // NewOrderID makes now do not sort by time, and checking their length does
 // not validate anything.
 //
-// The version is the high four bits of byte 6: u[6]>>4.
+// A UUID is 16 bytes, and its version number sits in the high four bits of
+// byte 6.
 //
 // Done when: IDs from NewOrderID sort in the order they were made and are
 // in canonical 8-4-4-4-12 form, and ValidOrderID accepts those and rejects

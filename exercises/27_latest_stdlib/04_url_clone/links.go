@@ -4,12 +4,11 @@
 // u.RawQuery changes base for every later caller. url.Values is a map, so
 // assigning it shares it the same way.
 //
-// Go 1.27 added deep copies for both:
+// Go 1.27 gave both url.URL and url.Values a Clone method that returns an
+// independent deep copy, the way slices.Clone and maps.Clone do for their
+// types.
 //
-//	u := base.Clone()          // *url.URL
-//	q := defaults.Clone()      // url.Values
-//
-// Before Go 1.27 the usual copy was `c := *base`, a shallow copy that
+// Before Go 1.27 the usual copy of a URL was `c := *u`, a shallow copy that
 // shares the *url.Userinfo pointer.
 //
 // Done when: each PageLink result is right however many times PageLink is

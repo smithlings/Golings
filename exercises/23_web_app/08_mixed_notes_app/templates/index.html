@@ -1,0 +1,13 @@
+{{define "title"}}Notes ({{len .Notes}}){{end}}
+{{define "content"}}
+<ul class="notes">
+{{range .Notes}}<li><a href="/notes/{{.ID}}">{{.Title}}</a> <small>{{date .Created}}</small></li>
+{{else}}<li>No notes yet.</li>
+{{end}}</ul>
+<form method="post" action="/notes">
+<input name="title" value="{{.Title}}" placeholder="Title">
+<textarea name="body" rows="6">{{.Body}}</textarea>
+{{with .Error}}<p class="error">{{.}}</p>{{end}}
+<button>Add note</button>
+</form>
+{{end}}

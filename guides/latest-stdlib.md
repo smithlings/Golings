@@ -33,27 +33,38 @@ Using Go 1.28 as the example.
 1. Install Go 1.28 and change the `go` line in `go.mod` to `go 1.28`. Update
    the Go version in `.github/workflows/ci.yml` and in the README's
    requirements.
-2. Run `go run ./cmd/golings verify solutions`. A release can change
+2. Change the `toolchain` line in `go.mod` and `Release` in
+   `internal/gotool/gotool.go` to the new release (the test in that package
+   fails until both agree). Then redo the answers that depend on the
+   release, because their tests refuse to run on any other one:
+   - `24_idioms/08_search_std_must`: recount the packages under
+     `$(go env GOROOT)/src` with a `func Must...`, and update the hash and
+     the count in the solution's ANSWER.
+   - `26_tooling/03_slow_report`: rerun the profile and confirm the hot
+     function is still the one in ANSWER. A compiler change to inlining can
+     move it.
+   Also bump `Release` for a point release when either answer changes.
+3. Run `go run ./cmd/golings verify solutions`. A release can change
    behaviour as well as add API. Go 1.27 changed some `encoding/json` error
    text and made `go test` run the `stdversion` check. Fix anything that
    fails before moving files.
-3. Move each 1.27 exercise to the chapter its table row names, in both
+4. Move each 1.27 exercise to the chapter its table row names, in both
    `exercises/` and `solutions/`. Put it before that chapter's mixed
    exercise and renumber the chapter so there are no gaps.
-4. Edit the moved headers. "Go 1.27 added X" becomes a plain explanation of
+5. Edit the moved headers. "Go 1.27 added X" becomes a plain explanation of
    X with "(since Go 1.27)" after the first mention. Drop sentences that only
    made sense next to the other 1.27 exercises.
-5. Delete the 1.27 mixed exercise from both trees.
-6. Apply rule 4: grep the other chapters, `guides/writing-exercises.md`'s
+6. Delete the 1.27 mixed exercise from both trees.
+7. Apply rule 4: grep the other chapters, `guides/writing-exercises.md`'s
    table of old and new idioms, and `exercises/21_ecosystem/README.md` for
    anything 1.28 makes outdated.
-7. Read the [Go 1.28 release notes](https://go.dev/doc/go1.28) and
+8. Read the [Go 1.28 release notes](https://go.dev/doc/go1.28) and
    `$(go env GOROOT)/api/go1.28.txt`. Pick the changes a working Go
    programmer will meet. Write one exercise each, then a mixed exercise that
    also uses at least one earlier chapter.
-8. Rewrite the chapter README: the release and its month, the table with a
+9. Rewrite the chapter README: the release and its month, the table with a
    destination for every exercise, and the list of changes left out with the
    reason for each.
-9. Run both checks from the README's "Checking the repo" section: every
+10. Run both checks from the README's "Checking the repo" section: every
    exercise fails as shipped, every solution passes.
-10. Add any new source you used to `CREDITS.md`.
+11. Add any new source you used to `CREDITS.md`.

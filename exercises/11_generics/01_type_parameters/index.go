@@ -18,7 +18,7 @@
 // Read the compiler error: IndexBy only accepts []User.
 //
 // Done when: IndexBy indexes each User by their email and products by their
-// int ID, with the key type K and item type V chosen by the caller.
+// int ID, using whatever key function the caller passes.
 package index
 
 type User struct {

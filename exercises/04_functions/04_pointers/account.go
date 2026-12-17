@@ -4,9 +4,9 @@
 // function change the caller's variable, pass a pointer to it. &x takes
 // the address of x, and *p reads or writes the value p points at.
 //
-//	func Double(n *int) { *n *= 2 } // writes through the pointer
-//	x := 4
-//	Double(&x)                      // x is now 8
+//	func Swap(a, b *string) { *a, *b = *b, *a } // writes through the pointers
+//	first, second := "ada", "grace"
+//	Swap(&first, &second)                       // first is now "grace"
 //
 // Assigning to the pointer itself (p = ...) only changes the local copy
 // of the address, never the caller's variable.

@@ -10,7 +10,8 @@
 // HTTP handler, a job runner) is the one place that logs.
 //
 //	if err != nil {
-//		return fmt.Errorf("charge card %s: %w", last4, err) // no log here
+//		log.Printf("charge failed: %v", err) // logged here, and again above
+//		return err
 //	}
 //
 // Done when: a bad row makes an Importer's Import return an error that

@@ -8,14 +8,15 @@
 //
 // The init and post parts may set several variables at once:
 //
-//	for lo, hi := 0, len(s)-1; lo < hi; lo, hi = lo+1, hi-1 { ... }
+//	for a, b := 0, 1; a < 100; a, b = b, a+b { ... } // Fibonacci numbers
 //
 // TODO:
 //  1. Backoff returns the delay before each retry attempt. The first is
-//     base, and each one after is double the previous. Write it with
-//     the shape of for that fits a counted loop with two changing values.
+//     base, and each one after is double the previous.
 //  2. Halvings counts how many times n can be halved (integer division)
-//     before it reaches 1 or less. Pick the shape that fits.
+//     before it reaches 1 or less.
+//
+// Pick the shape of for that fits each one.
 //
 // Done when: Backoff(100ms, 4) is 100ms 200ms 400ms 800ms, Backoff(1s, 0)
 // is empty, and Halvings(8) is 3, Halvings(9) is 3, Halvings(1) is 0.

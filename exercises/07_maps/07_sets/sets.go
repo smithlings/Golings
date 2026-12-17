@@ -3,9 +3,9 @@
 // Go has no set type. The idiom is a map whose values carry nothing:
 // struct{} takes zero bytes, unlike bool.
 //
-//	seen := map[string]struct{}{}
-//	seen["ada"] = struct{}{}       // add
-//	_, ok := seen["ada"]           // membership
+//	online := map[int]struct{}{7: {}, 9: {}} // elements are the keys
+//	delete(online, 7)
+//	len(online) // 1
 //
 // Giving it a name and methods makes call sites read well.
 //

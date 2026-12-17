@@ -2,17 +2,15 @@
 
 // slices.Sort sorts anything ordered (numbers, strings). For structs, use
 // slices.SortFunc with a comparison that returns negative, zero or positive.
-// cmp.Compare(a, b) builds that from two ordered values, and cmp.Or returns
-// its first non-zero argument, which chains tie-breakers:
+// cmp.Compare(a, b) builds that from two ordered values:
 //
-//	slices.SortFunc(people, func(a, b Person) int {
-//		return cmp.Or(
-//			cmp.Compare(a.Last, b.Last),   // by last name,
-//			cmp.Compare(a.First, b.First), // then first name
-//		)
+//	slices.SortFunc(words, func(a, b string) int {
+//		return cmp.Compare(len(a), len(b)) // shortest first
 //	})
 //
-// Swap the arguments, cmp.Compare(b.X, a.X), to sort descending.
+// cmp.Or returns its first non-zero argument. Since Compare gives 0 for a
+// tie, Or can chain tie-breakers: later comparisons only count when the
+// earlier ones say equal. Swapping the two operands reverses a comparison.
 //
 // TODO:
 //  1. Sort newest first: higher Major first, then higher Minor.

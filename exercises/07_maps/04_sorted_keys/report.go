@@ -6,8 +6,8 @@
 //
 // Run the test a few times and watch the output order change.
 //
-// maps.Keys returns an iterator over a map's keys, and slices.Sorted
-// collects an iterator into a sorted slice.
+// Since Go 1.23 the maps package returns iterators over a map's keys or
+// values, and slices.Sorted collects any iterator into a sorted slice.
 //
 // Done when: Report lists the keys in alphabetical order, the same on every
 // run.

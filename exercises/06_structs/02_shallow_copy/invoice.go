@@ -7,9 +7,6 @@
 // The two structs are separate, but their slice fields share one backing
 // array: writing an element through one shows up in the other.
 //
-// TODO:
-//  1. Make Duplicate give the new invoice its own copy of Lines.
-//
 // Done when: Duplicate returns the Invoice under the new number, and
 // editing a Line in the duplicate leaves the original unchanged.
 package invoice

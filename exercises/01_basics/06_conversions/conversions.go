@@ -3,11 +3,11 @@
 // Go never converts between types implicitly. Numbers convert with T(x):
 // float64(n), int(f). Text to and from numbers goes through strconv:
 //
-//	strconv.Itoa(65)          // "65"
-//	n, err := strconv.Atoi(s) // err != nil when s is not a number
+//	strconv.FormatInt(255, 16)            // "ff": an int64 as base-16 text
+//	ok, err := strconv.ParseBool("maybe") // err != nil
 //
-// Always handle the error. A failed Atoi returns 0, which looks like a
-// real answer.
+// Always handle the error. A failed parse returns a zero value, which looks
+// like a real answer. Base 10 has shorter names for these two conversions.
 //
 // TODO:
 //  1. Fix Label so a port of 8080 gives "port 8080".

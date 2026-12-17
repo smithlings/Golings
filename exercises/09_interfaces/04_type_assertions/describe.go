@@ -11,10 +11,8 @@
 //	}
 //
 // A type assertion asks for one type. The one-value form panics if it is
-// wrong, and the comma-ok form never panics.
-//
-// That second form is how optional behaviour is checked: "if this writer
-// can also flush, flush it".
+// wrong, and the comma-ok form never panics. The type asked for can be an
+// interface too, which checks that the value has those methods.
 //
 // Done when: Describe returns the text in the test's table for each value
 // (a string, int, bool, []string, nil, and "unsupported <type>" for anything

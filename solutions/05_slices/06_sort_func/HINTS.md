@@ -12,5 +12,5 @@ in order of importance and the later ones only decide ties.
 
 ## Direction
 
-Swap the two arguments of cmp.Compare for the keys that sort descending,
+Swap the two operands of cmp.Compare for the keys that sort descending,
 Major and Minor. Name stays in the normal order and goes last.

@@ -4,10 +4,11 @@
 // which status code), return a type that implements error and carries it.
 //
 // errors.As finds such a type anywhere in a wrapped chain, and since
-// Go 1.26 errors.AsType does the same without a target variable:
+// Go 1.26 errors.AsType does the same without a target variable. The type
+// can be an interface too:
 //
-//	if pe, ok := errors.AsType[*fs.PathError](err); ok {
-//		fmt.Println(pe.Path)
+//	if ne, ok := errors.AsType[net.Error](err); ok && ne.Timeout() {
+//		retry()
 //	}
 //
 // Done when: BadField returns the field of a *FieldError found anywhere in

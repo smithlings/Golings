@@ -7,8 +7,8 @@
 // null and an empty slice as []. A JavaScript client doing tags.map(...)
 // crashes on null.
 //
-//	var a []string  // nil: json "null"
-//	b := []string{} // empty, not nil: json "[]"
+//	type Page struct{ Items []string }
+//	json.Marshal(Page{}) // {"Items":null}: the field is a nil slice
 //
 // TODO:
 //  1. Run the test and see "null" in the JSON.

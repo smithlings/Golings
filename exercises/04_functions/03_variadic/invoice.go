@@ -7,12 +7,13 @@
 //	Log("info")                 // parts is nil
 //	Log("info", "a", "b")       // parts is []string{"a", "b"}
 //
-// To pass a slice you already have, spread it with ...:
+// To pass a slice you already have, put ... after it in the call. The
+// built-in append works this way when you add one slice to another:
 //
-//	Log("info", fields...)
+//	all = append(all, more...)
 //
-// A slice is not converted automatically: Log("info", fields) does not
-// compile.
+// A slice is not converted automatically: without the dots it counts as one
+// single argument of the wrong type.
 //
 // TODO:
 //  1. Run the exercise and read the compile error.

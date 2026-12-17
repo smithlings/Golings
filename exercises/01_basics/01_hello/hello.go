@@ -8,7 +8,7 @@
 // outside the package can use them. fmt.Sprintf builds a string from a
 // format, and %s in the format prints a string.
 //
-//	func Shout(word string) string { return fmt.Sprintf("%s!", word) }
+//	fmt.Sprintf("%s has %d open ports", host, n) // %d prints an integer
 //
 // TODO:
 //  1. Make Greeting greet the name it is given.

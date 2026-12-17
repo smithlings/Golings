@@ -4,8 +4,7 @@ Read ids.go, then write your answer under each question and save. The
 runner does not run the tests until every question has an answer. It keeps
 your first answers, so you can compare them with what the tests show.
 
-## If you move `next := 0` out of the literal into NewIDGenerator, does orders() in the test return "ord-1" or "ord-4"?
+## What do the first three calls of one generator from NewIDGenerator("inv") return as shipped?
 
-"ord-1". Each call to NewIDGenerator declares a new next, so every
-generator has its own counter. The literals only share a variable when
-they come from the same call.
+"inv-1" each time. next is declared inside the literal, so every call
+starts a fresh counter at 0 and adds one to it.

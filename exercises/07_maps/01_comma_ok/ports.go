@@ -2,10 +2,10 @@
 
 // Reading a missing key from a map does not fail: it returns the value
 // type's zero value. For map[string]int that is 0, which looks like data.
-// The "comma ok" form tells you whether the key was there:
+// A second result tells you whether the key was there:
 //
-//	price, ok := prices["espresso"]
-//	if !ok { ... } // not on the menu, as opposed to free
+//	_, dup := seen[orderID]
+//	if dup { ... } // the key is present, whatever its value
 //
 // Done when: PortFor returns the registered port, and for a service that is
 // not registered returns an error that names the service.

@@ -6,8 +6,7 @@
 //
 // Be careful with := inside a nested block. `width, err := ...` there
 // declares new variables that shadow the named results, and the compiler
-// refuses a bare return while the results are shadowed. Use = to assign
-// to the named results.
+// refuses a bare return while the results are shadowed.
 //
 // In long functions, prefer explicit `return width, height, nil`: a bare
 // return far from the signature hides what is returned.

@@ -6,7 +6,7 @@
 // render it. strings.Cut splits on the first separator and tells you
 // whether it was found:
 //
-//	key, value, ok := strings.Cut("ada:3", ":") // "ada", "3", true
+//	verb, path, ok := strings.Cut("GET /health", " ") // "GET", "/health", true
 //
 // %q in a format string prints a quoted string, handy in error messages.
 //

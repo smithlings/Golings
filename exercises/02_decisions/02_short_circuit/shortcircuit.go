@@ -5,7 +5,7 @@
 // the order of conditions matters: put the guard first and the thing it
 // protects after it.
 //
-//	if user != nil && user.Admin { ... } // safe: user.Admin only read when user != nil
+//	if len(args) > 0 && args[0] == "-v" { ... } // args[0] exists here
 //
 // Reading a field through a nil pointer panics, so a nil check placed
 // after the dereference is too late.

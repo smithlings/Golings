@@ -1,12 +1,15 @@
 // I AM NOT DONE
 
 // A type parameter stands for one type per call, so every argument of type
-// W must be the same W. An interface lets each value have a different type,
-// as long as it has the methods.
+// W must be the same W. An interface value carries its own type, so values
+// of different types can share one slice.
 //
-// If the function only calls methods on the value, take the interface. Use
-// a type parameter when the same type has to come back out (a slice of T, a
-// map of K to V) or when you need operators like < and +.
+//	func Largest[T cmp.Ordered](a, b T) T // a and b must share a type
+//
+// A type parameter pays off when one type has to come back out (a slice of
+// T, a map of K to V) or when you need operators like < and +. When a
+// function only calls methods on its values, ask what the type parameter
+// buys.
 //
 // Read the compiler error: one call passes two different writer types.
 //

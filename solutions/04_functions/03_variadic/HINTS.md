@@ -8,4 +8,4 @@ header says a slice is not converted automatically.
 ## Spread the slice
 
 A slice can be handed to a variadic parameter if you mark it. Add the
-marker described in the header right after the name in the call.
+marker described in the header right after the slice in the call.

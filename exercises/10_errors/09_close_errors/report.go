@@ -6,8 +6,8 @@
 // defer throws that error away and the function reports success.
 //
 // A deferred function can still change a named result after the return
-// statement has set it. errors.Join keeps both of two errors, and is nil
-// when both are nil.
+// statement has set it. When two errors both matter, the errors package
+// can keep both in one value, and that value is nil when both are nil.
 //
 // Done when: Write closes the writer on every path and returns nil on
 // success, the Close error when only closing fails, and both errors when a

@@ -12,6 +12,6 @@ spare room, and two calls on the same base write into the same place.
 
 ## Force a copy
 
-The header shows a way to remove the spare capacity from a slice. Do that
-to base inside WithArg before appending, so append has to allocate a new
-array. You will need an import.
+Give append a slice with no spare capacity, or a copy of base, so it has
+to allocate a new array. The slices package has a function for each, and
+the full slice expression s[low:high:max] limits the capacity too.

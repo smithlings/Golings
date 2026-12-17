@@ -2,11 +2,16 @@
 
 // Since Go 1.22 each iteration of a for loop gets its own copy of the
 // loop variables. A closure or a pointer taken inside the loop sees that
-// iteration's value, so the old `name := name` line is no longer needed:
+// iteration's value, so the old `i := i` line is no longer needed:
 //
-//	for _, name := range names {
-//		go greet(func() string { return name }) // each closure has its own name
+//	var fns []func() int
+//	for i := 0; i < 3; i++ {
+//		fns = append(fns, func() int { return i * 10 })
 //	}
+//	// fns[0]() is 0, fns[1]() is 10, fns[2]() is 20
+//
+// Only the variables the for statement declares get that fresh copy. Any
+// other variable is one variable, shared by every iteration.
 //
 // TODO:
 //  1. Fix ShutdownHooks so each hook names its own service.

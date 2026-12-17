@@ -4,9 +4,11 @@
 // clear, which zeroes every element of a slice (or empties a map).
 //
 //	lowest := min(a, b, c)
-//	clear(buf) // every element is now its zero value; len is unchanged
+//	clear(seen) // seen is a map: now empty
 //
-// For a whole slice, slices.Min and slices.Max do the same job.
+// On a slice, clear sets every element to its zero value and leaves the
+// length alone. For a whole slice, slices.Min and slices.Max find the
+// extremes.
 //
 // Assigning nil to a slice parameter changes only the function's local
 // copy of the slice header. The caller's elements stay as they were.

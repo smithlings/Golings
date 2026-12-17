@@ -3,12 +3,17 @@
 // A Go switch runs the first matching case and stops. There is no
 // implicit fallthrough, so you never write break at the end of a case.
 //
-// To match several values, list them in one case:
+// A case with no body does nothing. With n set to 1 here, only "one" is
+// printed, and nothing runs into the second case:
 //
-//	switch ext {
-//	case ".jpg", ".jpeg", ".png":
-//		return "image"
+//	switch n {
+//	case 1:
+//		fmt.Println("one")
+//	case 2:
+//		fmt.Println("two")
 //	}
+//
+// One case can hold several values, separated by commas.
 //
 // TODO:
 //  1. Run the exercise and work out why only TRACE counts as safe.

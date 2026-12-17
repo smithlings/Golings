@@ -4,11 +4,11 @@
 // conventionally an error, and nil means success. There are no
 // exceptions: the caller checks the error right where it happens.
 //
-//	func Lookup(id int) (User, error) {
-//		if id <= 0 {
-//			return User{}, ErrNotFound // zero value for the other results
-//		}
-//		...
+//	func Open(name string) (*File, error)
+//
+//	f, err := Open("backup.tar")
+//	if err != nil {
+//		return err // f is nil here: on error, ignore the other results
 //	}
 //
 // A sentinel error is a package-level value callers can compare against
@@ -16,8 +16,8 @@
 //
 // TODO:
 //  1. Run the exercise and read the panic: integer division by zero.
-//  2. Make Split return ErrZeroWays (and zero for both amounts) when ways
-//     is 0 or negative, instead of dividing.
+//  2. Make Split report ErrZeroWays, with zero for both amounts, when ways
+//     is 0 or negative.
 //
 // Done when: Split(1000, 3) returns 333, 1, nil, and Split with 0 or
 // negative ways returns 0, 0 and an error matching ErrZeroWays.

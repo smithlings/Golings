@@ -4,11 +4,15 @@
 // check it straight away and return early. The normal path then runs down
 // the left edge of the function, and every failure exits near the top:
 //
-//	f, err := os.Open(path)
+//	conn, err := net.Dial("tcp", addr)
 //	if err != nil {
-//		return nil, err
+//		return 0, err
 //	}
-//	// use f
+//	defer conn.Close()
+//	n, err := fmt.Fprintln(conn, "ping")
+//	if err != nil {
+//		return 0, err
+//	}
 //
 // Throwing an error away with _ makes the function lie: it reports success
 // with a zero value that looks like a real answer.

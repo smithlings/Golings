@@ -2,18 +2,14 @@
 
 // A struct literal can list values by position or by field name:
 //
-//	Point{3, 4}       // positional: breaks when a field is added or reordered
-//	Point{X: 3, Y: 4} // named: survives both, and omitted fields get zero values
+//	Color{255, 128, 0}       // positional: breaks when a field is added
+//	Color{R: 255, G: 128}    // named: omitted fields get zero values
 //
-// Use field names. Positional literals are only safe for tiny types that
-// will never change, and even then a reader has to look up the order.
+// Positional literals are only safe for tiny types that will never change,
+// and even then a reader has to look up the order.
 //
 // Name was added as the first field of Server, and Default stopped
 // compiling: a positional literal has to list every field, in order.
-//
-// TODO:
-//  1. Rewrite the literal in Default with field names, and set Name to "dev".
-//  2. Leave TLS out entirely: its zero value, false, is what you want.
 //
 // Done when: Default returns a Server named "dev" on localhost port 8080
 // without TLS.

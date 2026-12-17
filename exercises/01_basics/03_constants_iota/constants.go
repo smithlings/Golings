@@ -2,14 +2,16 @@
 
 // const declares a value fixed at compile time. Inside a const block, iota
 // counts up from 0, once per line, and a line with no expression repeats the
-// one above it. That is how Go writes enums:
+// one above, so the value can be an expression of iota. Here is a block
+// of permission bits, each one a power of two:
 //
-//	type Size int
 //	const (
-//		Small Size = iota // 0
-//		Medium            // 1
-//		Large             // 2
+//		Read = 1 << iota // 1
+//		Write            // 2
+//		Exec             // 4
 //	)
+//
+// A named integer type (type Size int) makes such constants an enum.
 //
 // Skipping the zero value is common: `_ = iota` burns 0 so that an unset
 // variable (which is 0) does not silently mean "the first option".

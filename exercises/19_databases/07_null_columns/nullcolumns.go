@@ -11,10 +11,6 @@
 // Here, the Course struct uses a pointer so callers can tell "no
 // description" from an empty one.
 //
-// TODO:
-//  1. Scan description into a type that accepts NULL and fill
-//     Course.Description: nil for NULL, a pointer to the text otherwise.
-//
 // Ask yourself: How does a pointer differ from a sql.NullString for a missing
 // value?
 //

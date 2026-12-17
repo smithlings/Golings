@@ -9,12 +9,6 @@
 //	wait := time.Duration(n) * time.Millisecond // n is an int
 //	age := now.Sub(start)                       // a time.Duration
 //
-// TODO:
-//  1. Make ParseTimeout accept duration strings like "1m30s" and "250ms",
-//     and reject a bare number with no unit.
-//  2. Fix Backoff: attempt n waits n * 200 milliseconds.
-//  3. Make Expired report whether more than ttl has passed since issued.
-//
 // Ask yourself: What does a bare number mean, and why is that a bug for a
 // timeout?
 //

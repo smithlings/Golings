@@ -12,9 +12,6 @@
 // without an error. Here the Content-Type never reaches the client, which
 // sees text/plain instead because net/http guessed it from the body.
 //
-// TODO:
-//  1. Fix writeJSON so the Content-Type header is sent.
-//
 // Ask yourself: What does the client see if you set the header after
 // WriteHeader?
 //

@@ -11,10 +11,6 @@
 //	}
 //	wg.Wait() // blocks until every compress call has returned
 //
-// TODO:
-//  1. Use a sync.WaitGroup and wg.Go so NotifyAll returns only after every
-//     send has finished. Keep the sends concurrent.
-//
 // Ask yourself: If the sends ran one after another, what would a slow mail
 // server do to the total time?
 //

@@ -112,6 +112,8 @@ type result struct {
 	refDiffs   []string // what the reference changed in those stages, with why
 	perf       []string // benchmarks against the reference, per passed stage
 	judge      *judging // set once the tests pass in an exercise with compare/
+	warnings   []string // progress the runner failed to save under .golings/
+	timedOut   bool     // go test hit testTimeout
 }
 
 func (r result) done() bool { return r.passed && !r.pending && (r.judge == nil || r.judge.reflected) }
@@ -146,10 +148,13 @@ func check(ctx context.Context, dir string) result {
 			r.output = "PREDICT.md has unanswered questions"
 			return r
 		}
-		r.prediction = keepPrediction(dir, doc)
+		var err error
+		if r.prediction, err = keepPrediction(dir, doc); err != nil {
+			r.warnings = append(r.warnings, "could not save your prediction: "+err.Error())
+		}
 	}
 	for n := 1; n <= r.stages; n++ {
-		args := []string{"test", "-race"}
+		args := []string{"test", "-race", "-timeout", testTimeout().String()}
 		if n > 1 {
 			var tags []string
 			for i := 2; i <= n; i++ {
@@ -160,11 +165,15 @@ func check(ctx context.Context, dir string) result {
 		out, err := exec.CommandContext(ctx, "go", append(args, "./"+filepath.ToSlash(dir))...).CombinedOutput()
 		r.output = string(out)
 		if err != nil {
+			r.timedOut = strings.Contains(r.output, "panic: test timed out after")
 			r.stage = n
 			r.stageNote = stageNote(dir, n)
 			return r
 		}
-		line, ref, perf := recordStage(ctx, dir, n)
+		line, ref, perf, err := recordStage(ctx, dir, n)
+		if err != nil {
+			r.warnings = append(r.warnings, fmt.Sprintf("could not save stage %d of your code: %v", n, err))
+		}
 		if line != "" {
 			r.cost = append(r.cost, line)
 			r.refDiffs = append(r.refDiffs, ref...)
@@ -244,18 +253,30 @@ func learning(dir string) bool {
 // keepPrediction saves the first filled-in PREDICT.md of an exercise and
 // returns the saved copy. Later edits do not replace it: the point is to
 // compare the guess made before the run with what the run showed.
-func keepPrediction(dir string, doc []byte) string {
+//
+// If saving fails it still returns doc, so the run can go on, with the error.
+func keepPrediction(dir string, doc []byte) (string, error) {
 	if !learning(dir) {
-		return ""
+		return "", nil
 	}
 	path := filepath.Join(state, "predictions", name(dir)+".md")
 	if saved, err := os.ReadFile(path); err == nil {
-		return string(saved)
+		return string(saved), nil
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err == nil {
-		os.WriteFile(path, doc, 0o644)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return string(doc), err
 	}
-	return string(doc)
+	return string(doc), os.WriteFile(path, doc, 0o644)
+}
+
+// testTimeout is how long go test may run an exercise before it is stopped.
+// A deadlock in a concurrency exercise should fail fast, not hang the
+// runner for go test's default ten minutes. GOLINGS_TIMEOUT overrides it.
+func testTimeout() time.Duration {
+	if d, err := time.ParseDuration(os.Getenv("GOLINGS_TIMEOUT")); err == nil && d > 0 {
+		return d
+	}
+	return time.Minute
 }
 
 // recordStage saves the learner's code the first time stage n passes. For
@@ -267,19 +288,20 @@ func keepPrediction(dir string, doc []byte) string {
 //
 // When the exercise has benchmarks, it also measures the stage once, when it
 // first passes, and keeps the result in perf.txt next to the snapshot.
-func recordStage(ctx context.Context, dir string, n int) (string, []string, []string) {
+//
+// A snapshot is written to a temporary directory and renamed into place
+// once complete, so a failed write never leaves a partial snapshot that a
+// later run would take for a finished one.
+func recordStage(ctx context.Context, dir string, n int) (string, []string, []string, error) {
 	if !learning(dir) || stageCount(dir) < 2 {
-		return "", nil, nil
+		return "", nil, nil, nil
 	}
 	snaps := filepath.Join(state, "stages", name(dir))
 	cur := filepath.Join(snaps, "stage"+strconv.Itoa(n))
 	perfFile := filepath.Join(cur, "perf.txt")
 	if _, err := os.Stat(cur); err != nil {
-		if err := copySources(dir, cur); err != nil {
-			return "", nil, nil
-		}
-		if lines := measure(ctx, dir, n); lines != nil {
-			os.WriteFile(perfFile, []byte(strings.Join(lines, "\n")+"\n"), 0o644)
+		if err := writeSnapshot(ctx, dir, cur, n); err != nil {
+			return "", nil, nil, err
 		}
 	}
 	var perf []string
@@ -287,7 +309,7 @@ func recordStage(ctx context.Context, dir string, n int) (string, []string, []st
 		perf = strings.Split(strings.TrimSpace(string(data)), "\n")
 	}
 	if n < 2 {
-		return "", nil, perf
+		return "", nil, perf, nil
 	}
 	prev := filepath.Join(snaps, "stage"+strconv.Itoa(n-1))
 	mine := linediff.Files(readCode(prev), readCode(cur))
@@ -305,7 +327,32 @@ func recordStage(ctx context.Context, dir string, n int) (string, []string, []st
 			diff = append(diff, "    "+l)
 		}
 	}
-	return line, diff, perf
+	return line, diff, perf, nil
+}
+
+// writeSnapshot copies dir's sources, and its benchmark results if any, to
+// cur through a temporary sibling directory.
+func writeSnapshot(ctx context.Context, dir, cur string, n int) error {
+	tmp := cur + ".partial"
+	if err := os.RemoveAll(tmp); err != nil {
+		return err
+	}
+	if err := copySources(dir, tmp); err != nil {
+		os.RemoveAll(tmp)
+		return err
+	}
+	if lines := measure(ctx, dir, n); lines != nil {
+		data := []byte(strings.Join(lines, "\n") + "\n")
+		if err := os.WriteFile(filepath.Join(tmp, "perf.txt"), data, 0o644); err != nil {
+			os.RemoveAll(tmp)
+			return err
+		}
+	}
+	if err := os.Rename(tmp, cur); err != nil {
+		os.RemoveAll(tmp)
+		return err
+	}
+	return nil
 }
 
 // referenceNote returns the text after "// Reference:" in stage n's test
@@ -562,6 +609,12 @@ func report(r result) {
 		if r.stageNote != "" {
 			fmt.Printf("%s\n\n", r.stageNote)
 		}
+		if r.timedOut {
+			fmt.Printf("The tests did not finish within %s and were stopped. Look for a\n", testTimeout())
+			fmt.Println("deadlock or a goroutine that never returns. Set GOLINGS_TIMEOUT (say 5m)")
+			fmt.Println("if the exercise really needs longer.")
+			fmt.Println()
+		}
 		fmt.Printf("%s\n", strings.TrimRight(r.output, "\n"))
 		if line := hintLine(name(r.dir)); line != "" {
 			fmt.Printf("\n%s\n", line)
@@ -601,6 +654,13 @@ func report(r result) {
 			}
 		}
 	}
+	if len(r.warnings) > 0 {
+		fmt.Println("\nWarning: the runner could not save part of your progress:")
+		for _, w := range r.warnings {
+			fmt.Printf("  %s\n", w)
+		}
+		fmt.Printf("Check that %s is writable. Your code itself is untouched.\n", state)
+	}
 	if r.prediction != "" {
 		fmt.Printf("\nYour first prediction (kept in %s):\n", filepath.Join(state, "predictions"))
 		for _, s := range predict.Parse(r.prediction) {
@@ -639,6 +699,9 @@ func watch(ctx context.Context) error {
 	}
 	for i, dir := range dirs {
 		for {
+			// Take the baseline before the check, so a save made while the
+			// tests run counts as a change instead of joining the baseline.
+			before := snapshot(dir)
 			r := check(ctx, dir)
 			if ctx.Err() != nil {
 				return nil
@@ -649,7 +712,7 @@ func watch(ctx context.Context) error {
 			if r.done() {
 				break
 			}
-			if err := waitForChange(ctx, dir); err != nil {
+			if err := waitForChange(ctx, dir, before); err != nil {
 				return nil
 			}
 		}
@@ -658,9 +721,12 @@ func watch(ctx context.Context) error {
 	return nil
 }
 
-// waitForChange polls dir until a file in it (testdata included) is modified.
-func waitForChange(ctx context.Context, dir string) error {
-	before := snapshot(dir)
+// waitForChange polls dir until a file in it (testdata included) differs
+// from the snapshot before. It returns at once if it already differs.
+func waitForChange(ctx context.Context, dir, before string) error {
+	if snapshot(dir) != before {
+		return nil
+	}
 	ticker := time.NewTicker(500 * time.Millisecond)
 	defer ticker.Stop()
 	for {

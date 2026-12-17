@@ -69,7 +69,10 @@ func judge(dir string) *judging {
 	}
 	if j.revealed() {
 		if withQ, added := choose.AddReflect(doc); added {
-			os.WriteFile(docPath, []byte(withQ), 0o644)
+			if err := os.WriteFile(docPath, []byte(withQ), 0o644); err != nil {
+				j.err = fmt.Errorf("could not add the last question to CHOOSE.md: %w", err)
+				return j
+			}
 			j.status = choose.Read(withQ)
 		}
 		j.reflected = j.status.Reflected

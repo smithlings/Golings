@@ -1,10 +1,12 @@
 package main
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/smithlings/golings/internal/linediff"
 )
@@ -159,5 +161,61 @@ func TestHint(t *testing.T) {
 	}
 	if got := hintLine(ex); got != "" {
 		t.Errorf("hintLine after every hint = %q, want empty", got)
+	}
+}
+
+// A save made while the check runs must not be lost: the baseline is taken
+// before the check, so waitForChange sees the difference and returns at once.
+func TestWaitForChangeSeesSaveDuringCheck(t *testing.T) {
+	dir := t.TempDir()
+	file := filepath.Join(dir, "a.go")
+	if err := os.WriteFile(file, []byte("package a\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshot(dir)
+	// The save that lands while the tests run.
+	if err := os.WriteFile(file, []byte("package a // edited\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
+	defer cancel()
+	if err := waitForChange(ctx, dir, before); err != nil {
+		t.Fatalf("waitForChange missed a save made during the check: %v", err)
+	}
+}
+
+// A snapshot that fails partway leaves nothing behind for a later run to
+// mistake for a finished one.
+func TestWriteSnapshotLeavesNoPartial(t *testing.T) {
+	src := t.TempDir()
+	if err := os.WriteFile(filepath.Join(src, "a.go"), []byte("package a\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	parent := t.TempDir()
+	cur := filepath.Join(parent, "stage1")
+	// A file where the temporary directory should go makes the copy fail.
+	if err := os.WriteFile(cur+".partial", nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(parent, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Chmod(parent, 0o755) })
+	if err := writeSnapshot(t.Context(), src, cur, 1); err == nil {
+		t.Fatal("writeSnapshot succeeded in a read-only directory")
+	}
+	if _, err := os.Stat(cur); err == nil {
+		t.Fatalf("%s exists after a failed snapshot", cur)
+	}
+
+	os.Chmod(parent, 0o755)
+	if err := writeSnapshot(t.Context(), src, cur, 1); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(cur, "a.go")); err != nil {
+		t.Fatalf("snapshot incomplete: %v", err)
+	}
+	if _, err := os.Stat(cur + ".partial"); err == nil {
+		t.Fatal("temporary directory left behind")
 	}
 }

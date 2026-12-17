@@ -8,8 +8,7 @@
 // Split a grab bag by what each piece provides, so the package name says
 // half of what each call does:
 //
-//	utils.FormatMoney(c)  ->  money.Format(c)
-//	utils.RetryHTTP(f)    ->  retry.Do(f)
+//	utils.ChecksumFile(p)  ->  crc.File(p)
 //
 // This project is an application, so the new packages go under internal/.
 //

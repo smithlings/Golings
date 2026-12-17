@@ -7,16 +7,17 @@
 //
 // Long-running loops select on ctx.Done() next to their real work:
 //
-//	ticker := time.NewTicker(time.Minute)
-//	defer ticker.Stop()
 //	for {
 //		select {
 //		case <-ctx.Done():
 //			return ctx.Err()
-//		case <-ticker.C:
-//			flushMetrics()
+//		case job := <-jobs:
+//			run(job)
 //		}
 //	}
+//
+// A time.Ticker has a channel C that receives once per interval, so it
+// can be one of the cases too. Call its Stop method when you are done.
 //
 // Ask yourself: Which blocking call in this loop would ignore cancellation
 // without the select?

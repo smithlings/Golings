@@ -3,17 +3,23 @@
 // Some work should happen once, on first use, however many goroutines ask
 // for it. Parsing a config file or opening a client are common examples.
 //
-// sync.OnceValue wraps a function so the first call runs it and every later
-// call (concurrent or not) gets the same result without running it again:
+// sync.Once runs a function on the first call to Do, and every later or
+// concurrent call waits for that run and then skips it:
 //
-//	var loadTemplates = sync.OnceValue(func() *template.Template {
-//		return template.Must(template.ParseFS(files, "*.html"))
-//	})
+//	type Client struct {
+//		once sync.Once
+//		conn net.Conn
+//	}
 //
-//	t := loadTemplates() // parsed on the first call only
+//	func (c *Client) Conn() net.Conn {
+//		c.once.Do(func() { c.conn = dial() })
+//		return c.conn
+//	}
 //
-// sync.OnceValues does the same for a function returning (T, error), and
-// sync.Once is the older form for a function with no result.
+// sync.OnceValue is the shorter form for a function that returns a
+// result: given a func() T, it returns another func() T that runs the
+// original once and hands every caller the same value. sync.OnceValues
+// does the same for a function returning (T, error).
 //
 // Ask yourself: What happens to the other callers while the first call is still
 // running?

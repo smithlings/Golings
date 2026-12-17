@@ -5,8 +5,7 @@
 // testdata/inventory is a small command that a new hire started. It does
 // not build, and the package that does the work is public by accident.
 // Map iteration order is random, so a report that ranges over a map
-// directly prints lines in a different order on every run. Sort the keys
-// first with slices.Sorted and maps.Keys.
+// directly prints lines in a different order on every run.
 //
 // Ask yourself: Which change alters what callers can import, and which
 // alters the output?

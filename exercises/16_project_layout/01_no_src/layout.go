@@ -6,9 +6,10 @@
 // root, and every directory below it is a package whose import path is the
 // module path plus the directory.
 //
-//	go.mod             module github.com/acme/todo
-//	main.go            package main: `go run .` and `go install` work
-//	todo/todo.go       import "github.com/acme/todo/todo"
+// So with `module example.org/wiki` in go.mod, a render directory next to
+// it is the package example.org/wiki/render, and a main.go beside go.mod
+// is what `go run .` and `go install` build. A directory in between,
+// such as src/, becomes part of every import path below it.
 //
 // See https://go.dev/doc/modules/layout and this chapter's README.
 //

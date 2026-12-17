@@ -5,12 +5,7 @@
 //
 // testdata/project is a URL shortener with two binaries: shorty, a CLI, and
 // shortyd, a server. It has every layout smell at once and does not build.
-// The target, from the module root:
-//
-//	cmd/shorty/main.go     cmd/shortyd/main.go
-//	internal/code/         Encode, from utils
-//	internal/store/        the store, from pkg/, plus the URL check
-//	                       (unexported: only the store uses it)
+// It is an application, so nothing in it is meant for other modules.
 //
 // Ask yourself: Which parts of this project does each binary actually need?
 //

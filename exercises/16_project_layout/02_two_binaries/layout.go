@@ -3,11 +3,9 @@
 // A directory is one package, and a main package is one binary. Two
 // commands cannot share a directory, because two func main in one package
 // is a compile error. The convention is one directory per command under cmd/,
-// named after the binary it builds, with the code they share in internal/:
-//
-//	cmd/api/main.go         go build ./cmd/api      -> api
-//	cmd/worker/main.go      go install ./cmd/...    -> api, worker
-//	internal/queue/         shared, and private to this module
+// named after the binary it builds, with the code they share in internal/,
+// where only this module can import it. `go build ./cmd/<name>` builds one
+// command, and `go install ./cmd/...` installs all of them.
 //
 // Keep each main.go short. It parses flags, builds what the program needs
 // and calls into packages.

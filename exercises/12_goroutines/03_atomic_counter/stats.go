@@ -4,12 +4,15 @@
 // need. The sync/atomic package has types whose methods are safe to call
 // concurrently: atomic.Int64, atomic.Int32, atomic.Bool, atomic.Pointer[T].
 //
-//	type Pool struct {
-//		open atomic.Int32 // zero value is ready to use
+//	type Server struct {
+//		draining atomic.Bool // zero value is ready to use
 //	}
 //
-//	p.open.Add(1)
-//	n := p.open.Load()
+//	s.draining.Store(true)
+//	if s.draining.Load() { ... }
+//
+// The integer types also have Add, which changes the number and returns
+// the new value in one step.
 //
 // Prefer these types to the older functions such as atomic.AddInt64(&n, 1).
 // With the type, every access goes through a method, so nobody can read the

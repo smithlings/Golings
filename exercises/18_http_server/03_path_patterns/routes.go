@@ -3,11 +3,11 @@
 // Since Go 1.22 the standard http.ServeMux matches methods and path
 // wildcards, the two things people used to pull in gorilla/mux for:
 //
-//	mux.HandleFunc("GET /invoices/{id}", show)   // r.PathValue("id")
-//	mux.HandleFunc("DELETE /invoices/{id}", remove)
-//	mux.HandleFunc("GET /files/{path...}", serve) // matches the rest of the path
+//	mux.HandleFunc("POST /tickets", open)
+//	mux.HandleFunc("GET /files/{path...}", serve) // r.PathValue("path")
 //
-// A {name} wildcard matches exactly one non-empty segment. The mux answers
+// A pattern may start with a method. A {name} wildcard matches exactly one
+// non-empty segment, and its value is read with r.PathValue. The mux answers
 // 405 Method Not Allowed for a known path with the wrong method and 404 for
 // unknown paths, so your handlers do not need to check either.
 //

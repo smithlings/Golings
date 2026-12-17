@@ -24,10 +24,9 @@
 // Ask yourself: Which failure should stop the test, and which should let it
 // keep checking?
 //
-// Done when: invoice_test.go passes against this code: it stops at a failed
-// ParseLine error check before using the Line, compares TotalCents with an
-// expected total of the same type in the right order, and accepts any error
-// that wraps ErrBadLine.
+// Done when: invoice_test.go passes against this code, still checks
+// everything it checks now about ParseLine, Total and ErrBadLine, and
+// reports a failure as a clear message, not a panic.
 package testify
 
 import (

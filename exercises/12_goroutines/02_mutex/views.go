@@ -8,15 +8,15 @@
 // sync.Mutex lets one goroutine at a time into a critical section. Put the
 // mutex next to the data it guards, and lock for reads as well as writes:
 //
-//	type Inventory struct {
-//		mu    sync.Mutex
-//		stock map[string]int
+//	type Journal struct {
+//		mu      sync.Mutex
+//		entries []string
 //	}
 //
-//	func (i *Inventory) Take(sku string) {
-//		i.mu.Lock()
-//		defer i.mu.Unlock()
-//		i.stock[sku]--
+//	func (j *Journal) Last() string {
+//		j.mu.Lock()
+//		defer j.mu.Unlock()
+//		return j.entries[len(j.entries)-1]
 //	}
 //
 // Ask yourself: Which reads would race if they skipped the lock, and why is the

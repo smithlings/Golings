@@ -5,11 +5,11 @@
 //
 //	var nickname sql.NullString      // .Valid is false for NULL, .String holds the value
 //	var nickname sql.Null[string]    // the generic form (Go 1.22): .Valid and .V
-//	var nickname *string             // nil for NULL
 //
-// Pick the representation your API wants and convert once, at the edge.
-// Here, the Course struct uses a pointer so callers can tell "no
-// description" from an empty one.
+// Scan can also fill a pointer, which it leaves nil for NULL. Pick the
+// representation your API wants and convert once, at the edge. Here, the
+// Course struct uses a pointer so callers can tell "no description" from an
+// empty one.
 //
 // Ask yourself: How does a pointer differ from a sql.NullString for a missing
 // value?

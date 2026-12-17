@@ -3,9 +3,9 @@
 // The strings package covers most text chores. Check it before you write
 // index arithmetic or a regexp.
 //
-//	strings.Fields("  go   vet  ./... ")     // ["go" "vet" "./..."]: splits on any run of spaces
-//	strings.Split("a  b", " ")               // ["a" "" "b"]: one cut per separator
-//	k, v, ok := strings.Cut("Accept: */*", ":") // split once, and say if found
+//	strings.Fields(" go \t vet\n")  // ["go" "vet"]: any run of white space
+//	strings.Split("a,,b", ",")      // ["a" "" "b"]: one cut per separator
+//	b, a, ok := strings.Cut("v1.2.3", ".") // "v1", "2.3", true: first match
 //	for line := range strings.Lines(text) {} // Go 1.24: each line, newline kept
 //
 // Use Split for real separators, such as commas or path slashes, and Fields

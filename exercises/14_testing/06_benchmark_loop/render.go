@@ -6,10 +6,14 @@
 // needs, keeps setup before the loop out of the timing, and stops the
 // compiler from optimising the call away.
 //
-//	func BenchmarkEncode(b *testing.B) {
-//		order := sampleOrder() // setup, not timed
-//		for b.Loop() {
-//			Encode(order)
+//	func BenchmarkSort(b *testing.B) {
+//		for _, size := range []int{10, 10000} {
+//			b.Run(fmt.Sprint(size), func(b *testing.B) {
+//				data := randomInts(size) // setup, not timed
+//				for b.Loop() {
+//					Sort(slices.Clone(data))
+//				}
+//			})
 //		}
 //	}
 //

@@ -10,8 +10,8 @@
 //
 //	import "embed"
 //
-//	//go:embed static
-//	var static embed.FS
+//	//go:embed static/*.css
+//	var styles embed.FS
 //
 // A single file fits a string or []byte; embed.FS with template.ParseFS
 // suits many files. A template that never changes can be parsed once, at

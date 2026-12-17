@@ -1,12 +1,10 @@
 // I AM NOT DONE
 
 // In a worker pool, a fixed number of goroutines read jobs from one channel
-// and write results to another. Two closes make it terminate. First, the
-// producer closes jobs after the last send, so each worker's
-// `for job := range jobs` ends. Second, something closes results once every
-// worker has returned, so the collector's `for r := range results` ends.
-// That is only safe after wg.Wait(), and it must not block the collector,
-// so it runs in its own goroutine.
+// and write results to another. A `for v := range ch` loop ends only when
+// ch is closed, and a channel may be closed only once nothing will send on
+// it again. Here two loops wait for that: the workers' on jobs, and the
+// collector's on results.
 //
 // Ask yourself: Who must be finished before results is closed, and who tells
 // the collector?

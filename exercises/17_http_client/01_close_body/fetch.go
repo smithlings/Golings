@@ -2,9 +2,9 @@
 
 // An HTTP response body streams from an open connection. Until you close
 // it, the client cannot reuse that connection, so a program that forgets
-// leaks a connection and its goroutines on every request. As soon as the
-// error check passes, the body is yours to close, on every path out of
-// the function.
+// leaks a connection and its goroutines on every request. Once a request
+// has produced a response, the body is yours to release, however the
+// function ends.
 //
 // Taking a *http.Client instead of calling http.Get lets the caller choose
 // timeouts and transports, and lets tests watch what you do.

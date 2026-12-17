@@ -4,9 +4,11 @@
 // starts with the simplest layout: a small library is one package at the
 // module root, and users import the module path itself.
 //
-//	go.mod       module github.com/acme/semver
-//	semver.go    package semver   -> import "github.com/acme/semver"
-//	semver_test.go
+//	go.mod         module example.org/ratelimit
+//	limiter.go     package ratelimit
+//	limiter_test.go
+//
+// and users write import "example.org/ratelimit".
 //
 // Split a package once it has two jobs. Directories named for kinds of
 // thing (models/, interfaces/, constants/) are a Java and MVC habit. Go

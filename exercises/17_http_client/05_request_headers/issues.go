@@ -1,16 +1,16 @@
 // I AM NOT DONE
 
 // Anything beyond a plain GET needs a *http.Request you build yourself, and
-// most APIs then want headers: what you are sending (Content-Type) and who
-// you are (Authorization). They live on req.Header and must be in place
-// before client.Do sends the request.
+// most APIs then want headers: what you are sending and who you are. They
+// live on req.Header and must be in place before client.Do sends the
+// request.
 //
 //	req.Header.Set("Accept-Language", "en")
 //
 // Header.Set canonicalises the name, so "content-type" and "Content-Type"
 // are the same header.
 //
-// Ask yourself: Which header tells the server how to read the body you send?
+// Ask yourself: How does the server know how to read the body you send?
 //
 // Done when: Create files the Issue with a tracker that accepts only JSON
 // bodies and bearer-token auth, and returns the new issue's number.

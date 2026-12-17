@@ -7,14 +7,14 @@
 // A buffered channel of capacity n works as a semaphore. Sending takes a
 // slot and blocks while all n are taken. Receiving gives the slot back:
 //
-//	slots := make(chan struct{}, 3) // at most 3 at once
-//	wg.Go(func() {
-//		slots <- struct{}{}        // acquire
-//		defer func() { <-slots }() // release
-//		download(url)
-//	})
+//	seats := make(chan struct{}, 2)
+//	seats <- struct{}{} // fits
+//	seats <- struct{}{} // fits
+//	seats <- struct{}{} // blocks, the buffer is full
+//	<-seats             // frees a seat, so the blocked send goes through
 //
-// struct{} takes no memory. The channel only counts slots.
+// struct{} takes no memory. The channel only counts slots, so a goroutine
+// can take one before its work and give it back after.
 //
 // Ask yourself: What does the buffer size limit, and what does it leave
 // unlimited?

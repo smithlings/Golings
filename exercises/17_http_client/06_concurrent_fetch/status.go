@@ -1,13 +1,13 @@
 // I AM NOT DONE
 
-// Calls to different services do not depend on each other, so you can make
-// them at the same time: start one goroutine per URL and wait for all of
-// them. The whole batch then takes as long as the slowest call.
+// Calls to different services do not depend on each other, so they can be
+// in flight at the same time. The whole batch then takes as long as the
+// slowest call instead of the sum of all of them.
 //
-// Each goroutine writes its own slot of a slice made up front, so no two
-// goroutines touch the same memory and the results stay in input order.
-// sync.WaitGroup.Go starts a goroutine and tracks it, and Wait blocks until
-// all of them have returned.
+// Goroutines that write to different slots of a slice made up front touch
+// different memory, so they need no lock and the results keep their
+// order. sync.WaitGroup.Go starts a goroutine and tracks it, and Wait
+// blocks until all of them have returned.
 //
 // Ask yourself: How long does the batch take if one call is much slower than
 // the rest?

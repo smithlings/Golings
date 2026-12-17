@@ -2,7 +2,7 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## The mux has one catch-all route
 Everything under /courses/ goes to one handler that never looks at the method
-or the shape of the path. The patterns in the header can do that work.
+or the shape of the path. Patterns can do that work.
 
 ## Patterns carry method and wildcards
 A pattern can start with a method and contain {name} segments, which you read

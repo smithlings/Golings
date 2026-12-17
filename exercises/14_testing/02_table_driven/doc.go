@@ -2,20 +2,20 @@
 
 // A table-driven test lists cases as data and loops over them. t.Run gives
 // each case its own named subtest, so a failure says which case broke and
-// `go test -run 'TestParse/negative'` reruns only that one:
+// `go test -run 'TestClamp/above'` reruns only that one:
 //
 //	tests := []struct {
-//		name string
-//		in   string
-//		want int
+//		name           string
+//		n, lo, hi, want int
 //	}{
-//		{"plain", "42", 42},
-//		{"negative", "-7", -7},
+//		{"inside", 5, 0, 10, 5},
+//		{"above", 15, 0, 10, 10},
 //	}
 //	for _, tc := range tests {
 //		t.Run(tc.name, func(t *testing.T) {
-//			if got := Parse(tc.in); got != tc.want {
-//				t.Errorf("Parse(%q) = %d, want %d", tc.in, got, tc.want)
+//			if got := Clamp(tc.n, tc.lo, tc.hi); got != tc.want {
+//				t.Errorf("Clamp(%d, %d, %d) = %d, want %d",
+//					tc.n, tc.lo, tc.hi, got, tc.want)
 //			}
 //		})
 //	}

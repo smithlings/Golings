@@ -10,8 +10,8 @@
 // http.Error writes the response but does not end your function. Without a
 // `return` after it, the handler carries on and writes more.
 //
-// Ask yourself: What should a missing limit mean, and what happens if you
-// forget the return after http.Error?
+// Ask yourself: What should a missing limit mean, and what does the client
+// receive after an http.Error call if the function carries on?
 //
 // Done when: Search, for GET /search?q=term&limit=n, describes the search
 // with limit defaulting to 10, and answers 400 with nothing else in the body

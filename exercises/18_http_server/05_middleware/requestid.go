@@ -13,8 +13,7 @@
 //	}
 //
 // To pass a value to the handlers further in, put it in the request's
-// context. r.WithContext(ctx) does not change r. It returns a new request,
-// and that is the one to pass on.
+// context. r.WithContext(ctx) does not change r. It returns a new request.
 //
 // Ask yourself: In what order do the middleware run around the handler?
 //

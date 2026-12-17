@@ -27,8 +27,8 @@ solutions/NN_chapter/NN_idea/...            the same files, solved, marker remov
    instead.
 2. A header comment directly above `package`: what the idea is and why it
    exists, the minimal syntax as a short example that is not the answer,
-   and a numbered TODO list. The learner should be able to solve the
-   exercise from the header alone. Aim for 3 to 15 lines. This is a
+   and a `Done when:` line. The learner should be able to solve the
+   exercise from the header alone, but not by copying it. Aim for 3 to 15 lines. This is a
    guideline, not a limit: a judgement or mixed exercise may need a few
    more lines to set up the situation, but every line should earn its
    place.
@@ -38,11 +38,19 @@ solutions/NN_chapter/NN_idea/...            the same files, solved, marker remov
 4. Names from real programs: ports, invoices, log lines, HTTP routes. Use the
    reserved `example.com` and `.invalid` domains for hosts.
 5. The file is `gofmt`-clean as shipped.
+6. The `Done when:` line states the behaviour the tests check, not the
+   steps to get there. Name every exported function, variable and type the
+   tests use; `verify done` fails if one is missing. The header's example
+   must not be the fix with the names changed.
+7. Support fades. Chapters 01 to 06 may keep a short numbered TODO list
+   above the `Done when:` line, because there the syntax is the lesson.
+   From chapter 07 on there is no TODO list, only the `Done when:` line.
 
 ## The test file
 
-- Failure messages say what was expected and, where it helps, why:
-  `Average(1, 2) = 1, want 1.5: convert before dividing`.
+- Failure messages say what happened and what was expected, and stop
+  there: `Average(1, 2) = 1, want 1.5`. Explaining why the result is wrong
+  is fine; naming the function or line that fixes it is not.
 - Prefer table-driven tests and `Example` functions with `// Output:`.
 - An exercise about a common mistake makes that mistake fail in the test,
   so the learner sees it happen.
@@ -108,6 +116,24 @@ the runner does not read.
   result in `.golings/`. Add a benchmark only where the stages create a
   real tradeoff, such as `[]rune` allocating where byte slicing does not.
 
+- **Choosing between designs.** A judging exercise has a `CHOOSE.md` and
+  a `compare/` directory next to the code. Once the tests pass, the
+  runner shows `compare/a` and `compare/b` as A and B, in a random order
+  it keeps in `.golings/choices/`. `CHOOSE.md` is in the `PREDICT.md`
+  format: the first answer must start with A or B ("which would you rather
+  change for this coming requirement?"), and the rest ask why. The runner
+  keeps the first copy that answers every question, then shows
+  `compare/change.md` (the requirement), the diffs from `a` to `a_changed`
+  and `b` to `b_changed`, and `compare/reasoning.md`. Then it adds "Which
+  of these is yours closer to?" to `CHOOSE.md`; any answer finishes the
+  exercise. The tests for the requirement go in `compare/testdata/`, and
+  `compare/` holds no other test file. Both designs must be code a
+  careful Go programmer would write. The reasoning says which one wins
+  under the change and names a change under which the other would win.
+  In the reasoning, write `{a}` and `{b}` for the designs. The runner
+  replaces them with the labels the learner saw, which may be swapped.
+  22_library_design/03_small_surface is the example.
+
 ## Current Go
 
 The repo targets the Go version on the `go` line of `go.mod`. Where older
@@ -152,7 +178,9 @@ and never make a test pass by ignoring an error.
 ```
 go run ./cmd/golings verify shipped     # every exercise fails and has its marker
 go run ./cmd/golings verify solutions   # every solution passes
+go run ./cmd/golings verify done        # each Done when line names what the tests use
+go run ./cmd/golings verify compare     # designs pass the tests, changed designs pass the change's
 ```
 
 Read the failure of a new exercise before you call it done, and check that
-it fails for the reason its TODO names.
+it fails for the reason its `Done when:` line implies.

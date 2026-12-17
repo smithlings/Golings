@@ -121,6 +121,21 @@ Chapters 10, 16 and 21 to 27 each have a README with more background.
   create a Debuglings in the future, because I believe this is a skill
   worth teaching way beyond minor syntax.
 
+## Staying up to date
+
+golings changes often. Pull before you start a session:
+
+```
+git pull --rebase
+```
+
+If you use [lefthook](https://github.com/evilmartians/lefthook)
+(`lefthook install`), it checks for you. After a checkout or merge it prints
+a line when your branch is behind its upstream, and it refuses a push from a
+branch that is behind. It only fetches: it never pulls or changes your
+files, and offline it does nothing. To push anyway, use
+`git push --no-verify` or `LEFTHOOK_EXCLUDE=behind git push`.
+
 ## Known quirks
 
 - `go build ./...`, `go vet ./...` and your editor report errors under

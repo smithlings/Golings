@@ -17,6 +17,8 @@
 //  1. Rename the directory utils/ to money/ and its package clause to money.
 //  2. Rename FormatMoney to Format and ParseMoney to Parse.
 //  3. Update the import and the calls below.
+//
+// Ask yourself: Does money.Format read better than money.FormatMoney, and why?
 package receipt
 
 import "github.com/smithlings/golings/exercises/15_packages_modules/02_package_naming/utils"

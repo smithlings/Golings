@@ -21,6 +21,9 @@
 //  3. return an error wrapping ErrNotFound on 404
 //  4. return an error naming the status for any other status
 //  5. close the response body every time
+//
+// Ask yourself: Which error should a caller check for, and why must it wrap the
+// sentinel?
 package repos
 
 import (

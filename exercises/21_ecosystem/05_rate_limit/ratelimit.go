@@ -19,6 +19,9 @@
 //     given burst.
 //  2. Make Notify wait for the limiter before every send, and return the
 //     wait error (wrapped) if the context ends first.
+//
+// Ask yourself: When would a ticker be enough, and when do you need the
+// limiter?
 package ratelimit
 
 import (

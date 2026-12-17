@@ -12,6 +12,8 @@
 // TODO:
 //  1. Try it: GOOS=windows go build ./exercises/15_packages_modules/05_build_constraints
 //  2. Fix suffix_unix.go so it is only compiled on Unix-like systems.
+//
+// Ask yourself: What decides which file the go tool compiles for a given GOOS?
 package buildconstraints
 
 // BinaryName returns the file name `go build` gives a command on this OS.

@@ -12,6 +12,9 @@
 //
 // TODO:
 //  1. Fix Fastest so every goroutine it starts can finish.
+//
+// Ask yourself: Which goroutine is still running after Fastest returns, and
+// what is it waiting for?
 package goroutineleak
 
 // Fastest asks every mirror for the file and returns the first reply.

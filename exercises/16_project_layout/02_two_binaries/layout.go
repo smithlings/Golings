@@ -17,4 +17,6 @@
 //     cmd/todo-server/main.go.
 //  2. Move the shared code in store.go to internal/store/ as package store,
 //     export what the commands call, and import it from both.
+//
+// Ask yourself: Why would two commands in one directory fail to build?
 package twobinaries

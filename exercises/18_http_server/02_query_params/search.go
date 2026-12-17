@@ -15,6 +15,9 @@
 //  1. Answer 400 when q is missing.
 //  2. Read limit, defaulting to 10. Answer 400 when it is not a positive
 //     whole number.
+//
+// Ask yourself: What should a missing limit mean, and what happens if you
+// forget the return after http.Error?
 package search
 
 import (

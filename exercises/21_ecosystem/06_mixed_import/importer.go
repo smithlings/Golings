@@ -16,6 +16,9 @@
 //   - save with an errgroup, at most 4 saves at once, passing the group's
 //     context to save
 //   - return the students in input order, or the first save error
+//
+// Ask yourself: Which work must finish before any save, and which can run at
+// the same time?
 package importer
 
 import (

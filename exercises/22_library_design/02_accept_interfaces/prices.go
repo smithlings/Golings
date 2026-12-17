@@ -12,6 +12,9 @@
 //  1. Load can read prices from a string, an HTTP body or a file.
 //  2. Callers of Load can use every method of the list it builds.
 //  3. The package exports no interface that only it implements.
+//
+// Ask yourself: Which parameter type would force a caller to pass one exact
+// concrete type?
 package acceptinterfaces
 
 import (

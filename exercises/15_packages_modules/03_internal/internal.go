@@ -17,4 +17,6 @@
 // TODO:
 //  1. Move testdata/shop/pricing/ to testdata/shop/internal/pricing/.
 //  2. Fix the import in testdata/shop/cmd/shop/main.go.
+//
+// Ask yourself: Who may import pricing, and who is outside the boundary?
 package internal

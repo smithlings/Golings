@@ -19,6 +19,8 @@
 //   - skip blank lines
 //   - return an error wrapping ErrMalformed and naming the line number for
 //     a line that does not parse
+//
+// Ask yourself: What should happen to a line that does not parse?
 package accesslog
 
 import (

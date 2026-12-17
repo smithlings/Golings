@@ -19,6 +19,8 @@
 // TODO:
 //  1. Make RequestID pass the request carrying the ID to next, so handlers
 //     can read it with IDFrom.
+//
+// Ask yourself: In what order do the middleware run around the handler?
 package requestid
 
 import (

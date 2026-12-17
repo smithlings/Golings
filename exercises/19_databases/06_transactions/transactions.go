@@ -20,6 +20,8 @@
 //     credits appear out of nowhere.
 //  2. Run both updates in one transaction, with a deferred Rollback and a
 //     Commit at the end.
+//
+// Ask yourself: What happens to the first statement if the second one fails?
 package transactions
 
 import (

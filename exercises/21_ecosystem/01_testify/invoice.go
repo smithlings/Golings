@@ -25,6 +25,9 @@
 //  1. Use require for the error check that guards the value.
 //  2. Put expected before actual, and give the expected total the right type.
 //  3. Check the wrapped error with ErrorIs.
+//
+// Ask yourself: Which failure should stop the test, and which should let it
+// keep checking?
 package testify
 
 import (

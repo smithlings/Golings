@@ -15,6 +15,8 @@
 //  1. Replace the hand-written prefix parsing with method and wildcard
 //     patterns, using r.PathValue.
 //  2. Add GET /courses/{id}/lessons/{n}, answering "course <id>, lesson <n>".
+//
+// Ask yourself: Which request gets a 405, and which gets a 404?
 package routes
 
 import (

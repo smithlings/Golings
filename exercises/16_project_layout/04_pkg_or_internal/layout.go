@@ -17,4 +17,6 @@
 // TODO, inside testdata/project:
 //  1. Move pkg/config and pkg/invoices under internal/.
 //  2. Fix the imports in cmd/billing-api/main.go and delete pkg/.
+//
+// Ask yourself: Who breaks when this billing code moves under a different path?
 package pkgorinternal

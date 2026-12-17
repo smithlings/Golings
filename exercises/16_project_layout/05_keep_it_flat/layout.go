@@ -21,4 +21,6 @@
 //  2. Drop the Comparer interface and DefaultComparer: Compare becomes a
 //     method on Version. Inline the constants and the helper.
 //  3. Delete every subdirectory.
+//
+// Ask yourself: How many packages does this library need before a split helps?
 package keepitflat

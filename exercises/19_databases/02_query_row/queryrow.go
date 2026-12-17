@@ -18,6 +18,9 @@
 //     wraps ErrCourseNotFound and mentions the id.
 //  2. Wrap any other error with context too, but keep it as it is
 //     (errors.Is must still find it).
+//
+// Ask yourself: How does the caller tell a missing row from a broken
+// connection?
 package queryrow
 
 import (

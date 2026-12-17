@@ -19,6 +19,9 @@
 //     Output block is empty, so it fails.
 //  2. Work out what Format prints for each call (read the code below) and
 //     write the four lines under `// Output:`. Run to check.
+//
+// Ask yourself: What does a passing Example show a reader that a plain test
+// does not?
 package bytesize
 
 import "fmt"

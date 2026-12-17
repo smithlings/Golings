@@ -13,4 +13,7 @@
 // TODO:
 //  1. testdata/blog builds and prints what it printed before.
 //  2. testdata/feed builds and gets its length-limited slugs.
+//
+// Ask yourself: Which change to slug breaks blog, and why would a new function
+// name avoid it?
 package keepcallers

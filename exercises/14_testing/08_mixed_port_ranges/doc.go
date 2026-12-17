@@ -24,4 +24,7 @@
 //  2. Run it: one of your cases fails against the real code. Fix the bug
 //     in ports.go.
 //  3. Keep adding cases until every mutant is caught.
+//
+// Ask yourself: Which of the five example specs would your test fail first, and
+// why?
 package ports

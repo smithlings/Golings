@@ -13,6 +13,9 @@
 //     equal.
 //  2. Make Diff return "" for equal profiles (same rules) and a cmp.Diff
 //     report otherwise.
+//
+// Ask yourself: Which differences should be ignored, and which should still
+// fail the test?
 package gocmp
 
 import (

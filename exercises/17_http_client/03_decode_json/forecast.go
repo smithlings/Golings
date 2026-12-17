@@ -13,6 +13,9 @@
 // TODO:
 //  1. Run it and read the error Decode returns.
 //  2. Fix GetForecast so it decodes into a Forecast value.
+//
+// Ask yourself: What does Decode write into if you pass nil instead of a
+// pointer?
 package forecast
 
 import (

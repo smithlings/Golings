@@ -17,6 +17,9 @@
 // TODO (edit report_test.go):
 //  1. TestWrite makes a directory with os.MkdirTemp and never removes it.
 //     Every run leaves another one in /tmp. Use t.TempDir() instead.
+//
+// Ask yourself: What would be left behind if this test wrote to the working
+// directory instead?
 package report
 
 import (

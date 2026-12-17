@@ -14,6 +14,9 @@
 // TODO:
 //  1. New(5) builds a limiter whose burst equals its rate.
 //  2. New(10, WithBurst(2)) builds one with a burst of 2.
+//
+// Ask yourself: What would a new setting change in the constructor's signature
+// under each design?
 package ratelimit
 
 import "time"

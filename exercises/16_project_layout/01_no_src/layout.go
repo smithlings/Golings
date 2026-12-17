@@ -15,4 +15,6 @@
 // TODO, inside testdata/project:
 //  1. Move src/main.go to the project root and src/todo/ to todo/.
 //  2. Fix the import path in main.go, then delete the empty src/.
+//
+// Ask yourself: What does go run . need to find, and where does it look?
 package nosrc

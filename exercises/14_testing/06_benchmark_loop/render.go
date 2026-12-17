@@ -25,6 +25,9 @@
 //     every row. Rewrite it with a strings.Builder and run the benchmark
 //     again. check_test.go fails while Render allocates more than 20 times
 //     per call.
+//
+// Ask yourself: What would the benchmark measure if the setup moved inside the
+// loop?
 package benchmarkloop
 
 // Render formats the rows as a Markdown list: "- <row>\n" each.

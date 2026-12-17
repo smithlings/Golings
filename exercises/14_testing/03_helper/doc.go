@@ -15,4 +15,7 @@
 //  1. Run `go test -tags mutant ./exercises/14_testing/03_helper` and look
 //     at the line numbers in the failures.
 //  2. Make assertTemp a proper helper so they point at each call instead.
+//
+// Ask yourself: Where should a failure be reported when the helper is called
+// from ten places?
 package temperature

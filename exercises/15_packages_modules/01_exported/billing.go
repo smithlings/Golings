@@ -14,6 +14,9 @@
 //  1. Run the exercise and read the "unexported" compiler errors.
 //  2. In invoice/invoice.go, export only what billing.go needs: the
 //     Line type's fields and the Total function. Leave taxRate private.
+//
+// Ask yourself: Which names does billing need from invoice, and which should
+// stay private?
 package billing
 
 import "github.com/smithlings/golings/exercises/15_packages_modules/01_exported/invoice"

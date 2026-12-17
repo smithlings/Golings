@@ -15,6 +15,9 @@
 // TODO:
 //  1. Run it and read the race report.
 //  2. Add a mutex to Store and lock it in every method that touches courses.
+//
+// Ask yourself: Which fields does the mutex guard, and which can be read
+// without it?
 package store
 
 import (

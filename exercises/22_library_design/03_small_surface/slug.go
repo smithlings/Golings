@@ -9,6 +9,9 @@
 // TODO:
 //  1. The package promises only what its callers need, which is Make.
 //  2. Make behaves exactly as before.
+//
+// Ask yourself: Which exported name would you regret if it stayed in the API
+// forever?
 package slug
 
 import (

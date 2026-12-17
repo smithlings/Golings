@@ -15,6 +15,9 @@
 // TODO:
 //  1. Give the client from NewClient a timeout of 10 seconds.
 //  2. Make Ping build its request with ctx, so it gives up when ctx does.
+//
+// Ask yourself: What happens if the server accepts the connection and never
+// replies?
 package ping
 
 import (

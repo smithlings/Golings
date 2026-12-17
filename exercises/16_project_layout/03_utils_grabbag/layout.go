@@ -18,4 +18,6 @@
 //  2. Move ReadingTime (and the constant it needs) to internal/readtime as
 //     readtime.Estimate.
 //  3. Delete utils/ and update main.go.
+//
+// Ask yourself: What does the package name tell a reader that utils does not?
 package grabbag

@@ -18,6 +18,9 @@
 // TODO:
 //  1. Run the exercise and see the attack return every student's email.
 //  2. Rewrite the query with a ? placeholder and pass name as an argument.
+//
+// Ask yourself: Which input would change the shape of the query if you built it
+// with +?
 package injection
 
 import (

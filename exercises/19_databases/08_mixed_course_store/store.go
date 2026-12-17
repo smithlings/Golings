@@ -19,6 +19,8 @@
 //   - Get returns the course, or an error wrapping ErrNotFound.
 //   - ByLevel returns every course at that level, ordered by title, and an
 //     empty (nil is fine) slice when there are none.
+//
+// Ask yourself: Why should callers of Store never see any SQL?
 package store
 
 import (

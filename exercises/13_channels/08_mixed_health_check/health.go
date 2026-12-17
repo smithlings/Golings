@@ -15,6 +15,9 @@
 //   - Result i belongs to services[i]. Write by index and you need no lock.
 //
 // TODO: implement CheckAll.
+//
+// Ask yourself: Which limit applies to waiting for a slot, and which applies to
+// running a check?
 package healthcheck
 
 import (

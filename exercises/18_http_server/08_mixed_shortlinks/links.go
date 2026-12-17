@@ -16,6 +16,9 @@
 //     Location header of "/" + code
 //  2. redirect, for GET /{code}: 302 to the stored URL (http.Redirect), or
 //     404 for an unknown code.
+//
+// Ask yourself: Which status code should a bad URL get, and what should the
+// body say?
 package links
 
 import (

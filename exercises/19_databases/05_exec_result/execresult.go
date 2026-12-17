@@ -16,6 +16,9 @@
 //  1. Make AddCourse return the id of the inserted row.
 //  2. Make RenameCourse return an error wrapping ErrCourseNotFound when no
 //     row was updated.
+//
+// Ask yourself: How does the caller tell an UPDATE that matched no row from one
+// that did?
 package execresult
 
 import (

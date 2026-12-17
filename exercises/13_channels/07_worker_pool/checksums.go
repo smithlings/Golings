@@ -16,6 +16,9 @@
 // TODO:
 //  1. Run the exercise: everything blocks.
 //  2. Add the two closes so the pool shuts down once all jobs are done.
+//
+// Ask yourself: Who must be finished before results is closed, and who tells
+// the collector?
 package workerpool
 
 import "sync"

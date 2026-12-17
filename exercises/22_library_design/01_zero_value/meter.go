@@ -11,6 +11,8 @@
 //  1. A Meter declared with `var m Meter`, or left zero inside another
 //     struct, counts requests correctly.
 //  2. The package has no constructor, since callers no longer need one.
+//
+// Ask yourself: Which field would break a zero Meter if it were a nil map?
 package zerovalue
 
 // Meter counts requests per route.

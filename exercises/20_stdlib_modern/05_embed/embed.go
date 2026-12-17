@@ -20,6 +20,9 @@
 //     relative path no longer finds the file.
 //  2. Embed templates/welcome.txt into a string variable, parse it once at
 //     package level with template.Must, and drop the os.ReadFile.
+//
+// Ask yourself: What breaks if the program reads the file at run time from
+// another directory?
 package embed
 
 import (

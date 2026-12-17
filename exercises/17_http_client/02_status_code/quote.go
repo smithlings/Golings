@@ -11,6 +11,8 @@
 // TODO:
 //  1. Make Quote return an error, mentioning the status, when the server
 //     does not answer 200 OK. Never hand an error page back as a quote.
+//
+// Ask yourself: Why does client.Get return no error for a 503 response?
 package quote
 
 import (

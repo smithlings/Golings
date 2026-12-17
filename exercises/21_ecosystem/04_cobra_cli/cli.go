@@ -26,6 +26,8 @@
 //  2. Make greet require exactly one argument, so a missing name is an
 //     error instead of a panic.
 //  3. Write the greeting to the command's output, not straight to stdout.
+//
+// Ask yourself: Who checks the argument count, cobra or your RunE?
 package cli
 
 import (

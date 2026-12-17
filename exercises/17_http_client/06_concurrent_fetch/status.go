@@ -17,6 +17,9 @@
 //
 // TODO:
 //  1. Make CheckAll fetch every URL concurrently, results in input order.
+//
+// Ask yourself: How long does the batch take if one call is much slower than
+// the rest?
 package status
 
 import (

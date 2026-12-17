@@ -19,4 +19,7 @@
 //  1. Read testdata/greeter/go.mod and the import in cmd/greet/main.go.
 //  2. The code is published at github.com/acme/greeter: fix go.mod so the
 //     module path says so, and fix the import to match.
+//
+// Ask yourself: What would a user type to fetch this module if the path in
+// go.mod were wrong?
 package modpath

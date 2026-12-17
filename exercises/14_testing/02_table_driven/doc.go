@@ -29,4 +29,7 @@
 //  2. Add cases until every mutant is caught. Think about what Slugify
 //     promises: lowercase output, one dash between words however much
 //     punctuation or space separates them, no dash at either end.
+//
+// Ask yourself: Without t.Run, which case does a failure name, and what do you
+// lose when rerunning one?
 package slug

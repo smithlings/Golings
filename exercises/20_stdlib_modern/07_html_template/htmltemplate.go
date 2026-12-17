@@ -16,6 +16,9 @@
 // TODO:
 //  1. Run the exercise: a comment injects a script tag into the page.
 //  2. Switch to the package that escapes for HTML.
+//
+// Ask yourself: Where would a user-typed value be escaped differently in
+// text/template?
 package htmltemplate
 
 import (

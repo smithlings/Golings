@@ -20,4 +20,6 @@
 // Package ratelimit limits how often each client, such as an IP address or
 // an API key, may make requests, and provides HTTP middleware that
 // enforces the limit.
+//
+// Ask yourself: Where does middleware.go get the status codes it writes?
 package ratelimit

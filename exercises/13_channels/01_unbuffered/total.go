@@ -12,6 +12,8 @@
 // TODO:
 //  1. Total starts a goroutine that sums the invoice and sends the sum, but
 //     never receives it. Receive from the channel and return the value.
+//
+// Ask yourself: What would the sender do if no goroutine ever received?
 package unbuffered
 
 // Total adds up the invoice lines in the background.

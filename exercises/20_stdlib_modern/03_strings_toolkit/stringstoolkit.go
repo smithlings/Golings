@@ -16,6 +16,9 @@
 //  1. Fix Words so runs of spaces and tabs do not produce empty words.
 //  2. Rewrite ParseHeader with strings.Cut and strings.TrimSpace: the value
 //     may itself contain ':' (a URL), and a line without ':' is not a header.
+//
+// Ask yourself: What does Split return for an empty field, and when would you
+// use Fields instead?
 package stringstoolkit
 
 import "strings"

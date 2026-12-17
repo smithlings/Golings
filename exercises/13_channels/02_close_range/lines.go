@@ -22,6 +22,8 @@
 // TODO:
 //  1. Run the exercise: CountErrors never finishes.
 //  2. Fix Lines (the sender) so the range in CountErrors ends.
+//
+// Ask yourself: Why should the sender, not the receiver, close the channel?
 package closerange
 
 import "strings"

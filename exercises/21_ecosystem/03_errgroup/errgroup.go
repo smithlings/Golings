@@ -24,6 +24,9 @@
 //  2. Fetch concurrently with an errgroup, at most 3 at once, keeping each
 //     result at its url's index.
 //  3. On the first error, cancel the rest and return that error.
+//
+// Ask yourself: What happens to the goroutines still running after the first
+// error?
 package errgroup
 
 import "context"

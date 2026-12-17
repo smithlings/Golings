@@ -16,6 +16,8 @@
 // TODO (edit worker_test.go):
 //  1. Run the exercise: the Cleanup reports the worker never stopped.
 //  2. Start the worker with the test's own context instead.
+//
+// Ask yourself: Why must the Cleanup wait for the poller, not just cancel it?
 package worker
 
 import "context"

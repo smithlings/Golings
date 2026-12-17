@@ -14,6 +14,9 @@
 // TODO:
 //  1. Scan description into a type that accepts NULL and fill
 //     Course.Description: nil for NULL, a pointer to the text otherwise.
+//
+// Ask yourself: How does a pointer differ from a sql.NullString for a missing
+// value?
 package nullcolumns
 
 import (

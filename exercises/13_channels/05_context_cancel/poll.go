@@ -23,6 +23,9 @@
 //     the caller's deadline.
 //  2. Wait between checks with a time.Ticker in a select, and return
 //     ctx.Err() as soon as ctx is done.
+//
+// Ask yourself: Which blocking call in this loop would ignore cancellation
+// without the select?
 package contextcancel
 
 import (

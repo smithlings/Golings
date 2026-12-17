@@ -21,6 +21,8 @@
 //  2. Blank-import modernc.org/sqlite so that "sqlite" is registered.
 //  3. Make Open ping the database and return the ping error, closing db if
 //     the ping fails.
+//
+// Ask yourself: When does a bad DSN show up, if sql.Open does not connect?
 package opendriver
 
 import (

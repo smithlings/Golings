@@ -13,4 +13,7 @@
 //  2. Move stock/ to internal/stock/ and fix the import in cmd/inventory.
 //  3. Export what main needs from the stock package.
 //  4. Implement Report: one "item count" line per item, sorted by item.
+//
+// Ask yourself: Which TODO changes what callers can import, and which changes
+// the output?
 package inventory

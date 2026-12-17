@@ -16,6 +16,8 @@
 //  1. Make NewLogger write JSON, and drop Debug messages.
 //  2. Make LogRequest log the message "request" with the attributes
 //     method, path, status and duration_ms, instead of one formatted string.
+//
+// Ask yourself: Who reads a log line, and what does its structure let them do?
 package slogex
 
 import (

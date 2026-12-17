@@ -14,6 +14,9 @@
 //
 // TODO:
 //  1. Fix writeJSON so the Content-Type header is sent.
+//
+// Ask yourself: What does the client see if you set the header after
+// WriteHeader?
 package courses
 
 import (

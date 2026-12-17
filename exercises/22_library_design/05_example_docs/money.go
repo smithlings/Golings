@@ -13,6 +13,8 @@
 //  1. go test runs ExampleParse and checks what it prints.
 //  2. The String method of Money has its own example, run by go test,
 //     that shows a negative amount.
+//
+// Ask yourself: What does an Example prove that a comment cannot?
 package money
 
 import (

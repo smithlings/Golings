@@ -16,6 +16,9 @@
 //  1. Run the exercise: Lookup blocks forever when the DNS answer never
 //     comes.
 //  2. Use select so Lookup returns ErrTimeout once `timeout` has passed.
+//
+// Ask yourself: If the message arrives first, what happens to the timer that
+// time.After started?
 package selecttimeout
 
 import (

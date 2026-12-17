@@ -17,6 +17,8 @@
 //  2. Rewrite each comment on an exported name so it starts with the name.
 //  3. Add the missing comment on Policy.
 
+// Ask yourself: What would go doc show if the comment did not start with the
+// name?
 package backoff
 
 import "time"

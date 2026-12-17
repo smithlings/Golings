@@ -22,6 +22,8 @@
 //     run twice and reports bad input as an error.
 //  2. Read -timeout as a time.Duration (default 5s), not as seconds.
 //  3. Put the remaining arguments in Config.Dirs.
+//
+// Ask yourself: What would happen to tests that use the global flag set?
 package flagset
 
 import (

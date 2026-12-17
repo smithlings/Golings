@@ -18,4 +18,6 @@
 //     check moves into the store.
 //  3. Move pkg/store to internal/store and export what the commands call.
 //  4. `go run ./cmd/shorty https://go.dev` panics. Read the panic and fix it.
+//
+// Ask yourself: Which parts of this project does each binary actually need?
 package mixedlayout

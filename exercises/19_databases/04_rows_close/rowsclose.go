@@ -21,6 +21,8 @@
 //     returns, because the loop stops early.
 //  2. Close rows with defer, straight after the error check.
 //  3. Return rows.Err() after the loop.
+//
+// Ask yourself: What holds the connection while the rows are open?
 package rowsclose
 
 import (

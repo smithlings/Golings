@@ -16,6 +16,9 @@
 //
 // TODO:
 //  1. Close the response body in Fetch.
+//
+// Ask yourself: What happens to the connection if this function returns early
+// without closing the body?
 package fetch
 
 import (

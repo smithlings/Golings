@@ -13,6 +13,8 @@
 // TODO:
 //  1. Tell the server the body is JSON (Content-Type: application/json).
 //  2. Authenticate with the token as a bearer token.
+//
+// Ask yourself: Which header tells the server how to read the body you send?
 package issues
 
 import (

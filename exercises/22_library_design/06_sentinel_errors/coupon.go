@@ -11,6 +11,9 @@
 //  1. A caller's errors.Is recognises every error Redeem returns as
 //     ErrUnknown or ErrExpired.
 //  2. Every error still names the coupon code.
+//
+// Ask yourself: What breaks silently if you stop returning a sentinel you
+// already published?
 package coupon
 
 import (

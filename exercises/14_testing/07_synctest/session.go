@@ -21,6 +21,9 @@
 // TODO (edit session_test.go):
 //  1. TestExpiry sleeps for real and takes 3 seconds. Wrap its body in
 //     synctest.Test so it finishes instantly. Change nothing else.
+//
+// Ask yourself: Which timer here would take real seconds without the fake
+// clock?
 package session
 
 import (

@@ -19,6 +19,8 @@
 //  1. serve on ln in a goroutine and send Serve's error on a channel
 //  2. call Shutdown with a 10 second timeout when ctx is done
 //  3. return nil after a clean shutdown, or Serve's error if it failed
+//
+// Ask yourself: Why can't Shutdown use the context that triggered it?
 package serve
 
 import (

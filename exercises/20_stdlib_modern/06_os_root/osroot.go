@@ -20,6 +20,9 @@
 //  1. Run the exercise: "../secret.txt" reads a file outside the uploads
 //     directory.
 //  2. Read the file through an os.Root opened on dir.
+//
+// Ask yourself: Which path would Join let escape, and which would os.Root
+// refuse?
 package osroot
 
 import (

@@ -19,6 +19,9 @@
 // TODO:
 //  1. Run the exercise: all the resizes run at the same time.
 //  2. Use a buffered channel so at most `limit` resizes run at once.
+//
+// Ask yourself: What does the buffer size limit, and what does it leave
+// unlimited?
 package semaphore
 
 import "sync"

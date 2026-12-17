@@ -14,6 +14,9 @@
 //     and reject a bare number with no unit.
 //  2. Fix Backoff: attempt n waits n * 200 milliseconds.
 //  3. Make Expired report whether more than ttl has passed since issued.
+//
+// Ask yourself: What does a bare number mean, and why is that a bug for a
+// timeout?
 package durations
 
 import (

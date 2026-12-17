@@ -15,6 +15,9 @@
 //
 // TODO:
 //  1. Make Ping answer "pong" followed by a newline.
+//
+// Ask yourself: What does the client receive if the handler never writes
+// anything?
 package ping
 
 import "net/http"

@@ -36,3 +36,5 @@ jobs:
         run: go run ./cmd/golings verify done
       - name: both designs in every compare/ pass, before and after the change
         run: go run ./cmd/golings verify compare
+      - name: every exercise has hints
+        run: go run ./cmd/golings verify hints

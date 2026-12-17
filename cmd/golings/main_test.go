@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/smithlings/golings/internal/linediff"
@@ -125,5 +126,38 @@ func TestRecallNote(t *testing.T) {
 	}
 	if got := recallNote(ex); got != "07_maps/02_nil_map" {
 		t.Errorf("recallNote = %q, want %q", got, "07_maps/02_nil_map")
+	}
+}
+
+func TestHint(t *testing.T) {
+	t.Chdir(t.TempDir())
+	ex := "01_x/01_y"
+	if err := os.MkdirAll(filepath.Join("exercises", ex), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := hint(ex); err == nil {
+		t.Error("hint without HINTS.md: want an error")
+	}
+	sol := filepath.Join("solutions", ex)
+	if err := os.MkdirAll(sol, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	doc := "intro\n## Look at Add\none\n## The map is nil\ntwo\n"
+	if err := os.WriteFile(filepath.Join(sol, "HINTS.md"), []byte(doc), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := hintLine(ex); !strings.Contains(got, "0 of 2") {
+		t.Errorf("hintLine before any hint = %q", got)
+	}
+	for want := 1; want <= 3; want++ {
+		if err := hint(ex); err != nil {
+			t.Fatal(err)
+		}
+		if got := hintsShown(ex); got != min(want, 2) {
+			t.Errorf("after %d calls hintsShown = %d, want %d", want, got, min(want, 2))
+		}
+	}
+	if got := hintLine(ex); got != "" {
+		t.Errorf("hintLine after every hint = %q, want empty", got)
 	}
 }

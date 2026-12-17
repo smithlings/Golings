@@ -37,8 +37,10 @@ const usage = `usage: go run ./cmd/golings <command>
   verify solutions      check that every solution passes
   verify shipped        check that every exercise fails and has its marker
   verify done           check that each "Done when:" line names what its tests use
+  verify hints          check that every exercise has 2 to 4 hints
   verify compare        check the two designs and their changes in every compare/
   run <name>            check one exercise, e.g. run 03_loops/02_range_int
+  hint <name>           show the next hint for an exercise
 `
 
 func main() {
@@ -65,6 +67,8 @@ func main() {
 			err = verifyShipped(ctx)
 		case os.Args[2] == "done":
 			err = verifyDone()
+		case os.Args[2] == "hints":
+			err = verifyHints()
 		case os.Args[2] == "compare":
 			err = verifyCompare(ctx)
 		default:
@@ -77,6 +81,12 @@ func main() {
 			break
 		}
 		err = runOne(ctx, os.Args[2])
+	case "hint":
+		if len(os.Args) < 3 {
+			err = fmt.Errorf("hint needs an exercise name")
+			break
+		}
+		err = hint(os.Args[2])
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		os.Exit(2)
@@ -472,6 +482,29 @@ func verifyShipped(ctx context.Context) error {
 	return nil
 }
 
+// verifyHints checks that every exercise has between 2 and 4 hints, each
+// with text under its heading.
+func verifyHints() error {
+	dirs, err := exercises("exercises")
+	if err != nil {
+		return err
+	}
+	bad := 0
+	for _, dir := range dirs {
+		all := hints(name(dir))
+		empty := slices.ContainsFunc(all, func(s predict.Section) bool { return s.Answer == "" })
+		if len(all) < 2 || len(all) > 4 || empty {
+			bad++
+			fmt.Printf("HINTS  %s: %d hints%s\n", name(dir), len(all), map[bool]string{true: ", one is empty"}[empty])
+		}
+	}
+	fmt.Printf("\n%d of %d exercises have 2 to 4 hints\n", len(dirs)-bad, len(dirs))
+	if bad > 0 {
+		return fmt.Errorf("%d exercises need hints", bad)
+	}
+	return nil
+}
+
 // verifyDone checks every exercise that states a "Done when:" line. An
 // exercise without one is counted but not failed, so the rest can be
 // converted a chapter at a time.
@@ -530,6 +563,9 @@ func report(r result) {
 			fmt.Printf("%s\n\n", r.stageNote)
 		}
 		fmt.Printf("%s\n", strings.TrimRight(r.output, "\n"))
+		if line := hintLine(name(r.dir)); line != "" {
+			fmt.Printf("\n%s\n", line)
+		}
 	case r.judge != nil && !r.judge.reflected:
 		reportJudge(r)
 		if r.pending {

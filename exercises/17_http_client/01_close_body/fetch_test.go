@@ -49,6 +49,6 @@ func TestFetchClosesBody(t *testing.T) {
 		}
 	}
 	if opened, closed := transport.opened.Load(), transport.closed.Load(); closed != opened {
-		t.Errorf("%d response bodies opened, %d closed: defer resp.Body.Close()", opened, closed)
+		t.Errorf("%d response bodies opened, %d closed, want all closed", opened, closed)
 	}
 }

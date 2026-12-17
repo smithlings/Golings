@@ -7,17 +7,14 @@
 //   - a Timeout on the *http.Client, the limit for every request it makes
 //
 //   - a context on the request, so the caller can cancel this one call or
-//     give it a deadline, with http.NewRequestWithContext
-//
-//     req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-//     resp, err := client.Do(req)
-//
-// TODO:
-//  1. Give the client from NewClient a timeout of 10 seconds.
-//  2. Make Ping build its request with ctx, so it gives up when ctx does.
+//     give it a deadline. A request built without one carries
+//     context.Background, which never ends.
 //
 // Ask yourself: What happens if the server accepts the connection and never
 // replies?
+//
+// Done when: NewClient's client gives up on any request after 10 seconds,
+// and Ping returns context.DeadlineExceeded as soon as ctx expires.
 package ping
 
 import (

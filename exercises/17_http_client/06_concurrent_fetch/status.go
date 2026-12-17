@@ -9,17 +9,11 @@
 // sync.WaitGroup.Go starts a goroutine and tracks it, and Wait blocks until
 // all of them have returned.
 //
-//	var wg sync.WaitGroup
-//	for i, job := range jobs {
-//		wg.Go(func() { out[i] = run(job) })
-//	}
-//	wg.Wait()
-//
-// TODO:
-//  1. Make CheckAll fetch every URL concurrently, results in input order.
-//
 // Ask yourself: How long does the batch take if one call is much slower than
 // the rest?
+//
+// Done when: CheckAll returns one Result per URL, in input order, with each
+// status code, and five calls of 300ms take well under a second in total.
 package status
 
 import (

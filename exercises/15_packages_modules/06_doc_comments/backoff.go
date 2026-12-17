@@ -12,13 +12,13 @@
 // not the package comment. Check your work with `go doc -all .` in this
 // directory.
 //
-// TODO:
-//  1. Create doc.go with a package comment that starts "Package backoff".
-//  2. Rewrite each comment on an exported name so it starts with the name.
-//  3. Add the missing comment on Policy.
-
 // Ask yourself: What would go doc show if the comment did not start with the
 // name?
+//
+// Done when: a doc.go holds a package comment starting "Package backoff",
+// every exported name (Delay, Policy and its methods) has a comment that
+// starts with the name, and Delay and Policy still compute the same delays.
+
 package backoff
 
 import "time"

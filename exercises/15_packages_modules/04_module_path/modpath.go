@@ -13,13 +13,12 @@
 // version joins the path: github.com/acme/billing/v2.
 //
 // The module to fix is testdata/greeter. `go mod init` was run with the
-// wrong name, and an import was written GOPATH-style.
-//
-// TODO:
-//  1. Read testdata/greeter/go.mod and the import in cmd/greet/main.go.
-//  2. The code is published at github.com/acme/greeter: fix go.mod so the
-//     module path says so, and fix the import to match.
+// wrong name, and an import was written GOPATH-style. The code is
+// published at github.com/acme/greeter.
 //
 // Ask yourself: What would a user type to fetch this module if the path in
 // go.mod were wrong?
+//
+// Done when: testdata/greeter's module path matches where the code is
+// published, and go run ./cmd/greet builds and prints its greeting.
 package modpath

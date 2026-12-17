@@ -13,15 +13,12 @@
 //		return cmp.Or(cmp.Compare(b.Count, a.Count), strings.Compare(a.Word, b.Word))
 //	})
 //
-// TODO:
-//  1. Call every loader in its own goroutine (the test can tell if you
-//     don't) and wait for all of them.
-//  2. Count words without a data race. Either lock a shared map, or give
-//     each goroutine its own map and merge them after Wait.
-//  3. Return at most n WordCounts, sorted as described.
-//
 // Ask yourself: Which parts of this code wait on the network, and which only
 // compute?
+//
+// Done when: TopWords runs the loaders at the same time, counts the lowercased
+// words of all documents without a race, and returns at most n WordCount
+// values, highest count first, ties in alphabetical order.
 package topwords
 
 type WordCount struct {

@@ -70,7 +70,7 @@ func TestImportRejectsBlankName(t *testing.T) {
 		t.Errorf("error %q should say which name: \"name 2\"", err)
 	}
 	if n := saves.Load(); n != 0 {
-		t.Errorf("%d students were saved before validation failed. Validate first", n)
+		t.Errorf("%d students were saved although a name was invalid, want 0", n)
 	}
 }
 

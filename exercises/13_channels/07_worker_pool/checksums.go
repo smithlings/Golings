@@ -6,19 +6,13 @@
 // `for job := range jobs` ends. Second, something closes results once every
 // worker has returned, so the collector's `for r := range results` ends.
 // That is only safe after wg.Wait(), and it must not block the collector,
-// so it runs in its own goroutine:
-//
-//	go func() {
-//		wg.Wait()
-//		close(results)
-//	}()
-//
-// TODO:
-//  1. Run the exercise: everything blocks.
-//  2. Add the two closes so the pool shuts down once all jobs are done.
+// so it runs in its own goroutine.
 //
 // Ask yourself: Who must be finished before results is closed, and who tells
 // the collector?
+//
+// Done when: Checksums returns the checksum of every path, computed by the
+// given number of workers, and returns instead of blocking.
 package workerpool
 
 import "sync"

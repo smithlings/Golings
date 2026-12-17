@@ -12,13 +12,12 @@
 // for words separated by whitespace. Cut replaces strings.Index followed by
 // slicing, which is where off-by-one bugs tend to appear.
 //
-// TODO:
-//  1. Fix Words so runs of spaces and tabs do not produce empty words.
-//  2. Rewrite ParseHeader with strings.Cut and strings.TrimSpace: the value
-//     may itself contain ':' (a URL), and a line without ':' is not a header.
-//
 // Ask yourself: What does Split return for an empty field, and when would you
 // use Fields instead?
+//
+// Done when: Words splits on any run of spaces and tabs with no empty words,
+// and ParseHeader returns the trimmed name and value, keeps any ':' in the
+// value (a URL), and reports ok false for a line without ':'.
 package stringstoolkit
 
 import "strings"

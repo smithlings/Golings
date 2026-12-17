@@ -16,13 +16,10 @@
 // sql.Open does not connect. It only looks up the driver. Call PingContext
 // to find out whether the database is reachable.
 //
-// TODO:
-//  1. Run the exercise: the error says the driver is unknown.
-//  2. Blank-import modernc.org/sqlite so that "sqlite" is registered.
-//  3. Make Open ping the database and return the ping error, closing db if
-//     the ping fails.
-//
 // Ask yourself: When does a bad DSN show up, if sql.Open does not connect?
+//
+// Done when: Open returns an in-memory SQLite database that has answered a
+// ping (closed again if the ping fails), and SELECT 6 * 7 on it gives 42.
 package opendriver
 
 import (

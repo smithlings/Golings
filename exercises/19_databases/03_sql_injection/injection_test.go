@@ -51,6 +51,6 @@ func TestEmailsByNameInjection(t *testing.T) {
 		t.Fatalf("EmailsByName with an attack string: %v", err)
 	}
 	if len(got) != 0 {
-		t.Errorf("the attack string matched %d students: %v; want none. Use a ? placeholder", len(got), got)
+		t.Errorf("the attack string matched %d students: %v; want none", len(got), got)
 	}
 }

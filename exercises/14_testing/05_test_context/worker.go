@@ -8,16 +8,10 @@
 // context.Background() is never cancelled, so a goroutine started with it
 // outlives the test and keeps running into the next one.
 //
-//	func TestPoller(t *testing.T) {
-//		done := StartPoller(t.Context())
-//		t.Cleanup(func() { <-done }) // ctx is already cancelled here
-//	}
-//
-// TODO (edit worker_test.go):
-//  1. Run the exercise: the Cleanup reports the worker never stopped.
-//  2. Start the worker with the test's own context instead.
-//
 // Ask yourself: Why must the Cleanup wait for the poller, not just cancel it?
+//
+// Done when: TestWorkerHandlesJobs in worker_test.go passes, and the worker it
+// starts with Start has stopped by the time the test's Cleanup runs.
 package worker
 
 import "context"

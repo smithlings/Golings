@@ -9,11 +9,13 @@
 //   - a build constraint line before the package clause:
 //     //go:build linux || darwin    //go:build !windows    //go:build unix
 //
-// TODO:
-//  1. Try it: GOOS=windows go build ./exercises/15_packages_modules/05_build_constraints
-//  2. Fix suffix_unix.go so it is only compiled on Unix-like systems.
+// Try: GOOS=windows go build ./exercises/15_packages_modules/05_build_constraints
 //
 // Ask yourself: What decides which file the go tool compiles for a given GOOS?
+//
+// Done when: BinaryName returns the right file name on your OS, and
+// GOOS=linux, darwin, freebsd and windows builds of this package all
+// succeed.
 package buildconstraints
 
 // BinaryName returns the file name `go build` gives a command on this OS.

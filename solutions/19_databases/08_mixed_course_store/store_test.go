@@ -32,7 +32,7 @@ func TestCreateAndGet(t *testing.T) {
 		t.Fatalf("Create: %v", err)
 	}
 	if created.ID == 0 {
-		t.Fatalf("Create returned ID 0. Set it from LastInsertId")
+		t.Fatalf("Create returned ID 0, want the new row's id")
 	}
 	got, err := s.Get(t.Context(), created.ID)
 	if err != nil || got != created {
@@ -81,6 +81,6 @@ func TestByLevelInjection(t *testing.T) {
 	s.Create(t.Context(), Course{Title: "Basics", Level: "beginner", Hours: 2})
 	got, err := s.ByLevel(t.Context(), "x' OR '1'='1")
 	if err != nil || len(got) != 0 {
-		t.Errorf("ByLevel with an attack string = %v, %v; want nothing: use placeholders", got, err)
+		t.Errorf("ByLevel with an attack string = %v, %v; want nothing", got, err)
 	}
 }

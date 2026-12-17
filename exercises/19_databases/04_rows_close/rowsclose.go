@@ -5,24 +5,17 @@
 // early return or break does not, and the connection leaks. With a small
 // pool, the next query then waits forever.
 //
-// Write it this way every time:
-//
-//	rows, err := db.QueryContext(ctx, query, args...)
-//	if err != nil { return err }
-//	defer rows.Close()
-//	for rows.Next() { ... rows.Scan(...) ... }
-//	return rows.Err() // an error that ended the loop early shows up here
+// So every path out of a function that queries has to release the rows,
+// however the loop ends.
 //
 // rows.Next returns false both at the end and on an error. Only rows.Err
 // tells the two apart.
 //
-// TODO:
-//  1. Run the exercise: a connection is still in use after the function
-//     returns, because the loop stops early.
-//  2. Close rows with defer, straight after the error check.
-//  3. Return rows.Err() after the loop.
-//
 // Ask yourself: What holds the connection while the rows are open?
+//
+// Done when: TitlesWithinBudget returns the titles that fit the budget, in id
+// order, and no connection is still in use after it returns, even when it
+// stops early.
 package rowsclose
 
 import (

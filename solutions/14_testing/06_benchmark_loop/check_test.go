@@ -64,6 +64,6 @@ func TestCheckRenderAllocations(t *testing.T) {
 	}
 	allocs := testing.AllocsPerRun(5, func() { Render(rows) })
 	if allocs > 20 {
-		t.Errorf("Render allocates %.0f times for 1000 rows, want at most 20: build the string with a strings.Builder", allocs)
+		t.Errorf("Render allocates %.0f times for 1000 rows, want at most 20: += copies the whole string so far on every row", allocs)
 	}
 }

@@ -33,7 +33,7 @@ func TestCreate(t *testing.T) {
 
 	n, err := Create(t.Context(), srv.Client(), srv.URL, "s3cret", Issue{Title: "panic on empty config", Body: "steps..."})
 	if err != nil {
-		t.Fatalf("Create: %v (401 means the Authorization header, 415 the Content-Type)", err)
+		t.Fatalf("Create: %v (the tracker answers 401 without a valid bearer token, 415 when the body is not declared as JSON)", err)
 	}
 	if n != 42 {
 		t.Errorf("Create returned issue %d, want 42", n)

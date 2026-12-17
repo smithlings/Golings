@@ -14,13 +14,12 @@
 // Everything from this chapter applies: placeholders, ErrNoRows mapped to
 // your own error, defer rows.Close() and rows.Err(), LastInsertId.
 //
-// TODO: implement the three methods.
-//   - Create inserts the course and returns it with ID set.
-//   - Get returns the course, or an error wrapping ErrNotFound.
-//   - ByLevel returns every course at that level, ordered by title, and an
-//     empty (nil is fine) slice when there are none.
-//
 // Ask yourself: Why should callers of Store never see any SQL?
+//
+// Done when: on a Store from New, Create returns the Course with its new ID
+// set, Get returns it again or an error wrapping ErrNotFound, and ByLevel
+// returns the courses at that level ordered by title (none, and no error,
+// when there are none or the level is an attack string).
 package store
 
 import (

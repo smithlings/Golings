@@ -32,6 +32,6 @@ func TestGreetShout(t *testing.T) {
 
 func TestGreetNeedsName(t *testing.T) {
 	if _, err := run(t, "greet"); err == nil {
-		t.Errorf("golings greet with no name returned no error. Use cobra.ExactArgs(1)")
+		t.Errorf("golings greet with no name returned no error, want one")
 	}
 }

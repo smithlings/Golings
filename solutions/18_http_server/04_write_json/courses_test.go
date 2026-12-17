@@ -23,7 +23,7 @@ func TestCreate(t *testing.T) {
 			t.Errorf("POST %s: status %d, want %d", c.body, rec.Code, c.status)
 		}
 		if ct := rec.Result().Header.Get("Content-Type"); ct != "application/json" {
-			t.Errorf("POST %s: Content-Type %q, want application/json: set headers before WriteHeader", c.body, ct)
+			t.Errorf("POST %s: Content-Type %q, want application/json", c.body, ct)
 		}
 	}
 }

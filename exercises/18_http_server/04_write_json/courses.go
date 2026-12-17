@@ -9,14 +9,14 @@
 //     skipped step 2)
 //
 // Headers set after WriteHeader, or after the first Write, are dropped
-// without an error. Here the Content-Type never reaches the client, which
-// sees text/plain instead because net/http guessed it from the body.
+// without an error.
 //
 // Ask yourself: What does the client see if you set the header after
 // WriteHeader?
 //
-// Done when: A JSON response carries Content-Type: application/json, and the
-// client sees that header.
+// Done when: Create answers 201 for a valid course and 400 for a missing id
+// or a body that is not JSON, and the client receives every one of those
+// answers with Content-Type: application/json.
 package courses
 
 import (

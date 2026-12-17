@@ -18,12 +18,13 @@
 //
 // check_test.go runs TestExpiry with a 1 second timeout.
 //
-// TODO (edit session_test.go):
-//  1. TestExpiry sleeps for real and takes 3 seconds. Wrap its body in
-//     synctest.Test so it finishes instantly. Change nothing else.
+// TestExpiry sleeps for real and takes 3 seconds.
 //
 // Ask yourself: Which timer here would take real seconds without the fake
 // clock?
+//
+// Done when: TestExpiry in session_test.go passes in under a second, still
+// checking that a session from NewStore is valid at 1.5s and expired at 3s.
 package session
 
 import (

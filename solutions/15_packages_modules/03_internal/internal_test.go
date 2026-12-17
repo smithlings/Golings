@@ -12,7 +12,7 @@ const shop = "testdata/shop"
 
 func TestShopBuilds(t *testing.T) {
 	if _, err := os.Stat(shop + "/pricing"); err == nil {
-		t.Errorf("testdata/shop/pricing/ still exists: move it under internal/")
+		t.Errorf("testdata/shop/pricing/ still exists, want pricing only under internal/")
 	}
 	gotool.Run(t, shop, "build", "./...")
 	if out := gotool.Run(t, shop, "run", "./cmd/shop"); strings.TrimSpace(out) != "3600" {

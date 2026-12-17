@@ -47,7 +47,7 @@ func TestTransferOverdraft(t *testing.T) {
 		t.Fatal("Transfer of 25 from a wallet of 10 returned no error")
 	}
 	if ada, linus := balances(t, db); ada != 50 || linus != 10 {
-		t.Errorf("after a failed transfer, balances = ada %d, linus %d; want 50 and 10 unchanged: use a transaction", ada, linus)
+		t.Errorf("after a failed transfer, balances = ada %d, linus %d; want 50 and 10 unchanged", ada, linus)
 	}
 	if inUse := db.Stats().InUse; inUse != 0 {
 		t.Errorf("%d connection(s) still in use: a transaction that is never rolled back holds its connection", inUse)

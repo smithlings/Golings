@@ -19,7 +19,7 @@ func TestRequestIDGenerated(t *testing.T) {
 		t.Fatalf("no X-Request-ID response header")
 	}
 	if body := rec.Body.String(); body != header {
-		t.Errorf("handler saw ID %q, response header says %q: pass r.WithContext(ctx) to next", body, header)
+		t.Errorf("handler saw ID %q, response header says %q, want the same ID in both", body, header)
 	}
 }
 

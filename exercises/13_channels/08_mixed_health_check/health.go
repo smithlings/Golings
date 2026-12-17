@@ -5,19 +5,22 @@
 // CheckAll runs a health check against every service and reports each
 // result in input order. Requirements:
 //
-//   - At most `limit` checks run at once (a semaphore channel).
+//   - At most `limit` checks run at once.
 //   - Each check gets its own context with a per-check timeout of
 //     `timeout`, derived from ctx with context.WithTimeout. Call the
 //     returned cancel function when the check is done.
 //   - If ctx is already cancelled when a service's turn comes, do not call
 //     check for it: record ctx.Err() as its error. Waiting for a free slot
-//     must also give up when ctx is done (select on both).
-//   - Result i belongs to services[i]. Write by index and you need no lock.
-//
-// TODO: implement CheckAll.
+//     must also give up when ctx is done.
+//   - Result i belongs to services[i].
 //
 // Ask yourself: Which limit applies to waiting for a slot, and which applies to
 // running a check?
+//
+// Done when: CheckAll returns one Result per service in input order, with the
+// check's error or context.DeadlineExceeded after timeout, runs at most limit
+// checks at once, and gives every service context.Canceled without calling
+// check once ctx is cancelled.
 package healthcheck
 
 import (

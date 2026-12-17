@@ -19,12 +19,12 @@
 //		i.stock[sku]--
 //	}
 //
-// TODO:
-//  1. Run the exercise and read the race report.
-//  2. Add a sync.Mutex to Views and lock it in both Hit and Count.
-//
 // Ask yourself: Which reads would race if they skipped the lock, and why is the
 // lock next to the data?
+//
+// Done when: Views from NewViews counts every Hit, even when many goroutines
+// call Hit at once, Count reports each path's exact total, and go test -race
+// reports no race.
 package mutex
 
 // Views counts page views per path. Handlers call Hit concurrently.

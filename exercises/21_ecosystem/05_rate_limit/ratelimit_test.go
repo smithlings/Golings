@@ -19,7 +19,7 @@ func TestNotifyIsPaced(t *testing.T) {
 	}
 	// 6 sends at 50 per second with a burst of 1: the first is free, then 5 waits of 20ms.
 	if took < 90*time.Millisecond {
-		t.Errorf("6 sends at 50/s took %v; want at least 100ms: wait on the limiter before each send", took)
+		t.Errorf("6 sends at 50/s took %v; want at least 100ms", took)
 	}
 }
 
@@ -31,7 +31,7 @@ func TestNotifyHonoursContext(t *testing.T) {
 
 	err := n.Notify(ctx, []string{"a", "b", "c"})
 	if err == nil {
-		t.Fatalf("Notify at 1/s with a 50ms deadline returned no error. Wait reports a deadline it cannot meet")
+		t.Fatalf("Notify at 1/s with a 50ms deadline returned no error, want one: the next send cannot happen before the deadline")
 	}
 	if sent != 1 {
 		t.Errorf("sent %d messages before the deadline, want 1", sent)

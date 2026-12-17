@@ -7,18 +7,17 @@
 // The list handler is done and shows the pattern to follow. Codes are the
 // next ID in base 36: strconv.FormatInt(int64(id), 36), starting from 1000.
 //
-// TODO:
-//  1. create, for POST /links with {"url": "https://..."}:
-//     - answer 400 with a JSON {"error": "..."} body if the body is not
-//     JSON or the URL is not an absolute http or https URL
-//     (url.ParseRequestURI, then check Scheme and Host)
-//     - otherwise store it and answer 201 with the Link as JSON and a
-//     Location header of "/" + code
-//  2. redirect, for GET /{code}: 302 to the stored URL (http.Redirect), or
-//     404 for an unknown code.
+// url.ParseRequestURI parses a URL; whether it has a scheme and a host is
+// for you to check.
 //
 // Ask yourself: Which status code should a bad URL get, and what should the
 // body say?
+//
+// Done when: through NewServer's Routes, POST /links with
+// {"url": "https://..."} stores the link and answers 201 with the Link as
+// JSON and a Location of "/" + code; a body that is not JSON or not an absolute http(s) URL gets 400
+// with a JSON {"error": "..."} body; GET /{code} answers 302 to the stored
+// URL, or 404 for an unknown code; concurrent creates get distinct codes.
 package links
 
 import (

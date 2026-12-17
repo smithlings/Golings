@@ -4,29 +4,18 @@
 // is sync.WaitGroup plus three things you would otherwise write by hand:
 // Wait returns the first error, WithContext cancels the shared context as
 // soon as one goroutine fails, and SetLimit caps how many run at once.
+// Go takes a func() error instead of a func().
 //
-//	g, ctx := errgroup.WithContext(ctx)
-//	g.SetLimit(4)
-//	for i, path := range paths {
-//		g.Go(func() error {
-//			sums[i], err = checksum(ctx, path) // each goroutine writes its own index
-//			return err
-//		})
-//	}
-//	err := g.Wait()
-//
-// Writing to separate indexes of a slice needs no mutex. Pass the ctx from
-// WithContext into the work, so the others stop when one fails. Plain
+// Writing to separate indexes of a slice needs no mutex. The cancellation
+// only helps work that is given the group's context. Plain
 // sync.WaitGroup is enough when nothing can fail.
-//
-// TODO:
-//  1. Run the exercise: the fetches run one at a time.
-//  2. Fetch concurrently with an errgroup, at most 3 at once, keeping each
-//     result at its url's index.
-//  3. On the first error, cancel the rest and return that error.
 //
 // Ask yourself: What happens to the goroutines still running after the first
 // error?
+//
+// Done when: FetchAll returns each size at its url's index with exactly 3
+// fetches running at once, and on the first failure returns that error
+// promptly, with the other fetches cancelled.
 package errgroup
 
 import "context"

@@ -15,12 +15,12 @@
 // sync.OnceValues does the same for a function returning (T, error), and
 // sync.Once is the older form for a function with no result.
 //
-// TODO:
-//  1. Make Config load the settings exactly once, even when many request
-//     handlers call it at the same time. One line is enough.
-//
 // Ask yourself: What happens to the other callers while the first call is still
 // running?
+//
+// Done when: Config returns the settings to every caller, and the settings are
+// loaded only once, even when many request handlers call Config at the same
+// time.
 package once
 
 var loads int // how many times the file was read, checked by the test

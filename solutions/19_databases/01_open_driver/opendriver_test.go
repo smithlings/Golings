@@ -5,7 +5,7 @@ import "testing"
 func TestOpen(t *testing.T) {
 	db, err := Open(t.Context())
 	if err != nil {
-		t.Fatalf("Open: %v (is the driver imported with _?)", err)
+		t.Fatalf("Open: %v, want a database that answers", err)
 	}
 	defer db.Close()
 

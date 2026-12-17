@@ -7,15 +7,14 @@
 // so it needs a pointer to a real value. Given a nil pointer, it has nowhere
 // to write and returns an error.
 //
-//	var user User
-//	err := json.NewDecoder(resp.Body).Decode(&user)
-//
-// TODO:
-//  1. Run it and read the error Decode returns.
-//  2. Fix GetForecast so it decodes into a Forecast value.
+//	dec := json.NewDecoder(r)
+//	err := dec.Decode(dst)
 //
 // Ask yourself: What does Decode write into if you pass nil instead of a
 // pointer?
+//
+// Done when: GetForecast returns the decoded Forecast (city, temperature and
+// conditions) and no error.
 package forecast
 
 import (

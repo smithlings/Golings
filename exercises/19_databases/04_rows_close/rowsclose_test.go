@@ -34,7 +34,7 @@ func TestTitlesWithinBudget(t *testing.T) {
 		t.Fatalf("TitlesWithinBudget(10) = %v, %v; want %v", got, err, want)
 	}
 	if inUse := db.Stats().InUse; inUse != 0 {
-		t.Errorf("%d connection(s) still in use after the function returned: defer rows.Close()", inUse)
+		t.Errorf("%d connection(s) still in use after the function returned, want 0", inUse)
 	}
 }
 

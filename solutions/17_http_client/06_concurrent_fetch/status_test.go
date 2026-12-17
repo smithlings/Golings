@@ -39,6 +39,6 @@ func TestCheckAll(t *testing.T) {
 		}
 	}
 	if elapsed > time.Second {
-		t.Errorf("5 calls of 300ms took %v: run them concurrently", elapsed.Round(time.Millisecond))
+		t.Errorf("5 calls of 300ms took %v, want about 300ms in total", elapsed.Round(time.Millisecond))
 	}
 }

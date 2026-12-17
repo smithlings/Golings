@@ -14,17 +14,17 @@ func TestParseTimeout(t *testing.T) {
 	for in, want := range cases {
 		got, err := ParseTimeout(in)
 		if err != nil || got != want {
-			t.Errorf("ParseTimeout(%q) = %v, %v; want %v (time.ParseDuration)", in, got, err, want)
+			t.Errorf("ParseTimeout(%q) = %v, %v; want %v", in, got, err, want)
 		}
 	}
 	if _, err := ParseTimeout("30"); err == nil {
-		t.Errorf(`ParseTimeout("30") returned no error: time.Duration(30) is 30 nanoseconds, not seconds. Require a unit`)
+		t.Errorf(`ParseTimeout("30") returned no error. Without a unit there is no way to know what 30 means`)
 	}
 }
 
 func TestBackoff(t *testing.T) {
 	if got := Backoff(3); got != 600*time.Millisecond {
-		t.Errorf("Backoff(3) = %v, want 600ms: time.Duration(600) is 600 nanoseconds; multiply by time.Millisecond", got)
+		t.Errorf("Backoff(3) = %v, want 600ms", got)
 	}
 }
 
@@ -34,6 +34,6 @@ func TestExpired(t *testing.T) {
 		t.Errorf("a token 59 minutes old with a 1h ttl should not be expired")
 	}
 	if !Expired(issued, issued.Add(61*time.Minute), time.Hour) {
-		t.Errorf("a token 61 minutes old with a 1h ttl should be expired: Unix() counts seconds but int64(ttl) counts nanoseconds (use now.Sub(issued))")
+		t.Errorf("a token 61 minutes old with a 1h ttl should be expired")
 	}
 }

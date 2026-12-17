@@ -5,25 +5,17 @@
 // exits the process on a bad flag. That works in a tiny main, but it gets
 // in the way as soon as you want to test the parsing or add subcommands.
 //
-// Make your own FlagSet and parse a slice you were given:
-//
-//	fs := flag.NewFlagSet("backup", flag.ContinueOnError)
-//	fs.SetOutput(io.Discard)                  // or a writer you choose
-//	fs.StringVar(&cfg.Dest, "dest", "/var/backups", "where to write")
-//	fs.DurationVar(&cfg.Every, "every", time.Hour, "interval")
-//	if err := fs.Parse(args); err != nil { return Config{}, err }
-//	cfg.Paths = fs.Args()                     // what is left after the flags
-//
-// ContinueOnError makes Parse return an error instead of calling os.Exit.
-// DurationVar parses "30s" for you.
-//
-// TODO:
-//  1. Rewrite Parse to use its own FlagSet with ContinueOnError, so it can
-//     run twice and reports bad input as an error.
-//  2. Read -timeout as a time.Duration (default 5s), not as seconds.
-//  3. Put the remaining arguments in Config.Dirs.
+// A *flag.FlagSet from flag.NewFlagSet has the same methods as the package
+// (Int, Bool, Parse, Args) but parses whatever slice you hand it. Its error
+// handling mode decides between returning an error and calling os.Exit.
+// There are flag types beyond numbers and strings, such as durations
+// written as "30s".
 //
 // Ask yourself: What would happen to tests that use the global flag set?
+//
+// Done when: Parse can run many times; it fills Config with -port (default
+// 8080), -timeout as a duration such as 1m (default 5s), -v, and the
+// remaining arguments in Dirs; and returns an error for bad input.
 package flagset
 
 import (

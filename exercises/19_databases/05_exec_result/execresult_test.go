@@ -29,7 +29,7 @@ func TestAddCourse(t *testing.T) {
 	db := newDB(t)
 	id, err := AddCourse(t.Context(), db, "Testing in Go")
 	if err != nil || id != 11 {
-		t.Fatalf("AddCourse = %d, %v; want the new row's id 11, nil (use LastInsertId)", id, err)
+		t.Fatalf("AddCourse = %d, %v; want the new row's id 11, nil", id, err)
 	}
 }
 
@@ -46,6 +46,6 @@ func TestRenameCourse(t *testing.T) {
 
 	err := RenameCourse(t.Context(), db, 404, "Ghost")
 	if !errors.Is(err, ErrCourseNotFound) {
-		t.Errorf("RenameCourse(404) = %v; want an error wrapping ErrCourseNotFound (check RowsAffected)", err)
+		t.Errorf("RenameCourse(404) = %v; want an error wrapping ErrCourseNotFound", err)
 	}
 }

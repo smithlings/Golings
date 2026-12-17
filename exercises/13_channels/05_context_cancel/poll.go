@@ -18,14 +18,11 @@
 //		}
 //	}
 //
-// TODO:
-//  1. Run the exercise: Poll ignores its context and keeps polling after
-//     the caller's deadline.
-//  2. Wait between checks with a time.Ticker in a select, and return
-//     ctx.Err() as soon as ctx is done.
-//
 // Ask yourself: Which blocking call in this loop would ignore cancellation
 // without the select?
+//
+// Done when: Poll returns nil as soon as ready reports true, checking once per
+// interval, and stops checking and returns ctx.Err() once ctx is done.
 package contextcancel
 
 import (

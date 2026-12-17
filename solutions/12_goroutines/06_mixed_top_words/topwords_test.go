@@ -38,7 +38,7 @@ func TestTopWords(t *testing.T) {
 	var sequential atomic.Bool
 	got := TopWords(loaders(docs, &sequential), 4)
 	if sequential.Load() {
-		t.Fatal("the loaders ran one at a time: start each in its own goroutine")
+		t.Fatal("the loaders ran one at a time, want them all running at once")
 	}
 	want := []WordCount{{"go", 4}, {"and", 2}, {"fast", 2}, {"is", 2}}
 	if !slices.Equal(got, want) {

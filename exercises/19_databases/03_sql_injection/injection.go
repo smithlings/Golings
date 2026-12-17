@@ -8,19 +8,17 @@
 // query returns every row. This is called SQL injection.
 //
 // Pass values as arguments instead. The driver sends them separately from
-// the SQL text, so they can never change the query's shape:
-//
-//	db.QueryContext(ctx, "SELECT id FROM orders WHERE customer = ?", customer)
-//
-// SQLite and MySQL use ?, and Postgres uses $1, $2. Building the query with
+// the SQL text, so they can never change the query's shape. In the query a
+// placeholder marks where each value goes: SQLite and MySQL use ?, and
+// Postgres uses $1, $2. Building the query with
 // fmt.Sprintf is as unsafe as using +, and so is escaping quotes by hand.
-//
-// TODO:
-//  1. Run the exercise and see the attack return every student's email.
-//  2. Rewrite the query with a ? placeholder and pass name as an argument.
 //
 // Ask yourself: Which input would change the shape of the query if you built it
 // with +?
+//
+// Done when: EmailsByName returns the emails of students with exactly that
+// name, including names with a quote such as O'Brien, and an attack string
+// matches no one.
 package injection
 
 import (

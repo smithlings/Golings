@@ -8,22 +8,10 @@
 // channel (<-chan T), the compiler enforces this, because the caller can
 // neither close it nor send on it.
 //
-//	func Ticks(n int) <-chan int {
-//		out := make(chan int)
-//		go func() {
-//			defer close(out) // runs when the goroutine is done sending
-//			for i := range n {
-//				out <- i
-//			}
-//		}()
-//		return out
-//	}
-//
-// TODO:
-//  1. Run the exercise: CountErrors never finishes.
-//  2. Fix Lines (the sender) so the range in CountErrors ends.
-//
 // Ask yourself: Why should the sender, not the receiver, close the channel?
+//
+// Done when: CountErrors returns, and reports how many lines of the log Lines
+// sent contain an error.
 package closerange
 
 import "strings"

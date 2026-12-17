@@ -16,12 +16,11 @@
 //
 // struct{} takes no memory. The channel only counts slots.
 //
-// TODO:
-//  1. Run the exercise: all the resizes run at the same time.
-//  2. Use a buffered channel so at most `limit` resizes run at once.
-//
 // Ask yourself: What does the buffer size limit, and what does it leave
 // unlimited?
+//
+// Done when: ResizeAll resizes every image, with up to limit resizes, and
+// never more, running at the same time.
 package semaphore
 
 import "sync"

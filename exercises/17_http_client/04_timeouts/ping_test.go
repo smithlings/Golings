@@ -11,7 +11,7 @@ import (
 
 func TestNewClientHasTimeout(t *testing.T) {
 	if got := NewClient().Timeout; got != 10*time.Second {
-		t.Errorf("NewClient().Timeout = %v, want 10s: the zero value means wait forever", got)
+		t.Errorf("NewClient().Timeout = %v, want 10s (the zero value means wait forever)", got)
 	}
 }
 

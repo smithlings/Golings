@@ -6,14 +6,13 @@
 //
 //	timeout := 3 * time.Second
 //	d, err := time.ParseDuration("1h15m")
-//	wait := time.Duration(n) * time.Millisecond // n is an int
-//	age := now.Sub(start)                       // a time.Duration
 //
 // Ask yourself: What does a bare number mean, and why is that a bug for a
 // timeout?
 //
-// Done when: ParseTimeout accepts "1m30s" and "250ms" and rejects "250".
-// Backoff(3) is 600 milliseconds.
+// Done when: ParseTimeout accepts "1m30s" and "250ms" and rejects a bare
+// number such as "30", Backoff(3) is 600 milliseconds, and Expired is true
+// only when more than ttl has passed since issued.
 package durations
 
 import (

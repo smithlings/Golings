@@ -12,13 +12,11 @@
 //
 // time.After returns a channel that receives once, after the duration.
 //
-// TODO:
-//  1. Run the exercise: Lookup blocks forever when the DNS answer never
-//     comes.
-//  2. Use select so Lookup returns ErrTimeout once `timeout` has passed.
-//
 // Ask yourself: If the message arrives first, what happens to the timer that
 // time.After started?
+//
+// Done when: Lookup returns the answer as soon as it arrives, and returns
+// ErrTimeout after the full timeout when no answer comes.
 package selecttimeout
 
 import (

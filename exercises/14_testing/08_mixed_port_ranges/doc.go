@@ -16,15 +16,14 @@
 // check_test.go runs your TestParseRange against three broken copies
 // (ports_mutant*.go), and runs its own cases against the real ParseRange.
 //
-// TODO:
-//  1. In ports_test.go, write TestParseRange as a table with t.Run
-//     subtests, covering every line of the spec above. For the error
-//     cases, a wantErr bool field in the table is enough. slices.Equal
-//     compares the port lists.
-//  2. Run it: one of your cases fails against the real code. Fix the bug
-//     in ports.go.
-//  3. Keep adding cases until every mutant is caught.
+// For the error cases, a wantErr bool field in the table is enough, and
+// slices.Equal compares the port lists. One of your cases will fail
+// against the real code: that is the bug to fix.
 //
 // Ask yourself: Which of the five example specs would your test fail first, and
 // why?
+//
+// Done when: ParseRange in ports.go follows the spec above, and TestParseRange
+// in ports_test.go is a table of t.Run subtests covering every line of the
+// spec, passes on ParseRange, and fails on every mutant.
 package ports

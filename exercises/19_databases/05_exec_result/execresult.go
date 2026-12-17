@@ -15,7 +15,9 @@
 // Ask yourself: How does the caller tell an UPDATE that matched no row from one
 // that did?
 //
-// Done when: AddCourse returns the id of the row it inserted.
+// Done when: AddCourse returns the id of the row it inserted, and
+// RenameCourse returns an error wrapping ErrCourseNotFound when no course
+// has that id.
 package execresult
 
 import (

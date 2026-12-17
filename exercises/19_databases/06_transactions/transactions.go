@@ -3,25 +3,18 @@
 // When two statements must both happen or neither, run them in a
 // transaction. Without one, a failure halfway leaves the data half-changed.
 //
-//	tx, err := db.BeginTx(ctx, nil)
-//	if err != nil { return err }
-//	defer tx.Rollback() // undoes everything unless Commit ran first
-//	if _, err := tx.ExecContext(ctx, ...); err != nil { return err }
-//	if _, err := tx.ExecContext(ctx, ...); err != nil { return err }
-//	return tx.Commit()
+// db.BeginTx starts one and returns a *sql.Tx. Its Commit keeps the work
+// and its Rollback throws it away; a Rollback after a successful Commit
+// does nothing (it returns sql.ErrTxDone, which you ignore). A transaction
+// that is neither committed nor rolled back keeps its connection.
 //
-// The deferred Rollback throws the work away on every early return. After
-// a successful Commit it does nothing (it returns sql.ErrTxDone, which you
-// ignore). Inside the transaction, send every statement through tx. A
-// statement sent through db runs outside the transaction.
-//
-// TODO:
-//  1. Run the exercise: a failed transfer still credits the receiver, so
-//     credits appear out of nowhere.
-//  2. Run both updates in one transaction, with a deferred Rollback and a
-//     Commit at the end.
+// Inside the transaction, send every statement through tx. A statement
+// sent through db runs outside the transaction.
 //
 // Ask yourself: What happens to the first statement if the second one fails?
+//
+// Done when: Transfer moves the credits, and a transfer that fails leaves
+// both balances unchanged and no connection in use.
 package transactions
 
 import (

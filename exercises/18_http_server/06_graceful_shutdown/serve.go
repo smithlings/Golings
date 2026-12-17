@@ -15,12 +15,11 @@
 // the shutdown is already cancelled. context.WithoutCancel(ctx) keeps its
 // values and drops the cancellation.
 //
-// TODO: rewrite Run. It should:
-//  1. serve on ln in a goroutine and send Serve's error on a channel
-//  2. call Shutdown with a 10 second timeout when ctx is done
-//  3. return nil after a clean shutdown, or Serve's error if it failed
-//
 // Ask yourself: Why can't Shutdown use the context that triggered it?
+//
+// Done when: Run serves on ln until ctx is done, then lets requests in flight
+// finish (waiting up to 10 seconds) and returns nil after a clean shutdown,
+// or Serve's error if serving failed. NewServer stays as it is.
 package serve
 
 import (

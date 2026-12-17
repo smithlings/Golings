@@ -6,19 +6,15 @@
 // inline JavaScript. A comment body of <script>...</script> becomes
 // harmless &lt;script&gt; text.
 //
-//	import "html/template"
-//	tmpl := template.Must(template.New("post").Parse(`<h1>{{.Title}}</h1>`))
-//
 // Any template that produces HTML from data a user typed must use
 // html/template. Do not escape by hand, and do not wrap user input in
 // template.HTML, which tells the package "this is already safe".
 //
-// TODO:
-//  1. Run the exercise: a comment injects a script tag into the page.
-//  2. Switch to the package that escapes for HTML.
-//
 // Ask yourself: Where would a user-typed value be escaped differently in
 // text/template?
+//
+// Done when: Render writes a Comment as the article HTML, with any markup in
+// the body escaped as text (&lt;script&gt;), never as raw HTML.
 package htmltemplate
 
 import (

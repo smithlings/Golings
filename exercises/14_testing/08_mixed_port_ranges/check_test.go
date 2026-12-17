@@ -28,7 +28,7 @@ func TestCheckYourTests(t *testing.T) {
 		t.Fatal("ports_test.go needs a TestParseRange with t.Run subtests")
 	}
 	if failed {
-		t.Fatal("TestParseRange fails against the real ParseRange: fix the bug in ports.go")
+		t.Fatal("TestParseRange fails against the real ParseRange in ports.go, want it to pass")
 	}
 	hints := map[string]string{
 		"mutant1": "a port above 65535",
@@ -37,7 +37,7 @@ func TestCheckYourTests(t *testing.T) {
 	}
 	for tag, hint := range hints {
 		if _, failed := goTest(t, "-tags", tag, "-run", "^TestParseRange$", "."); !failed {
-			t.Errorf("%s survived: add a case with %s", tag, hint)
+			t.Errorf("%s survived: your table has no case with %s", tag, hint)
 		}
 	}
 }

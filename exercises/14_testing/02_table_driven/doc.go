@@ -24,12 +24,12 @@
 // Slugify (the slug_mutant*.go files) and runs your TestSlugify against
 // each. A good test fails on every broken copy and passes on the real one.
 //
-// TODO (edit slug_test.go):
-//  1. Turn TestSlugify into a table run with t.Run subtests.
-//  2. Add cases until every mutant is caught. Think about what Slugify
-//     promises: lowercase output, one dash between words however much
-//     punctuation or space separates them, no dash at either end.
+// Slugify promises lowercase output, one dash between words however much
+// punctuation or space separates them, and no dash at either end.
 //
 // Ask yourself: Without t.Run, which case does a failure name, and what do you
 // lose when rerunning one?
+//
+// Done when: TestSlugify in slug_test.go runs each case as a t.Run subtest,
+// passes on the real Slugify, and fails on every mutant.
 package slug

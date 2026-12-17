@@ -23,7 +23,7 @@ func goTest(t *testing.T, args ...string) (output string, failed bool) {
 func TestCheckUsesSubtests(t *testing.T) {
 	out, _ := goTest(t, "-v", "-run", "^TestSlugify$", ".")
 	if !strings.Contains(out, "=== RUN   TestSlugify/") {
-		t.Error("TestSlugify has no subtests: run each case with t.Run(tc.name, ...)")
+		t.Error("TestSlugify has no subtests, want one named subtest per case")
 	}
 }
 

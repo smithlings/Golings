@@ -51,7 +51,7 @@ func TestGracefulShutdown(t *testing.T) {
 			t.Errorf("Run returned %v after a clean shutdown, want nil (ErrServerClosed is not a failure)", err)
 		}
 	case <-time.After(3 * time.Second):
-		t.Fatal("Run did not return after ctx was cancelled: call srv.Shutdown")
+		t.Fatal("Run did not return within 3s after ctx was cancelled, want it to stop")
 	}
 	if r := <-got; r.err != nil || r.body != "report ready" {
 		t.Errorf("in-flight request got %q, %v. Shutdown should let it finish", r.body, r.err)

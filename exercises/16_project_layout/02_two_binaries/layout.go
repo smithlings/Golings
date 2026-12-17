@@ -12,11 +12,10 @@
 // Keep each main.go short. It parses flags, builds what the program needs
 // and calls into packages.
 //
-// TODO, inside testdata/project (it does not build: main is declared twice):
-//  1. Move the CLI to cmd/todo/main.go and the server to
-//     cmd/todo-server/main.go.
-//  2. Move the shared code in store.go to internal/store/ as package store,
-//     export what the commands call, and import it from both.
-//
 // Ask yourself: Why would two commands in one directory fail to build?
+//
+// Done when: testdata/project has no package at its root, the CLI is package
+// main in cmd/todo and the server in cmd/todo-server, both use package store
+// in internal/store, go vet ./... is clean, and go run ./cmd/todo prints the
+// two todos.
 package twobinaries

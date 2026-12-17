@@ -14,12 +14,14 @@
 // check_test.go runs TestWrite with its own TMPDIR and fails if the test
 // leaves anything behind in it.
 //
-// TODO (edit report_test.go):
-//  1. TestWrite makes a directory with os.MkdirTemp and never removes it.
-//     Every run leaves another one in /tmp. Use t.TempDir() instead.
+// TestWrite makes its directory with os.MkdirTemp and never removes it, so
+// every run leaves another one in /tmp.
 //
 // Ask yourself: What would be left behind if this test wrote to the working
 // directory instead?
+//
+// Done when: TestWrite in report_test.go still checks the file Write
+// produces, passes, and leaves nothing behind in the temp directory.
 package report
 
 import (

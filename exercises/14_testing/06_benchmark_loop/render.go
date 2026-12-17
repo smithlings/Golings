@@ -18,16 +18,16 @@
 //
 //	go test -bench=. -benchmem ./exercises/14_testing/06_benchmark_loop
 //
-// TODO:
-//  1. In render_test.go, write BenchmarkRender with b.Loop. Build the 1000
-//     rows once, before the loop. Run it and note allocs/op.
-//  2. Render builds its string with +=, which copies everything so far on
-//     every row. Rewrite it with a strings.Builder and run the benchmark
-//     again. check_test.go fails while Render allocates more than 20 times
-//     per call.
+// Render builds its string with +=, which copies everything so far on
+// every row. check_test.go fails while Render allocates more than 20 times
+// per call. Run the benchmark before and after you change Render.
 //
 // Ask yourself: What would the benchmark measure if the setup moved inside the
 // loop?
+//
+// Done when: render_test.go has a BenchmarkRender that calls Render in a for
+// b.Loop() loop on 1000 rows built before the loop, and Render, with the same
+// output, allocates at most 20 times per call.
 package benchmarkloop
 
 // Render formats the rows as a Markdown list: "- <row>\n" each.

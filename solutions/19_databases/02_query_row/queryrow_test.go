@@ -53,6 +53,6 @@ func TestCourseTitleBrokenDB(t *testing.T) {
 		t.Errorf("on a closed database the error = %v; want a real error, not ErrCourseNotFound", err)
 	}
 	if !errors.Is(err, sql.ErrConnDone) && !strings.Contains(err.Error(), "closed") {
-		t.Errorf("error %q lost the original cause. Wrap it with %%w", err)
+		t.Errorf("error %q lost the original cause, want errors.Is to still find it", err)
 	}
 }

@@ -29,7 +29,7 @@ func TestSearch(t *testing.T) {
 			t.Errorf("GET %s: body %q, want %q", c.url, rec.Body.String(), c.body)
 		}
 		if c.status != 200 && strings.Contains(rec.Body.String(), "searching") {
-			t.Errorf("GET %s: body %q kept going after the error: return after http.Error", c.url, rec.Body.String())
+			t.Errorf("GET %s: body %q still describes a search after the 400, want only the error", c.url, rec.Body.String())
 		}
 	}
 }

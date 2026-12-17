@@ -15,12 +15,12 @@
 // With the type, every access goes through a method, so nobody can read the
 // field directly by mistake.
 //
-// TODO:
-//  1. Run the exercise and read the race report.
-//  2. Change both fields to atomic types and use their methods.
-//
 // Ask yourself: What does an atomic operation guarantee that a read followed by
 // a write does not?
+//
+// Done when: Stats counts every Record call made from many goroutines at once:
+// Requests and Failures return exact totals, and go test -race reports no
+// race.
 package atomiccounter
 
 // Stats is updated by every request handler concurrently.

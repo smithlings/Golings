@@ -48,7 +48,7 @@ func TestCheckHelperReportsCaller(t *testing.T) {
 	}
 	for _, m := range lines {
 		if n, _ := strconv.Atoi(m[1]); n >= first && n <= last {
-			t.Errorf("a failure is reported at temperature_test.go:%d, inside assertTemp. Without t.Helper(), t.Errorf reports its own line, the same for every call, so you can't tell which call failed. Mark the helper.", n)
+			t.Errorf("a failure is reported at temperature_test.go:%d, inside assertTemp: that is the same line for every call, so you can't tell which call failed. Want each failure at the line that called assertTemp.", n)
 			break
 		}
 	}

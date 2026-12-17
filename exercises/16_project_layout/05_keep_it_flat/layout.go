@@ -15,12 +15,10 @@
 //
 // testdata/project is a 40-line version parser spread over six directories.
 //
-// TODO, inside testdata/project:
-//  1. Put everything in one file, semver.go, package semver, at the root,
-//     and the test next to it as semver_test.go.
-//  2. Drop the Comparer interface and DefaultComparer: Compare becomes a
-//     method on Version. Inline the constants and the helper.
-//  3. Delete every subdirectory.
-//
 // Ask yourself: How many packages does this library need before a split helps?
+//
+// Done when: testdata/project is one package, semver, at the module root that
+// another module can import as github.com/acme/semver, with no Comparer
+// interface or DefaultComparer and no subdirectories, and go vet and go test
+// pass.
 package keepitflat

@@ -12,12 +12,10 @@
 //	internal/store/        the store, from pkg/, plus the URL check
 //	                       (unexported: only the store uses it)
 //
-// TODO, inside testdata/project:
-//  1. Give each binary its own directory under cmd/ and delete src/.
-//  2. Split utils/. The base-62 encoder becomes package code, and the URL
-//     check moves into the store.
-//  3. Move pkg/store to internal/store and export what the commands call.
-//  4. `go run ./cmd/shorty https://go.dev` panics. Read the panic and fix it.
-//
 // Ask yourself: Which parts of this project does each binary actually need?
+//
+// Done when: testdata/project has package main in cmd/shorty and cmd/shortyd,
+// package code in internal/code, package store in internal/store, no pkg/, go
+// vet ./... is clean, go run ./cmd/shorty https://go.dev https://pkg.go.dev
+// prints a short code for each URL, and shorty refuses an ftp URL.
 package mixedlayout

@@ -13,7 +13,7 @@ func TestCheckExpiryIsFast(t *testing.T) {
 	out, err := cmd.CombinedOutput()
 	switch {
 	case strings.Contains(string(out), "test timed out"):
-		t.Error("TestExpiry takes longer than 1s: run it inside synctest.Test so the sleeps use the fake clock")
+		t.Error("TestExpiry takes longer than 1s, want it to finish at once: its sleeps wait on the real clock")
 	case err != nil:
 		t.Errorf("TestExpiry failed:\n%s", out)
 	}

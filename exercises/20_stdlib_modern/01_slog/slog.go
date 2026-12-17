@@ -4,20 +4,19 @@
 // formatting values into a sentence, you log a short message plus key-value
 // attributes, and a handler decides the output format:
 //
-//	logger := slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
 //	logger.Warn("disk almost full", "mount", "/var", "free_pct", 4)
-//	// {"time":"...","level":"WARN","msg":"disk almost full","mount":"/var","free_pct":4}
+//	// text: time=... level=WARN msg="disk almost full" mount=/var free_pct=4
+//	// JSON: {"time":"...","level":"WARN","msg":"disk almost full",...}
 //
 // Log tools can filter and group by the attributes without parsing a
 // sentence. The handler's Level drops anything less severe. Take the
 // io.Writer (or the *slog.Logger) as a parameter so tests can capture it.
 //
-// TODO:
-//  1. Make NewLogger write JSON, and drop Debug messages.
-//  2. Make LogRequest log the message "request" with the attributes
-//     method, path, status and duration_ms, instead of one formatted string.
-//
 // Ask yourself: Who reads a log line, and what does its structure let them do?
+//
+// Done when: LogRequest, on a logger from NewLogger, writes exactly one JSON
+// line: level INFO, msg "request", and the attributes method, path, status
+// and duration_ms. Debug messages are dropped.
 package slogex
 
 import (

@@ -32,7 +32,7 @@ func TestFetchAllConcurrent(t *testing.T) {
 		t.Errorf("FetchAll = %v, want %v (keep each result at its url's index)", got, want)
 	}
 	if p := peak.Load(); p != 3 {
-		t.Errorf("at most %d fetches ran at once, want exactly 3 (SetLimit(3))", p)
+		t.Errorf("at most %d fetches ran at once, want exactly 3", p)
 	}
 }
 

@@ -6,15 +6,13 @@
 //
 // A send on an unbuffered channel blocks until someone receives. A send on
 // a buffered channel blocks only when the buffer is full, so a buffer with
-// room for every sender means no send blocks:
-//
-//	results := make(chan T, len(workers))
-//
-// TODO:
-//  1. Fix Fastest so every goroutine it starts can finish.
+// room for every sender means no send blocks.
 //
 // Ask yourself: Which goroutine is still running after Fastest returns, and
 // what is it waiting for?
+//
+// Done when: Fastest returns the quickest mirror's reply, and no goroutine it
+// started is still blocked after it returns.
 package goroutineleak
 
 // Fastest asks every mirror for the file and returns the first reply.

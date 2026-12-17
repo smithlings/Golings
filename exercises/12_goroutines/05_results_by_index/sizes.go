@@ -4,21 +4,14 @@
 // append reads and writes the slice header, so concurrent appends race,
 // lose values, and come back in whatever order the goroutines finished.
 //
-// When you know how many results there will be, you need no lock. Make the
-// slice up front and let each goroutine write only its own index, because
-// different elements of a slice are different variables.
-//
-//	scores := make([]int, len(players))
-//	for i, player := range players {
-//		wg.Go(func() { scores[i] = score(player) }) // i is per-iteration since Go 1.22
-//	}
-//
-// TODO:
-//  1. Run the exercise: the race detector flags the append.
-//  2. Pre-size the result slice and write each size at its file's index,
-//     so the output order matches the input order.
+// When you know how many results there will be, you need no lock.
+// Different elements of a slice are different variables, so goroutines
+// that never write the same element do not race with each other.
 //
 // Ask yourself: Why does writing scores[i] need no lock when append does?
+//
+// Done when: Sizes still fetches the sizes concurrently, without a race, and
+// sizes[i] is the size of files[i].
 package resultsbyindex
 
 import "sync"

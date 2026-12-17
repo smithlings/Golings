@@ -8,21 +8,20 @@
 // on the line right above a package-level variable of type string, []byte
 // or embed.FS, and the path is relative to the source file:
 //
-//	import _ "embed"
+//	import "embed"
 //
-//	//go:embed schema.sql
-//	var schema string
+//	//go:embed static
+//	var static embed.FS
 //
-// Use embed.FS with template.ParseFS when there are many files.
-//
-// TODO:
-//  1. Run the exercise: the test runs from another directory, and the
-//     relative path no longer finds the file.
-//  2. Embed templates/welcome.txt into a string variable, parse it once at
-//     package level with template.Must, and drop the os.ReadFile.
+// A single file fits a string or []byte; embed.FS with template.ParseFS
+// suits many files. A template that never changes can be parsed once, at
+// package level.
 //
 // Ask yourself: What breaks if the program reads the file at run time from
 // another directory?
+//
+// Done when: Welcome renders templates/welcome.txt for a Student even when
+// the program runs from a different directory.
 package embed
 
 import (

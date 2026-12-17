@@ -7,17 +7,14 @@
 // which golings always uses) reports it even when it does not crash.
 //
 // Guard shared state with a sync.Mutex next to the data it protects, and
-// hold the lock for as short a time as you can:
-//
-//	s.mu.Lock()
-//	defer s.mu.Unlock()
-//
-// TODO:
-//  1. Run it and read the race report.
-//  2. Add a mutex to Store and lock it in every method that touches courses.
+// hold the lock for as short a time as you can. Run it first and read the
+// race report: it names the two goroutines and the lines they ran.
 //
 // Ask yourself: Which fields does the mutex guard, and which can be read
 // without it?
+//
+// Done when: the Store from NewStore serves the course CRUD API through
+// Routes, and 20 concurrent creates leave 20 courses with no data race.
 package store
 
 import (

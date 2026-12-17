@@ -21,7 +21,7 @@ func TestRenderEscapes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if strings.Contains(b.String(), "<script>") {
-		t.Errorf("the comment body was written as raw HTML:\n%s\nuse html/template", b.String())
+		t.Errorf("the comment body was written as raw HTML:\n%s\nwant it escaped", b.String())
 	}
 	if !strings.Contains(b.String(), "&lt;script&gt;") {
 		t.Errorf("want the body escaped as text (&lt;script&gt;), got:\n%s", b.String())

@@ -5,6 +5,35 @@ idea and is checked by `go test`. The early chapters cover the language
 itself, and the later ones cover HTTP, databases, testing and how to lay out
 a project.
 
+## About golings
+
+golings teaches what a test can check: syntax, what the standard library
+does, and a good share of Go's idioms. It does not teach most of what makes
+someone good at Go. Taste, judgement about API design, knowing when an
+abstraction is worth its cost, reading a codebase you did not write, and
+debugging something that only breaks under real load are all things a green
+test cannot show you, and I have not found a way to grade them by machine.
+The judgement chapters (22 to 25) are my attempt to get closer, and they are
+still thin.
+
+So I want to be realistic about the limits. This project will fail to teach
+a lot of what I wish it could. Some of the shortcomings I hope to work on
+are exercises that ask for a short written reason next to the code, more
+practice reading other people's code, and clearer ways to show that a
+solution is good and not just passing. I cannot promise when, or that I will
+get all of them right, and some of them may never be checkable by a runner
+at all.
+
+Please do not read `list` as a measure of how much you know. A finished
+chapter means the tests passed, not that you understand the idea well
+enough to use it on a problem nobody has written an exercise for. The
+[Instinct](#not-included) section below says the same thing more bluntly.
+
+What I hope most is that you enjoy the process: the small moment when a
+failing test turns green, or when a bit of Go you did not know makes a
+function shorter. If you finish with a few of those, and then start a
+program of your own, golings has done its job.
+
 ## Requirements
 
 - Go 1.27 or later. With an older `go` on your PATH and the default

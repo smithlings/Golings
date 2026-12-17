@@ -571,6 +571,22 @@ func report(r result) {
 			fmt.Printf("  %s\n%s\n", s.Question, indent(s.Answer))
 		}
 	}
+	if r.passed {
+		if note := recallNote(r.dir); note != "" {
+			fmt.Printf("\nThe earlier idea behind this exercise:\n\n%s\n", note)
+		}
+	}
+}
+
+// recallNote returns the RECALL.md kept with the solution of a recall
+// exercise. It names the earlier idea the exercise brings back, so it lives
+// in solutions/ and is shown only once the tests pass.
+func recallNote(dir string) string {
+	data, err := os.ReadFile(filepath.Join("solutions", name(dir), "RECALL.md"))
+	if err != nil {
+		return ""
+	}
+	return strings.TrimRight(string(data), "\n")
 }
 
 func stageLabel(r result) string {

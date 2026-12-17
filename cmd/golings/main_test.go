@@ -109,3 +109,21 @@ func TestLearning(t *testing.T) {
 		}
 	}
 }
+
+func TestRecallNote(t *testing.T) {
+	t.Chdir(t.TempDir())
+	ex := filepath.Join("exercises", "09_x", "08_recall_y")
+	if got := recallNote(ex); got != "" {
+		t.Errorf("recallNote without RECALL.md = %q, want empty", got)
+	}
+	sol := filepath.Join("solutions", "09_x", "08_recall_y")
+	if err := os.MkdirAll(sol, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sol, "RECALL.md"), []byte("07_maps/02_nil_map\n\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := recallNote(ex); got != "07_maps/02_nil_map" {
+		t.Errorf("recallNote = %q, want %q", got, "07_maps/02_nil_map")
+	}
+}

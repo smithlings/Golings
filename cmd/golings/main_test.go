@@ -49,7 +49,7 @@ func TestStageCountAndNote(t *testing.T) {
 	write(t, dir, map[string]string{
 		"x.go":             "package x\n",
 		"x_test.go":        "package x\n",
-		"x_stage2_test.go": "//go:build stage2\n\n// Stage 2 of 3.\n// Add multi-byte input.\n\npackage x\n// not part of the note\n",
+		"x_stage2_test.go": "//go:build stage2\n\n// Stage 2 of 3.\n// Add multi-byte input.\n// Reference: cheap because of runes.\n\npackage x\n// not part of the note\n",
 		"x_stage3_test.go": "//go:build stage3\n\npackage x\n",
 	})
 	if got := stageCount(dir); got != 3 {
@@ -71,6 +71,17 @@ func TestStageCountAndNote(t *testing.T) {
 	}
 }
 
+func TestReferenceNote(t *testing.T) {
+	dir := t.TempDir()
+	write(t, dir, map[string]string{"x_stage2_test.go": "//go:build stage2\n\n// Stage 2.\n// Reference:  cheap because of runes. \n\npackage x\n"})
+	if got := referenceNote(dir, 2); got != "cheap because of runes." {
+		t.Errorf("referenceNote = %q", got)
+	}
+	if got := referenceNote(dir, 3); got != "" {
+		t.Errorf("referenceNote(3) = %q, want empty", got)
+	}
+}
+
 func TestDescribe(t *testing.T) {
 	tests := []struct {
 		s    linediff.Stats
@@ -89,8 +100,8 @@ func TestDescribe(t *testing.T) {
 
 func TestLearning(t *testing.T) {
 	for dir, want := range map[string]bool{
-		"exercises/23_instinct/02_staged_truncate": true,
-		"solutions/23_instinct/02_staged_truncate": false,
+		"exercises/25_instinct/02_staged_truncate": true,
+		"solutions/25_instinct/02_staged_truncate": false,
 		"exercises": false,
 	} {
 		if got := learning(dir); got != want {

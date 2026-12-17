@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -109,4 +110,29 @@ func CheckLayout(t testing.TB, dir string) {
 			t.Errorf("%s: a main package belongs at the root or at cmd/<name>/", rel)
 		}
 	}
+}
+
+// Release is the Go release this repo's answers were computed on. It must
+// match the toolchain line in go.mod. Some exercises have answers that a new
+// release can change (how many standard packages declare a function, which
+// function a profile shows as hot), so they refuse to run on any other one.
+const Release = "go1.27.5"
+
+// RequireRelease stops the test unless it runs on Release. An older Go
+// switches to Release by itself through the toolchain line in go.mod, unless
+// GOTOOLCHAIN is set to local.
+func RequireRelease(t testing.TB) {
+	t.Helper()
+	if got := releaseOf(runtime.Version()); got != Release {
+		t.Fatalf("this exercise's answer was worked out on %s and you are running %s. Run it with GOTOOLCHAIN=%s, or unset GOTOOLCHAIN so go.mod picks it",
+			Release, got, Release)
+	}
+}
+
+// releaseOf trims build suffixes such as "-X:nodwarf5" from runtime.Version.
+func releaseOf(v string) string {
+	if i := strings.IndexAny(v, "- "); i >= 0 {
+		return v[:i]
+	}
+	return v
 }

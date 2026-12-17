@@ -1,6 +1,9 @@
 package linediff
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestLines(t *testing.T) {
 	tests := []struct {
@@ -56,5 +59,36 @@ func TestFiles(t *testing.T) {
 				t.Errorf("Files = %+v, want %+v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestDiff(t *testing.T) {
+	tests := []struct {
+		a, b string
+		want []string
+	}{
+		{"", "", nil},
+		{"a\nb\n", "a\nb\n", nil},
+		{"a\nb\nc\n", "a\nB\nc\n", []string{"+ B", "- b"}},
+		{"a\n", "a\nb\n", []string{"+ b"}},
+		{"a\nb\n", "b\n", []string{"- a"}},
+	}
+	for _, tc := range tests {
+		got := Diff(tc.a, tc.b)
+		if !slices.Equal(got, tc.want) {
+			t.Errorf("Diff(%q, %q) = %q, want %q", tc.a, tc.b, got, tc.want)
+		}
+		added, removed := Lines(tc.a, tc.b)
+		if added+removed != len(got) {
+			t.Errorf("Diff(%q, %q) has %d lines, Lines counts %d", tc.a, tc.b, len(got), added+removed)
+		}
+	}
+}
+
+func TestCodeOnly(t *testing.T) {
+	in := "package x\n\n// doc\n  // indented\nfunc f() {} // trailing stays\n\t\n}\n"
+	want := "package x\nfunc f() {} // trailing stays\n}\n"
+	if got := CodeOnly(in); got != want {
+		t.Errorf("CodeOnly = %q, want %q", got, want)
 	}
 }

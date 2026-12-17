@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -91,6 +92,8 @@ type result struct {
 	stages     int      // how many stages the exercise has (1 for most)
 	stageNote  string   // the instructions of the stage that failed
 	cost       []string // one line per stage after the first that has passed
+	refDiffs   []string // what the reference changed in those stages, with why
+	perf       []string // benchmarks against the reference, per passed stage
 }
 
 func (r result) done() bool { return r.passed && !r.pending }
@@ -143,9 +146,12 @@ func check(ctx context.Context, dir string) result {
 			r.stageNote = stageNote(dir, n)
 			return r
 		}
-		if line := recordStage(dir, n); line != "" {
+		line, ref, perf := recordStage(ctx, dir, n)
+		if line != "" {
 			r.cost = append(r.cost, line)
+			r.refDiffs = append(r.refDiffs, ref...)
 		}
+		r.perf = append(r.perf, perf...)
 	}
 	r.passed = true
 	return r
@@ -195,7 +201,7 @@ func stageNote(dir string, n int) string {
 		for line := range strings.Lines(string(data)) {
 			line = strings.TrimRight(line, "\r\n")
 			switch {
-			case strings.HasPrefix(line, "//go:build"):
+			case strings.HasPrefix(line, "//go:build"), strings.HasPrefix(line, "// Reference:"):
 			case strings.HasPrefix(line, "//"):
 				note = append(note, strings.TrimPrefix(strings.TrimPrefix(line, "//"), " "))
 			case strings.TrimSpace(line) == "" && len(note) == 0:
@@ -234,25 +240,78 @@ func keepPrediction(dir string, doc []byte) string {
 // recordStage saves the learner's code the first time stage n passes. For
 // n > 1 it returns a line comparing what the stage changed in the learner's
 // code with what it changed in the reference solution, which keeps a copy
-// per stage in testdata/reference/stageN/ under solutions/.
-func recordStage(dir string, n int) string {
+// per stage in testdata/reference/stageN/ under solutions/, and the
+// reference's change itself, headed by the stage's "// Reference:" note.
+// Only code lines count: comments and blank lines are free.
+//
+// When the exercise has benchmarks, it also measures the stage once, when it
+// first passes, and keeps the result in perf.txt next to the snapshot.
+func recordStage(ctx context.Context, dir string, n int) (string, []string, []string) {
 	if !learning(dir) || stageCount(dir) < 2 {
-		return ""
+		return "", nil, nil
 	}
 	snaps := filepath.Join(state, "stages", name(dir))
 	cur := filepath.Join(snaps, "stage"+strconv.Itoa(n))
+	perfFile := filepath.Join(cur, "perf.txt")
 	if _, err := os.Stat(cur); err != nil {
 		if err := copySources(dir, cur); err != nil {
-			return ""
+			return "", nil, nil
+		}
+		if lines := measure(ctx, dir, n); lines != nil {
+			os.WriteFile(perfFile, []byte(strings.Join(lines, "\n")+"\n"), 0o644)
 		}
 	}
-	if n < 2 {
-		return ""
+	var perf []string
+	if data, err := os.ReadFile(perfFile); err == nil {
+		perf = strings.Split(strings.TrimSpace(string(data)), "\n")
 	}
-	mine := linediff.Files(readSources(filepath.Join(snaps, "stage"+strconv.Itoa(n-1))), readSources(cur))
+	if n < 2 {
+		return "", nil, perf
+	}
+	prev := filepath.Join(snaps, "stage"+strconv.Itoa(n-1))
+	mine := linediff.Files(readCode(prev), readCode(cur))
 	refs := filepath.Join("solutions", name(dir), "testdata", "reference")
-	ref := linediff.Files(readSources(filepath.Join(refs, "stage"+strconv.Itoa(n-1))), readSources(filepath.Join(refs, "stage"+strconv.Itoa(n))))
-	return fmt.Sprintf("stage %d: you changed %s, the reference changed %s", n, describe(mine), describe(ref))
+	refA := readCode(filepath.Join(refs, "stage"+strconv.Itoa(n-1)))
+	refB := readCode(filepath.Join(refs, "stage"+strconv.Itoa(n)))
+	ref := linediff.Files(refA, refB)
+	line := fmt.Sprintf("stage %d touched %s of your code. The reference touched %s.", n, describe(mine), describe(ref))
+	diff := []string{fmt.Sprintf("Stage %d, reference:", n)}
+	if why := referenceNote(dir, n); why != "" {
+		diff = append(diff, "  Why: "+why)
+	}
+	for _, file := range slices.Sorted(maps.Keys(refB)) {
+		for _, l := range linediff.Diff(refA[file], refB[file]) {
+			diff = append(diff, "    "+l)
+		}
+	}
+	return line, diff, perf
+}
+
+// referenceNote returns the text after "// Reference:" in stage n's test
+// file: why the reference solution's change was the size it was.
+func referenceNote(dir string, n int) string {
+	entries, _ := os.ReadDir(dir)
+	for _, e := range entries {
+		if s, ok := stageOf(e.Name()); !ok || s != n {
+			continue
+		}
+		data, _ := os.ReadFile(filepath.Join(dir, e.Name()))
+		for line := range strings.Lines(string(data)) {
+			if why, ok := strings.CutPrefix(strings.TrimSpace(line), "// Reference:"); ok {
+				return strings.TrimSpace(why)
+			}
+		}
+	}
+	return ""
+}
+
+// readCode is readSources with comments and blank lines removed.
+func readCode(dir string) map[string]string {
+	files := readSources(dir)
+	for name, body := range files {
+		files[name] = linediff.CodeOnly(body)
+	}
+	return files
 }
 
 func describe(s linediff.Stats) string {
@@ -438,6 +497,25 @@ func report(r result) {
 		fmt.Println("\nWhat each stage cost:")
 		for _, line := range r.cost {
 			fmt.Printf("  %s\n", line)
+		}
+		fmt.Println("\nThis is not a grade. A small change can be a patch you will regret and a")
+		fmt.Println("big one can be the right rebuild. The runner cannot judge a design. People")
+		fmt.Println("can: show your stage diffs to someone you trust, or post them where Go")
+		fmt.Println("programmers review code, and ask what they would have done. Your code")
+		fmt.Printf("as it stood after each stage is in %s.\n", filepath.Join(state, "stages", name(r.dir)))
+		if len(r.perf) > 0 {
+			fmt.Println("\nSpeed and memory, measured once when each stage first passed:")
+			for _, line := range r.perf {
+				fmt.Printf("  %s\n", line)
+			}
+			fmt.Println("Faster is not automatically better. Ask whether the difference matters")
+			fmt.Println("for how the code is used before you trade readability for it.")
+		}
+		if r.passed {
+			fmt.Println()
+			for _, line := range r.refDiffs {
+				fmt.Println(line)
+			}
 		}
 	}
 	if r.prediction != "" {

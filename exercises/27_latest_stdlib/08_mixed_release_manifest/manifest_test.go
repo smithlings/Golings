@@ -55,6 +55,6 @@ func TestBuildIDsAreOrdered(t *testing.T) {
 	first, _ := Build([]string{"api"})
 	second, _ := Build([]string{"api"})
 	if decode(t, first).ID.Compare(decode(t, second).ID) >= 0 {
-		t.Error("a later manifest has a smaller ID. Use uuid.NewV7")
+		t.Error("a later manifest has a smaller ID, want IDs that sort in creation order")
 	}
 }

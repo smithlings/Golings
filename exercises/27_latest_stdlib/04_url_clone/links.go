@@ -12,9 +12,8 @@
 // Before Go 1.27 the usual copy was `c := *base`, a shallow copy that
 // shares the *url.Userinfo pointer.
 //
-// TODO:
-//  1. Make PageLink leave base and defaultQuery untouched by cloning both
-//     before changing them.
+// Done when: each PageLink result is right however many times PageLink is
+// called, and base and defaultQuery are unchanged afterwards.
 package links
 
 import (

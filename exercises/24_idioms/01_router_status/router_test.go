@@ -76,7 +76,7 @@ func TestIdioms(t *testing.T) {
 				return true
 			})
 			if comparisons > 1 {
-				t.Errorf("%s compares method with != %d times. Each allowed method adds another clause to the chain, and one wrong && or != in it is easy to miss. A switch case can list several values",
+				t.Errorf("%s compares method with != %d times. Each allowed method adds another clause to the chain, and one wrong && or != in it is easy to miss",
 					n.Name.Name, comparisons)
 			}
 		}

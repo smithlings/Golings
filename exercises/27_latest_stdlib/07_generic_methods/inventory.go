@@ -10,9 +10,8 @@
 // satisfy an interface method, and interfaces cannot declare generic
 // methods, so generic methods are a convenience on concrete types.
 //
-// TODO:
-//  1. Turn the top-level Pluck function into a method on List[T], so the
-//     test's calls like skus.Pluck(...) compile.
+// Done when: a List made with Of has a Pluck method, so the test's calls
+// like skus.Pluck(...) compile and return the plucked values in order.
 package inventory
 
 type List[T any] struct {

@@ -10,10 +10,9 @@
 //
 // A zero struct is the default, so callers name only what they change.
 //
-// TODO:
-//  1. Change Format so that a call says what it asks for.
-//  2. ReceiptLine and ReportCell must match their doc comments for every
-//     amount in the test table.
+// Done when: ReceiptLine and ReportCell match their doc comments for every
+// amount in the test table, and no function in price.go takes a bool
+// parameter.
 package price
 
 import (

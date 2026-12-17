@@ -20,7 +20,7 @@ func TestPostRedirectGet(t *testing.T) {
 	}
 	resp.Body.Close()
 	if resp.Request.Method != http.MethodGet || resp.Request.URL.Path != "/" {
-		t.Errorf("after the POST the browser is at %s %s, want GET /: a reload would post the entry again. Answer a saved entry with a redirect instead of the page",
+		t.Errorf("after the POST the browser is at %s %s, want GET /: a reload would post the entry again",
 			resp.Request.Method, resp.Request.URL.Path)
 	}
 
@@ -29,7 +29,7 @@ func TestPostRedirectGet(t *testing.T) {
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	g.Routes().ServeHTTP(rec, req)
 	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/" {
-		t.Errorf("POST /entries: %d Location %q, want 303 See Other to / (http.Redirect): 303 makes the browser follow with GET", rec.Code, rec.Header().Get("Location"))
+		t.Errorf("POST /entries: %d Location %q, want 303 See Other to /: 303 makes the browser follow with GET", rec.Code, rec.Header().Get("Location"))
 	}
 }
 

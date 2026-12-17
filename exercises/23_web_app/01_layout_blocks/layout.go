@@ -11,9 +11,9 @@
 // gives you a separate set, so later definitions in the copy leave the
 // original alone.
 //
-// TODO:
-//  1. Every page renders inside the layout with its own title and
-//     content, whatever order the pages happen to be parsed in.
+// Done when: Render draws every page inside the layout with its own title
+// and content, whatever order the pages are parsed in, and no two pages
+// share one *Template.
 package layoutblocks
 
 import (

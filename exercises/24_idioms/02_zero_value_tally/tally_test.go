@@ -71,7 +71,7 @@ func TestIdioms(t *testing.T) {
 			for _, prefix := range []string{"Get", "Set"} {
 				rest, found := strings.CutPrefix(name, prefix)
 				if found && rest != "" && unicode.IsUpper(rune(rest[0])) {
-					t.Errorf("line %d: method %s is a Java-style accessor; the %s prefix tells a Go reader nothing. Effective Go names a getter for its field, and a field that is only assigned needs no setter", line, name, prefix)
+					t.Errorf("line %d: method %s is a Java-style accessor; the %s prefix tells a Go reader nothing", line, name, prefix)
 				}
 			}
 			continue

@@ -39,14 +39,9 @@ func TestCheckCoversFee(t *testing.T) {
 }
 
 func TestCheckCatchesMutants(t *testing.T) {
-	hints := map[string]string{
-		"mutant1": "a remote order between the two thresholds",
-		"mutant2": "an order of exactly the free threshold",
-		"mutant3": "an empty region, checked with errors.Is",
-	}
-	for tag, hint := range hints {
+	for _, tag := range []string{"mutant1", "mutant2", "mutant3"} {
 		if _, failed := goTest(t, "-tags", tag, "-run", "^TestFee$", "."); !failed {
-			t.Errorf("%s survived: TestFee has no case with %s", tag, hint)
+			t.Errorf("%s survived: TestFee passes on fee_%s.go, want it to fail", tag, tag)
 		}
 	}
 }

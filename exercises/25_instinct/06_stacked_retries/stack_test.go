@@ -20,7 +20,7 @@ func TestShopStack(t *testing.T) {
 				t.Errorf("Total error = %v, want it to wrap errDown", err)
 			}
 			if b.calls > 3 {
-				t.Errorf("one SKU on a dead backend made %d requests and the user waited %v, want at most 3 requests: the client retries and the service retries each of its attempts, so the retries multiply and the user waits through both sets of backoff. Pick one layer to own the retries and let the other pass the error up with %%w", b.calls, time.Since(start))
+				t.Errorf("one SKU on a dead backend made %d requests and the user waited %v, want at most 3 requests: the client retries and the service retries each of its attempts, so the retries multiply and the user waits through both sets of backoff", b.calls, time.Since(start))
 			}
 		})
 	})

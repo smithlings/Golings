@@ -10,9 +10,9 @@
 // Open almost any function in $(go env GOROOT)/src/strconv or net/url for
 // the usual shape.
 //
-// TODO:
-//  1. Restructure Quote so no if is nested more than two deep.
-//  2. Every order in the test table must get its listed cost or error.
+// Done when: Quote gives every Order in the test table its listed cost, or
+// its error (ErrNoCountry, ErrBadWeight, ErrTooHeavy or ErrNoRoute) for
+// errors.Is, and no if in Quote is nested more than two deep.
 package quote
 
 import "errors"

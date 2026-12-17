@@ -14,10 +14,12 @@
 // has two halves: the server forgets the session, and the browser is told
 // to drop the cookie, which it does when MaxAge is negative.
 //
-// TODO:
-//  1. A cookie made up by the client never signs anyone in.
-//  2. Each login gets its own session, in a cookie with those attributes.
-//  3. After logout the old cookie no longer works, for that user only.
+// Done when: on an App from NewApp, GET /me with a cookie the client made up
+// gets 401; a wrong password gets 401; each login gets its own long random
+// session ID that does not contain the user name, in a cookie that is
+// HttpOnly, Secure, SameSite=Lax and Path=/; and logout sends that cookie
+// back with MaxAge < 0, after which the old cookie gets 401, for that user
+// only.
 package sessioncookie
 
 import (

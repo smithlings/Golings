@@ -12,10 +12,12 @@
 // it passed from one goroutine to another, and fix that hand-over. A lock
 // added where the report points tends to move a race, not end it.
 //
-// TODO:
-//  1. TestMonitor passes under -race, the next round still starts while
-//     the last report is being written, and every part's own tests keep
-//     passing.
+// Done when: TestMonitor passes under -race, the next round still starts
+// while the last report is being written, and the parts keep passing their
+// own tests: Pool probes each host once with at most Workers at a time and
+// wraps ErrTimeout for slow hosts, NewAggregator turns each Result into
+// HostStats in a Snapshot, and Reporter renders a Snapshot as a table.
+// Monitor ties them together.
 package mixedracestats
 
 import (

@@ -15,9 +15,9 @@
 //
 // The version is the high four bits of byte 6: u[6]>>4.
 //
-// TODO:
-//  1. Make NewOrderID return a version 7 UUID in its string form.
-//  2. Make ValidOrderID parse s with uuid.Parse and accept only version 7.
+// Done when: IDs from NewOrderID sort in the order they were made and are
+// in canonical 8-4-4-4-12 form, and ValidOrderID accepts those and rejects
+// anything that is not a version 7 UUID.
 package orders
 
 import (

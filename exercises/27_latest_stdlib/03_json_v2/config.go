@@ -5,8 +5,8 @@
 //
 //	import "encoding/json/v2"
 //
-//	err := json.Unmarshal(data, &v, json.RejectUnknownMembers(true))
 //	data, err := json.Marshal(v)
+//	err = json.Unmarshal(data, &v)
 //
 // Defaults that changed from v1:
 //   - Field names match exactly. v1 matched "Workers" to `json:"workers"`
@@ -16,9 +16,9 @@
 //   - Options are extra arguments to Marshal and Unmarshal. In v1 they were
 //     methods on Decoder and Encoder.
 //
-// TODO:
-//  1. Switch the import to encoding/json/v2.
-//  2. Reject unknown members with the RejectUnknownMembers option.
+// Done when: Parse rejects keys that do not exactly match a Config field,
+// wrong case and misspellings included, and duplicate keys; and Render
+// writes a Config with no tags as "tags":[].
 package config
 
 import (

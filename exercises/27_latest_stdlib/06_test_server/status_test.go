@@ -18,7 +18,7 @@ func TestHealthy(t *testing.T) {
 		}
 	}))
 	if err := Healthy(t.Context(), up.Client(), baseURL); err != nil {
-		t.Errorf("Healthy(up) = %v, want nil. Send the request with the client you were given", err)
+		t.Errorf("Healthy(up) = %v, want nil. The test server is reachable only through its own client", err)
 	}
 
 	down := httptest.NewTestServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -34,6 +34,6 @@ func TestHealthyHonoursContext(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
 	if err := Healthy(ctx, srv.Client(), baseURL); err == nil {
-		t.Error("Healthy with a cancelled context returned nil. Build the request with http.NewRequestWithContext")
+		t.Error("Healthy with a cancelled context returned nil, want an error")
 	}
 }

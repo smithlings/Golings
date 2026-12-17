@@ -14,9 +14,10 @@
 // whether the error is, say, a syntax error. go doc fmt.Errorf says which
 // verb keeps the wrapped error findable.
 //
-// TODO:
-//  1. Make every error from this file read well in the middle of a chain.
-//  2. Make errors.Is find ErrOutOfRange and strconv.ErrSyntax in the result.
+// Done when: ParseListen gives every address in the test table its host and
+// port, errors.Is finds ErrOutOfRange or strconv.ErrSyntax in its errors,
+// and every error string in port.go starts in lower case, ends without
+// punctuation and does not say "failed to".
 package port
 
 import (

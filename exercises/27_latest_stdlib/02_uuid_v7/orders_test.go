@@ -12,7 +12,7 @@ func TestNewOrderIDSortsByCreation(t *testing.T) {
 		ids[i] = NewOrderID()
 	}
 	if !slices.IsSorted(ids) {
-		t.Error("order IDs do not sort in creation order. Use a version 7 UUID")
+		t.Error("order IDs do not sort in creation order")
 	}
 	if got := ids[0]; len(got) != 36 || strings.Count(got, "-") != 4 {
 		t.Errorf("NewOrderID() = %q, want the canonical 8-4-4-4-12 UUID form", got)

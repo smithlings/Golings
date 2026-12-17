@@ -13,11 +13,9 @@
 //
 //	registry.example.com:5000/team/api:v1.2
 //
-// TODO:
-//  1. Split on the last colon, not the first.
-//  2. When a "/" comes after the last colon, that colon belongs to a
-//     registry port. Use the whole reference as the name and the tag
-//     "latest".
+// Done when: ParseImage returns the name and tag of every reference in the
+// test, including ones with a registry port, and the tag "latest" when the
+// reference has none.
 package cutlast
 
 import "strings"

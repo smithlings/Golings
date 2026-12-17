@@ -13,9 +13,9 @@
 // When shared memory goes wrong, ask who owns it and who is allowed to
 // write to it. A fix in one place should protect every caller.
 //
-// TODO:
-//  1. Neither part can break the other, whichever order callers use them
-//     in, and the unit tests keep passing.
+// Done when: a TagCache from NewTagCache, shared by Header and Primary,
+// gives each of them the editors' tags in the editors' order whatever order
+// the calls come in, and the unit tests of both parts keep passing.
 package sharedcache
 
 import "sync"

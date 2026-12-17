@@ -23,7 +23,7 @@ func add(h http.Handler, text string) {
 func TestSeededStore(t *testing.T) {
 	app := NewApp(NewStore("buy milk")).Routes()
 	if got := list(t, app); got != "<ul><li>buy milk</li></ul>" {
-		t.Errorf("GET /notes = %q, want the note from the store passed to NewApp. The handlers read a package-level store; keep the store NewApp receives in a field of App and make the handlers methods that use it", got)
+		t.Errorf("GET /notes = %q, want the note from the store passed to NewApp. The handlers read a package-level store", got)
 	}
 }
 

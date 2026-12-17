@@ -21,6 +21,6 @@ func TestRender(t *testing.T) {
 		}
 	}
 	if pages["home"] == pages["about"] {
-		t.Errorf("pages[\"home\"] and pages[\"about\"] are the same *Template: t.Parse adds to t and returns t itself, not a copy. Each page needs its own copy of the layout, made with Clone, to define its blocks in")
+		t.Errorf("pages[\"home\"] and pages[\"about\"] are the same *Template: t.Parse adds to t and returns t itself, not a copy, so each page's definitions overwrite the other's")
 	}
 }

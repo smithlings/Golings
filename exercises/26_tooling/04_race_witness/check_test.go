@@ -23,7 +23,7 @@ func raceTest(t *testing.T, tags string) (string, bool) {
 func TestCheckCatchesTheRace(t *testing.T) {
 	out, failed := raceTest(t, "racebug")
 	if !failed {
-		t.Error("TestConcurrentTouch passes on session_racebug.go. Touch and Get must run in different goroutines at the same time, and the test must wait for them before it returns")
+		t.Error("TestConcurrentTouch passes on session_racebug.go. want it to fail under the race detector. The detector reports only accesses that really happen during the run")
 		return
 	}
 	if !strings.Contains(out, "DATA RACE") && !strings.Contains(out, "concurrent map") {

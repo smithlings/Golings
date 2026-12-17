@@ -12,9 +12,8 @@
 // The question is what "needs a doc comment" means. Think of what go doc
 // shows a user of the package.
 //
-// TODO:
-//  1. Undocumented reports exactly the functions and methods in
-//     testdata/corpus that go doc would show with no documentation.
+// Done when: Undocumented reports exactly the functions and methods in
+// testdata/corpus that go doc would show with no documentation.
 package missingdocs
 
 import (

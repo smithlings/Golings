@@ -9,9 +9,9 @@
 // time spent in the function's own code and cum adds the functions it
 // calls, so a function can sit high on cum while doing little itself.
 //
-// TODO:
-//  1. In a file named ANSWER next to this one, write the name, and nothing
-//     else, of the function from this file with the most flat time.
+// Done when: a file named ANSWER next to this one holds the name, and
+// nothing else, of the function in this file with the most flat time while
+// BenchmarkBuild runs Build.
 package slowreport
 
 import (

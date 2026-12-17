@@ -11,9 +11,9 @@
 // section "Getters" has the convention; grep the standard library for
 // ") Get" and see how rarely it appears.
 //
-// TODO:
-//  1. Make `var t Tally` work as a tally, and give Tally the method names a
-//     Go reader expects.
+// Done when: `var t Tally` works: Add on it does not panic, Count gives each
+// name's count (0 if unseen) and Total the sum, and tally.go has no Get or
+// Set methods and no New function without arguments.
 package tally
 
 // Tally counts how often each name was added, and the total.

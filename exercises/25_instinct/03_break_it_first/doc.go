@@ -10,9 +10,7 @@
 //
 //	{in: "3", want: 300},
 //
-// TODO:
-//  1. breaking_test.go holds at least one row that the original
-//     ParseCents (frozen in price_original.go) gets wrong.
-//  2. ParseCents in price.go handles every row, yours and the hidden
-//     ones in price_test.go.
+// Done when: breaking_test.go holds at least one row that the original
+// ParseCents (frozen in price_original.go) gets wrong, and ParseCents in
+// price.go gets every row right, yours and the hidden ones in price_test.go.
 package breakitfirst

@@ -13,10 +13,9 @@
 // which layer could produce that output, and check your guess before you
 // change anything.
 //
-// TODO:
-//  1. Every test passes, with the tests unchanged.
-//  2. The fix is made where the cause is, and nothing else in the app
-//     behaves differently.
+// Done when: every test in app_test.go, which builds the app with NewApp,
+// passes, unchanged, and the fix sits where the cause is, so nothing else in
+// the app behaves differently.
 package notesapp
 
 import (

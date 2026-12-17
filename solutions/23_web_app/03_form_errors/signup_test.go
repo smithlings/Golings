@@ -37,7 +37,7 @@ func TestSignupInvalid(t *testing.T) {
 			[]string{`value="ada@example.com"`, "name is required"}, ""},
 		{"email only in the query string", "/signup?email=ada@example.com", url.Values{"name": {"Ada"}},
 			[]string{`value="Ada"`, "email is required"},
-			"\nr.FormValue merges the query string into the form, so a link can fill in a field the user left empty. r.PostFormValue reads the body only"},
+			"\nr.FormValue merges the query string into the form, so a link can fill in a field the user left empty."},
 	}
 	for _, tc := range tests {
 		rec := post(tc.target, tc.form)

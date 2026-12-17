@@ -47,7 +47,7 @@ func TestIdioms(t *testing.T) {
 	}
 	ast.Inspect(file, func(n ast.Node) bool {
 		if loop, ok := n.(*ast.ForStmt); ok && plainIndexLoop(loop) {
-			t.Errorf("line %d: this loop counts 0 to len one step at a time by hand, so its start, bound and step are each a place for an off-by-one. Range over the slice, or see whether go doc slices already has this loop",
+			t.Errorf("line %d: this loop counts 0 to len one step at a time by hand, so its start, bound and step are each a place for an off-by-one",
 				fset.Position(loop.Pos()).Line)
 		}
 		return true

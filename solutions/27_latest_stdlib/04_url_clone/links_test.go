@@ -17,9 +17,9 @@ func TestPageLinkDoesNotTouchBase(t *testing.T) {
 		t.Errorf("PageLink(base, 2) = %s", got)
 	}
 	if base.RawQuery != "" {
-		t.Errorf("base was changed to %s. Clone it before setting the query", base)
+		t.Errorf("base was changed to %s, want it untouched", base)
 	}
 	if defaultQuery.Has("page") {
-		t.Errorf("defaultQuery now has page=%s. Clone the shared url.Values too", defaultQuery.Get("page"))
+		t.Errorf("defaultQuery now has page=%s, want it untouched", defaultQuery.Get("page"))
 	}
 }

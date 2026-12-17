@@ -47,9 +47,9 @@ func TestCrossOrigin(t *testing.T) {
 		}
 		switch forbidden := rec.Code == http.StatusForbidden; {
 		case tc.wantForbidden && !forbidden:
-			t.Errorf("%s: status %d, want 403 Forbidden. Nothing in front of the mux checks where a request came from: see http.NewCrossOriginProtection", tc.name, rec.Code)
+			t.Errorf("%s: status %d, want 403 Forbidden. Nothing in front of the mux checks where a request came from", tc.name, rec.Code)
 		case !tc.wantForbidden && forbidden:
-			t.Errorf("%s: status 403, want the request let through. A trusted origin has to be added with AddTrustedOrigin", tc.name)
+			t.Errorf("%s: status 403, want the request let through", tc.name)
 		}
 	}
 }
@@ -57,7 +57,7 @@ func TestCrossOrigin(t *testing.T) {
 // hint explains a wrong delete result.
 func hint(method string, wantDeleted bool) string {
 	if method == "GET" {
-		return ". CrossOriginProtection lets every GET through, so deleting must not be reachable by GET; make it a POST route"
+		return ". CrossOriginProtection lets every GET through"
 	}
 	return ""
 }

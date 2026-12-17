@@ -12,10 +12,9 @@
 //
 // A checker reports patterns, not bugs: not every finding needs a change.
 //
-// TODO:
-//  1. Unwrapped reports exactly the unwrapped errors in testdata/corpus.
-//  2. ANSWER, next to this file, lists the findings that break behaviour in
-//     the corpus, one "file.go:line" per line.
+// Done when: Unwrapped reports exactly the unwrapped errors in
+// testdata/corpus, and ANSWER, next to this file, lists the findings that
+// change behaviour in the corpus, one "file.go:line" per line.
 package mixedwrapcheck
 
 import (

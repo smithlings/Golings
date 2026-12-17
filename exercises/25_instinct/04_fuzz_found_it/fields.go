@@ -13,8 +13,9 @@
 // before you read the code, and run it alone with -run so that the output
 // is about this one case.
 //
-// TODO:
-//  1. Every field, whatever it contains, survives Encode then Decode.
+// Done when: any fields, whatever characters they contain, come back from
+// Decode(Encode(fields)) unchanged, and Encode still writes the lines the
+// table in TestEncode expects.
 package fuzzfoundit
 
 import "strings"

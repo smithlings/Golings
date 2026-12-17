@@ -38,7 +38,7 @@ func TestForgedCookie(t *testing.T) {
 	for _, value := range []string{"ada", "linus"} {
 		rec := do(app, "GET", "/me", "", &http.Cookie{Name: "session", Value: value})
 		if rec.Code != http.StatusUnauthorized {
-			t.Errorf("GET /me with a hand-made cookie session=%s: %d %q, want 401. The cookie must not say who the user is: put a random ID in it (crypto/rand.Text) and keep a map from IDs to users on the server",
+			t.Errorf("GET /me with a hand-made cookie session=%s: %d %q, want 401. A cookie that names the user lets anyone be anyone",
 				value, rec.Code, rec.Body)
 		}
 	}
@@ -73,7 +73,7 @@ func TestLoginLogout(t *testing.T) {
 		t.Errorf("logout sent %s, want MaxAge < 0 so the browser deletes it", gone)
 	}
 	if rec := do(app, "GET", "/me", "", c); rec.Code != http.StatusUnauthorized {
-		t.Errorf("GET /me with the old cookie after logout: %d, want 401. Forget the session on the server too", rec.Code)
+		t.Errorf("GET /me with the old cookie after logout: %d, want 401. The server still accepts the session", rec.Code)
 	}
 	if rec := do(app, "GET", "/me", "", other); rec.Body.String() != "Signed in as linus" {
 		t.Errorf("logout of ada also affected linus: %q", rec.Body)

@@ -7,12 +7,11 @@
 // you change the next thing. The log shows you which ideas you already
 // ruled out, and makes a handover readable.
 //
-// TODO:
-//  1. In LOG.md, add one entry per attempt: Hypothesis, Test, Result,
-//     Dead ends. TestLog wants at least 3 entries, none with an empty
-//     section. Small attempts count: "the parser drops lines" is one.
-//  2. Fix the bug so that TestReport passes. Then compare your log with
-//     the reference log in the solutions directory.
+// Done when: Report, given a NewCollector for a Window that has read the
+// log, prints the right count, error rate, p50 and p95 for every route, and
+// LOG.md has at least 3 entries, one per attempt, each with Hypothesis,
+// Test, Result and Dead ends filled in. Small attempts count: "the parser
+// drops lines" is one. Then compare your log with the one in solutions/.
 package debuglog
 
 import (

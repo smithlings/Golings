@@ -9,9 +9,7 @@
 //
 //	cd testdata/shop && go list -f '{{.ImportPath}} {{.Imports}}' ./...
 //
-// TODO:
-//  1. Write the answer in ANSWER: every package that must be retested
-//     when catalog changes, catalog included, one full import path per
-//     line, sorted. The test compares a SHA-256, so it can only say
-//     right or wrong.
+// Done when: ANSWER lists every package that must be retested when catalog
+// changes, catalog included, one full import path per line, sorted. The
+// test compares a SHA-256, so it can only say right or wrong.
 package blastradius

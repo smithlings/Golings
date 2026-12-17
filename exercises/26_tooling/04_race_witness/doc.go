@@ -10,7 +10,8 @@
 // prints both stacks: the write and the earlier access it clashed with.
 // It sees only what the test makes happen.
 //
-// TODO (edit session_test.go):
-//  1. TestConcurrentTouch fails on session_racebug.go under the race
-//     detector and passes on session.go. check_test.go runs it on both.
+// Done when: (edit session_test.go) TestConcurrentTouch, using NewStore,
+// fails on session_racebug.go under the race detector and passes on
+// session.go.
+// check_test.go runs it on both.
 package racewitness

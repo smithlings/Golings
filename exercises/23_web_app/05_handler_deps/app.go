@@ -11,10 +11,9 @@
 // along. So the dependencies can live in a struct that main builds once,
 // and each handler reaches them through the struct.
 //
-// TODO:
-//  1. An App serves the notes of the store passed to NewApp.
-//  2. Two Apps with different stores never see each other's notes, and no
-//     package-level store is left.
+// Done when: an App from NewApp lists at GET /notes the notes of the store
+// (from NewStore) passed to NewApp, and a note added to one App never shows
+// up in another.
 package handlerdeps
 
 import (

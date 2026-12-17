@@ -12,10 +12,10 @@
 // them merge the two. A form field that should only come from the form
 // must be read from the body alone, or a crafted link can fill it in.
 //
-// TODO:
-//  1. A signup with bad fields shows the form again, with status 422, the
-//     typed values and one message per bad field.
-//  2. Fields in the query string never count as form input.
+// Done when: served by Routes, a valid signup gets 200 and a welcome; a
+// signup with bad fields gets 422 and the form again, with the typed values
+// and one message per bad field; and a field sent only in the query string
+// counts as missing.
 package formerrors
 
 import (

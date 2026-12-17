@@ -5,6 +5,7 @@ package losthits
 // testdata so that go test ./... does not build them on their own.
 
 import (
+	"fmt"
 	"sync"
 	"testing"
 )
@@ -47,30 +48,52 @@ func TestSnapshotCopy(t *testing.T) {
 	}
 }
 
-// Every request hits /login and then /home, so at any one moment there
-// cannot be more /home hits than /login hits. A snapshot that mixes two
-// moments can show it.
+// Every request hits /login/N and then /home/N, so at any one moment there
+// cannot be more /home/N hits than /login/N hits. A snapshot that mixes two
+// moments can show it. There are many pairs of paths, so that some pair has
+// its two counters in different places however the counters are stored.
 func TestSnapshotIsOneMoment(t *testing.T) {
+	const pairs, writers, rounds = 32, 4, 300
 	var h Hits
 	var wg sync.WaitGroup
-	for range 4 {
+	for w := range writers {
 		wg.Go(func() {
-			for range 2000 {
-				h.Hit("/login")
-				h.Hit("/home")
+			for r := range rounds * pairs {
+				p := (r + w*7) % pairs
+				h.Hit(fmt.Sprintf("/login/%d", p))
+				h.Hit(fmt.Sprintf("/home/%d", p))
 			}
 		})
 	}
-	for range 4000 {
+	done := make(chan struct{})
+	go func() { wg.Wait(); close(done) }()
+	bad := ""
+	for bad == "" {
 		snap := h.Snapshot()
-		if snap["/home"] > snap["/login"] {
-			t.Errorf("snapshot has %d /home but only %d /login: it mixes two moments", snap["/home"], snap["/login"])
-			break
+		for p := range pairs {
+			login, home := snap[fmt.Sprintf("/login/%d", p)], snap[fmt.Sprintf("/home/%d", p)]
+			if home > login {
+				bad = fmt.Sprintf("snapshot has %d /home/%d but only %d /login/%d: it mixes two moments", home, p, login, p)
+				break
+			}
+		}
+		select {
+		case <-done:
+			if bad == "" {
+				bad = "-"
+			}
+		default:
 		}
 	}
-	wg.Wait()
+	<-done
+	if bad != "-" {
+		t.Error(bad)
+	}
 	snap := h.Snapshot()
-	if snap["/login"] != 8000 || snap["/home"] != 8000 {
-		t.Errorf("final Snapshot = %v, want 8000 of each", snap)
+	for p := range pairs {
+		want := writers * rounds
+		if snap[fmt.Sprintf("/login/%d", p)] != want || snap[fmt.Sprintf("/home/%d", p)] != want {
+			t.Fatalf("final Snapshot for pair %d = %d /login, %d /home, want %d of each", p, snap[fmt.Sprintf("/login/%d", p)], snap[fmt.Sprintf("/home/%d", p)], want)
+		}
 	}
 }

@@ -5,9 +5,11 @@
 // retested, and so does any package whose tests import it. testdata/shop
 // is a small module. A teammate wants to change package catalog and asks
 // which packages CI must retest. Work it out from the import lines. go
-// list prints them for you, run from inside the module:
+// list prints them for you, run from inside the module. Imports lists only
+// non-test imports; TestImports and XTestImports hold the ones in _test.go
+// files, so print all three:
 //
-//	cd testdata/shop && go list -f '{{.ImportPath}} {{.Imports}}' ./...
+//	cd testdata/shop && go list -f '{{.ImportPath}} {{.Imports}} {{.TestImports}} {{.XTestImports}}' ./...
 //
 // Done when: ANSWER lists every package that must be retested when catalog
 // changes, catalog included, one full import path per line, sorted. The

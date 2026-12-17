@@ -87,3 +87,62 @@ func TestCheckAllCancelled(t *testing.T) {
 		}
 	})
 }
+
+func TestCheckAllCancelledWhileWaitingForSlot(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		ctx, cancel := context.WithCancel(t.Context())
+		defer cancel()
+
+		// "api" and "db" take both slots and stay busy until ctx is done.
+		// "cache" has to wait for a slot, and must never be checked.
+		services := []string{"api", "db", "cache"}
+		holding := make(chan string, len(services))
+		var cacheStarted atomic.Bool
+		checkFn := func(ctx context.Context, service string) error {
+			if service == "cache" {
+				cacheStarted.Store(true)
+				return nil
+			}
+			holding <- service
+			<-ctx.Done()
+			return ctx.Err()
+		}
+
+		done := make(chan []Result, 1)
+		go func() { done <- CheckAll(ctx, services, 2, time.Hour, checkFn) }()
+
+		// Both slots are held.
+		for range 2 {
+			<-holding
+		}
+		// Every goroutine is now durably blocked: the two checks on ctx, and
+		// CheckAll's wait for a free slot. Nothing has been cancelled yet.
+		synctest.Wait()
+		select {
+		case <-done:
+			t.Fatal("CheckAll returned before ctx was cancelled")
+		default:
+		}
+
+		cancel()
+
+		var got []Result
+		select {
+		case got = <-done:
+		case <-time.After(time.Second): // fake clock, only a failure guard
+			t.Fatal("CheckAll did not return after ctx was cancelled while waiting for a slot")
+		}
+		if cacheStarted.Load() {
+			t.Error("check was called for cache, which was still waiting for a slot when ctx was cancelled")
+		}
+		if len(got) != len(services) {
+			t.Fatalf("CheckAll returned %d results, want %d", len(got), len(services))
+		}
+		if !errors.Is(got[2].Err, context.Canceled) {
+			t.Errorf("cache: Err = %v, want context.Canceled", got[2].Err)
+		}
+		if got[2].Service != "cache" {
+			t.Errorf("result 2 is for %q, want \"cache\"", got[2].Service)
+		}
+	})
+}

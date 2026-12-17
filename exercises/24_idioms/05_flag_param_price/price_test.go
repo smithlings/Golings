@@ -52,9 +52,9 @@ func TestReportCell(t *testing.T) {
 	}
 }
 
-// TestIdioms reads price.go and reports exported functions that take bool
-// flags. An unexported helper with one is a smaller problem: its callers are
-// all in this package, where a reader can see what the flag means.
+// TestIdioms reads price.go and reports every function or method, exported or
+// not, that takes a bool parameter. Callers of an unexported helper are in
+// this package, but the flag is just as unreadable at those call sites.
 func TestIdioms(t *testing.T) {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, "price.go", nil, 0)
@@ -63,15 +63,21 @@ func TestIdioms(t *testing.T) {
 	}
 	for _, decl := range file.Decls {
 		fn, ok := decl.(*ast.FuncDecl)
-		if !ok || !fn.Name.IsExported() {
+		if !ok {
 			continue
 		}
 		for _, field := range fn.Type.Params.List {
-			if id, ok := field.Type.(*ast.Ident); ok && id.Name == "bool" {
-				for _, name := range field.Names {
-					t.Errorf("line %d: %s takes the bool %s. At a call site it is a bare true or false, and nothing stops two of them being swapped",
-						fset.Position(field.Pos()).Line, fn.Name.Name, name.Name)
-				}
+			id, ok := field.Type.(*ast.Ident)
+			if !ok || id.Name != "bool" {
+				continue
+			}
+			line := fset.Position(field.Pos()).Line
+			if len(field.Names) == 0 {
+				t.Errorf("line %d: %s takes an unnamed bool. At a call site it is a bare true or false, and nothing stops two of them being swapped", line, fn.Name.Name)
+			}
+			for _, name := range field.Names {
+				t.Errorf("line %d: %s takes the bool %s. At a call site it is a bare true or false, and nothing stops two of them being swapped",
+					line, fn.Name.Name, name.Name)
 			}
 		}
 	}

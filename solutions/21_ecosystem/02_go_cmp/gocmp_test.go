@@ -1,6 +1,17 @@
 package gocmp
 
+// A note on the checks in this file. They read your source code to look for
+// one way of writing it, and code rarely has only one right answer: good
+// programmers disagree about style all the time. If your version is correct
+// and a check still rejects it, the check is at fault, not you. This kind of
+// judgement is hard to grade by machine, and we are sorry for the trouble.
+// To move on, comment out your version, copy ours from solutions/ at the
+// same path, and compare the two. Seeing what we were going for, and where
+// you disagree with it, is part of the lesson.
+
 import (
+	"go/parser"
+	"go/token"
 	"strings"
 	"testing"
 	"time"
@@ -52,4 +63,17 @@ func TestDiff(t *testing.T) {
 	if !strings.Contains(d, `"Ada Lovelace"`) || !strings.Contains(d, `"Augusta Ada King"`) {
 		t.Errorf("Diff should be a -want +got report showing both names, got:\n%s", d)
 	}
+}
+
+func TestUsesGoCmp(t *testing.T) {
+	f, err := parser.ParseFile(token.NewFileSet(), "gocmp.go", nil, parser.ImportsOnly)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, imp := range f.Imports {
+		if imp.Path.Value == `"github.com/google/go-cmp/cmp"` {
+			return
+		}
+	}
+	t.Errorf("gocmp.go does not import github.com/google/go-cmp/cmp: this exercise is about letting go-cmp do the comparing")
 }

@@ -27,11 +27,12 @@ type Style struct {
 // Format writes cents as euros with two decimals: "1234.50", styled by st.
 // A negative amount keeps its sign next to the digits: "-0.01", "EUR -0.01".
 func Format(cents int, st Style) string {
-	sign := ""
+	// Work on the magnitude as unsigned: -cents overflows for math.MinInt.
+	sign, mag := "", uint64(cents)
 	if cents < 0 {
-		sign, cents = "-", -cents
+		sign, mag = "-", -uint64(cents)
 	}
-	euros := fmt.Sprint(cents / 100)
+	euros := fmt.Sprint(mag / 100)
 	if st.Thousands {
 		var b strings.Builder
 		for i, d := range euros {
@@ -42,7 +43,7 @@ func Format(cents int, st Style) string {
 		}
 		euros = b.String()
 	}
-	s := fmt.Sprintf("%s%s.%02d", sign, euros, cents%100)
+	s := fmt.Sprintf("%s%s.%02d", sign, euros, mag%100)
 	if st.Symbol {
 		s = "EUR " + s
 	}

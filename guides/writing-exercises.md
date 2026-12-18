@@ -27,8 +27,11 @@ solutions/NN_chapter/NN_idea/...            the same files, solved, marker remov
    instead.
 2. A header comment directly above `package`: what the idea is and why it
    exists, the minimal syntax as a short example that is not the answer,
-   and a `Done when:` line. The learner should be able to solve the
-   exercise from the header alone, but not by copying it. Aim for 3 to 15 lines. This is a
+   and a `Done when:` line. The header explains the idea and the
+   problem, not the repair: name the concept and where it was taught, and
+   leave the exact function or pattern for the hints. The learner should
+   be able to solve the exercise from the header and earlier chapters,
+   but not by copying it. Aim for 3 to 15 lines. This is a
    guideline, not a limit: a judgement or mixed exercise may need a few
    more lines to set up the situation, but every line should earn its
    place.
@@ -54,6 +57,10 @@ solutions/NN_chapter/NN_idea/...            the same files, solved, marker remov
 - Prefer table-driven tests and `Example` functions with `// Output:`.
 - An exercise about a common mistake makes that mistake fail in the test,
   so the learner sees it happen.
+- Tests check every claim in the `Done when:` line. Use more than one input
+  (different data, ties, empty input, zero and negative sizes) so that
+  matching the fixture cannot pass. When a claim cannot be checked, such
+  as the quality of a written log, the header and the test comment say so.
 - Tests do not use the network. Use `httptest` and `t.TempDir`.
 - Prefer `testing/synctest` for anything involving time: inside its bubble
   `time.Sleep` costs nothing and cannot flake. A real sleep is allowed when
@@ -191,6 +198,7 @@ go run ./cmd/golings verify shipped     # every exercise fails and has its marke
 go run ./cmd/golings verify solutions   # every solution passes
 go run ./cmd/golings verify done        # each Done when line names what the tests use
 go run ./cmd/golings verify compare     # designs pass the tests, changed designs pass the change's
+go run ./cmd/golings verify headers     # solution headers match the exercise headers
 ```
 
 Read the failure of a new exercise before you call it done, and check that

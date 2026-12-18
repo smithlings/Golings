@@ -64,3 +64,18 @@ func TestUnanswered(t *testing.T) {
 		}
 	}
 }
+
+func TestUnansweredSubmit(t *testing.T) {
+	head := "## Q\nan answer\n## " + Submit + "\n"
+	for _, tc := range []struct {
+		tail string
+		open int
+	}{{"", 1}, {"y\n", 1}, {"ye\n", 1}, {"yes\n", 0}, {"Yes.\n", 0}} {
+		if got := Unanswered(head + tc.tail); len(got) != tc.open {
+			t.Errorf("submit %q: %d open, want %d", tc.tail, len(got), tc.open)
+		}
+	}
+	if got := Unanswered("## Q\nan answer\n"); len(got) != 0 {
+		t.Errorf("a file without the submit question: %v open, want none", got)
+	}
+}

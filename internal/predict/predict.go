@@ -38,10 +38,27 @@ func Parse(doc string) []Section {
 	return sections
 }
 
+// Submit is the last question of a shipped PREDICT.md or CHOOSE.md. The
+// runner keeps the answers only once it is answered "yes", so an editor that
+// saves as you type cannot lock in half a sentence. A file without this
+// question is read as it always was.
+const Submit = "Ready? Write yes below once your answers are final."
+
+// Submitted reports whether s is the Submit question with a yes.
+func (s Section) Submitted() bool {
+	return s.Question == Submit && strings.EqualFold(strings.TrimRight(s.Answer, ". "), "yes")
+}
+
 // Unanswered returns the questions in doc that have no answer yet.
 func Unanswered(doc string) []string {
 	var open []string
 	for _, s := range Parse(doc) {
+		if s.Question == Submit {
+			if !s.Submitted() {
+				open = append(open, s.Question)
+			}
+			continue
+		}
 		if s.Answer == "" {
 			open = append(open, s.Question)
 		}

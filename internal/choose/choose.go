@@ -77,6 +77,10 @@ func Read(doc string) Status {
 		switch {
 		case sec.Question == Reflect:
 			s.Reflected = sec.Answer != ""
+		case sec.Question == predict.Submit:
+			if !sec.Submitted() {
+				s.Open = append(s.Open, sec.Question)
+			}
 		case sec.Answer == "":
 			s.Open = append(s.Open, sec.Question)
 		case i == 0:

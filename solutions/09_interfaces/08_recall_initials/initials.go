@@ -11,7 +11,11 @@
 // an empty name.
 package initials
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
 
 // Sender is the author of a message.
 type Sender struct {
@@ -23,12 +27,9 @@ var _ fmt.Stringer = Sender{}
 // String returns the badge text for the sender.
 func (s Sender) String() string {
 	var badge string
-	prev := ' '
-	for _, r := range s.Name {
-		if prev == ' ' {
-			badge += string(r)
-		}
-		prev = r
+	for word := range strings.FieldsSeq(s.Name) {
+		r, _ := utf8.DecodeRuneInString(word)
+		badge += string(r)
 	}
 	return badge
 }

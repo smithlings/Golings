@@ -1,10 +1,10 @@
-// A struct literal can list values by position or by field name:
+// A struct literal can list values by position or by field name. A
+// positional literal must give every field, in declaration order, so it
+// stops compiling when a field is added, and a reader has to look up the
+// order to know what each value means. A literal that names its fields
+// can leave some out, and the ones left out get their zero values.
 //
-//	Color{255, 128, 0}       // positional: breaks when a field is added
-//	Color{R: 255, G: 128}    // named: omitted fields get zero values
-//
-// Positional literals are only safe for tiny types that will never change,
-// and even then a reader has to look up the order.
+// Positional literals are only safe for tiny types that will never change.
 //
 // Name was added as the first field of Server, and Default stopped
 // compiling: a positional literal has to list every field, in order.

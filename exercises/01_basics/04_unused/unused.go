@@ -4,10 +4,9 @@
 // languages warn about these. In Go they are compile errors, because an
 // unused variable is often a value someone forgot to check.
 //
-// When a function returns a value you do not need, assign it to the blank
-// identifier _ :
-//
-//	for _, name := range names { ... } // keep the element, drop the index
+// The blank identifier _ is a name that discards whatever is assigned to
+// it. It can stand in for any value you do not need, in any position of a
+// multi-value assignment or range clause.
 //
 // TODO:
 //  1. Run the exercise and read the compiler errors.

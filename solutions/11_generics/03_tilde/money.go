@@ -3,9 +3,10 @@
 // `type Cents int64` is a different type from int64, so it does not satisfy
 // int64 | float64, even though int64 is its underlying type.
 //
-// A tilde widens the term to "every type whose underlying type is this":
-//
-//	type Text interface { ~string } // string, and any type Name string
+// Putting a tilde before a term widens it to "every type whose underlying
+// type is this one". With the plain constraint string, a call such as
+// Show(Level("warn")), where Level is declared as type Level string, does
+// not compile.
 //
 // Run the exercise and read the compiler error.
 //

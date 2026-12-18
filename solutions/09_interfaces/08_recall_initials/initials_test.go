@@ -17,6 +17,10 @@ func TestBadge(t *testing.T) {
 		{"\u674e \u5c0f\u9f8d", "\u674e\u5c0f"},
 		{"Anna \u00d6stberg", "A\u00d6"},
 		{"Lin", "L"},
+		{"Ada  Lovelace", "AL"},
+		{" Ada Lovelace", "AL"},
+		{"Ada Lovelace ", "AL"},
+		{"  ", ""},
 		{"", ""},
 	}
 	for _, c := range cases {

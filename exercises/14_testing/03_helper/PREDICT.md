@@ -6,3 +6,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## With -tags mutant, two of the three assertTemp calls fail. Which file and line does each failure point at?
 
+## Ready? Write yes below once your answers are final.
+

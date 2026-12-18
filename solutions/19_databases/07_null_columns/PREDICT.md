@@ -9,3 +9,6 @@ your first answers, so you can compare them with what the tests show.
 An error, not an empty string. Scan refuses to put NULL into a string:
 sql: Scan error on column index 1, name "description": converting NULL
 to string is unsupported. GetCourse returns Course{} and that error.
+
+## Ready? Write yes below once your answers are final.
+yes

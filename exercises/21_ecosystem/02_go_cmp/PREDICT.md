@@ -6,3 +6,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## Two profiles are identical except that one has Tags nil and the other Tags []string{}. What does Same return?
 
+## Ready? Write yes below once your answers are final.
+

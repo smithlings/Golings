@@ -9,3 +9,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## What is the import path of the todo package as shipped?
 
+## Ready? Write yes below once your answers are final.
+

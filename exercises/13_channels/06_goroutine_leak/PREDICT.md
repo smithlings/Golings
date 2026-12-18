@@ -9,3 +9,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## How many goroutines are still running after it returns, and when do they finish?
 
+## Ready? Write yes below once your answers are final.
+

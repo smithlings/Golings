@@ -13,3 +13,6 @@ end of the function.
 
 Withdraw. The ErrInsufficient return happens before the Unlock, so the
 mutex stays locked. Defer the Unlock right after the Lock.
+
+## Ready? Write yes below once your answers are final.
+yes

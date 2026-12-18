@@ -13,3 +13,6 @@ subtree and TrimPrefix keeps everything after it as the id.
 
 200 and "course " with an empty id. A pattern with no method matches every
 method, and nothing checks that the id is non-empty.
+
+## Ready? Write yes below once your answers are final.
+yes

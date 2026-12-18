@@ -6,3 +6,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## Does go build succeed on Linux? On Windows (GOOS=windows)?
 
+## Ready? Write yes below once your answers are final.
+

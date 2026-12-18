@@ -11,3 +11,6 @@ A goroutine leak: senders blocked forever on a channel nobody reads any more (13
 ## Where in the code?
 
 The unbuffered replies channel in FirstReply. It returns after the first success, and the goroutines that answer later block on the send.
+
+## Ready? Write yes below once your answers are final.
+yes

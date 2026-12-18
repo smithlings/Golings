@@ -9,3 +9,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## And POST /courses/ ?
 
+## Ready? Write yes below once your answers are final.
+

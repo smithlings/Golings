@@ -9,3 +9,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## Is the program wrong if a quick test happens to see all three sent?
 
+## Ready? Write yes below once your answers are final.
+

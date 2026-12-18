@@ -13,3 +13,6 @@ just a directory, so the layout is legal, only unidiomatic.
 
 github.com/acme/todo/src/todo. The src segment leaks into every import
 path, which is the real cost of the folder.
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -11,3 +11,6 @@ A data race: shared state written by several goroutines without a mutex (12_goro
 ## Where in the code?
 
 The seen map in Tracker. Middleware increments it and Stats reads it, each from many request goroutines, and nothing locks.
+
+## Ready? Write yes below once your answers are final.
+yes

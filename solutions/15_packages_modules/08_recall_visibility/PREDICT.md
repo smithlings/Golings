@@ -14,3 +14,6 @@ first constant in the block is 0, which is also what an unset field holds.
 The const block with Public Visibility = iota. Public is 0, so an empty
 Package, and any word Parse does not know, counts as Public and is open to
 everyone. The block needs to skip 0.
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -11,3 +11,6 @@ The close error of something you write to being thrown away by a bare defer (10_
 ## Where in the code?
 
 defer w.Close() at the top of Export. The upload only sends its data on Close, so that is where a failure shows up, and the function returns without it.
+
+## Ready? Write yes below once your answers are final.
+yes

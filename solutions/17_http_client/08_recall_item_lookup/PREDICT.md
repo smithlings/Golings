@@ -14,3 +14,6 @@ usually get it wrapped with context.
 The err == ErrNotFound test in GetOrDefault. Get wraps the sentinel with
 "get item ...: %w", so the value is no longer equal to ErrNotFound and the
 branch never runs.
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -13,3 +13,6 @@ The bug does not show in the return value.
 
 Two. Each loser blocks on replies <- ... on an unbuffered channel nobody
 reads again, so they never finish. They live until the process exits.
+
+## Ready? Write yes below once your answers are final.
+yes

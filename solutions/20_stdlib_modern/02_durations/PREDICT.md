@@ -12,3 +12,6 @@ your first answers, so you can compare them with what the tests show.
 ## What does Backoff(3) return?
 
 600ns. attempt*200 is a plain int, and converting it gives nanoseconds.
+
+## Ready? Write yes below once your answers are final.
+yes

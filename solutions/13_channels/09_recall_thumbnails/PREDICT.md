@@ -12,3 +12,6 @@ Handling an error twice. A failure should be logged or returned, not both.
 
 In process, which logs the open failure and also returns it. Run then logs
 the returned error again, so every failed job shows up twice.
+
+## Ready? Write yes below once your answers are final.
+yes

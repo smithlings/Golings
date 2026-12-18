@@ -6,3 +6,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## For a course whose description is NULL, does GetCourse return an empty description or something else?
 
+## Ready? Write yes below once your answers are final.
+

@@ -11,3 +11,6 @@ Reading a map without the comma ok form, so a missing key looks like a real valu
 ## Where in the code?
 
 levels[strings.ToLower(name)] in NewLogger. An unknown name gives the zero Level, which is Info, so the typo is accepted.
+
+## Ready? Write yes below once your answers are final.
+yes

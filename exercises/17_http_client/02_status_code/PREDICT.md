@@ -6,3 +6,5 @@ your first answers, so you can compare them with what the tests show.
 
 ## The server answers 503 with the body "maintenance". What do Quote's two results hold?
 
+## Ready? Write yes below once your answers are final.
+

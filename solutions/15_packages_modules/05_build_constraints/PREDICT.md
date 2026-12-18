@@ -10,3 +10,6 @@ Linux builds: suffix_windows.go is skipped by its suffix and
 suffix_unix.go is included. Windows fails with exeSuffix redeclared:
 _unix is not a recognised file name suffix, so suffix_unix.go is compiled
 on every OS, next to suffix_windows.go.
+
+## Ready? Write yes below once your answers are final.
+yes

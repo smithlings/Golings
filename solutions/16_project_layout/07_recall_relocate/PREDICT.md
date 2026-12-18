@@ -14,3 +14,6 @@ header inside it still points at the caller's array.
 The loop in Move that assigns to p.Dirs[i].Path. It writes through the
 shared backing array, so the caller's plan is edited as well. Move needs its
 own copy of Dirs before changing it.
+
+## Ready? Write yes below once your answers are final.
+yes

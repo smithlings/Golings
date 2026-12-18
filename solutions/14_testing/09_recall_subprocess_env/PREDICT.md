@@ -13,3 +13,6 @@ comes out in a different order each run.
 
 The loop at the end of Env that ranges over merged to build env. The list
 needs the keys in a fixed order, such as sorted.
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -14,3 +14,6 @@ send completes. Nothing guarantees even one has started.
 
 Yes. With no wait, the result depends on scheduling. A passing run proves
 nothing; the race detector and slower sends expose it.
+
+## Ready? Write yes below once your answers are final.
+yes

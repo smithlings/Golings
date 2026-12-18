@@ -9,3 +9,6 @@ your first answers, so you can compare them with what the tests show.
 "maintenance" and a nil error. client.Get only fails when no response
 arrives; a 503 is a valid response, so the error page comes back as the
 quote.
+
+## Ready? Write yes below once your answers are final.
+yes

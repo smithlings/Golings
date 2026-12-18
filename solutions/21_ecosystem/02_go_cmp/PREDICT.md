@@ -8,3 +8,6 @@ your first answers, so you can compare them with what the tests show.
 
 false. reflect.DeepEqual treats a nil slice and an empty slice as
 different, even though both have length 0 and range over nothing.
+
+## Ready? Write yes below once your answers are final.
+yes

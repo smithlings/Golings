@@ -18,9 +18,10 @@ still thin.
 
 So I want to be realistic about the limits. This project will fail to teach
 a lot of what I wish it could. Some of the shortcomings I hope to work on
-are exercises that ask for a short written reason next to the code, more
-practice reading other people's code, and clearer ways to show that a
-solution is good and not just passing. I cannot promise when, or that I will
+are a way to assess the written reasons the judging exercises already ask
+for (the runner records your answer but cannot tell a sound one from an empty
+one), more practice reading other people's code, and clearer ways to show
+that a solution is good and not just passing. I cannot promise when, or that I will
 get all of them right, and some of them may never be checkable by a runner
 at all.
 

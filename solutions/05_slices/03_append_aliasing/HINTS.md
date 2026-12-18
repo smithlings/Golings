@@ -13,5 +13,5 @@ spare room, and two calls on the same base write into the same place.
 ## Force a copy
 
 Give append a slice with no spare capacity, or a copy of base, so it has
-to allocate a new array. The slices package has a function for each, and
+to allocate a new array. slices.Clip and slices.Clone are the two functions for that, and
 the full slice expression s[low:high:max] limits the capacity too.

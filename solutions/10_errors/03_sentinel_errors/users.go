@@ -3,16 +3,14 @@
 //
 //	var ErrExpired = errors.New("session expired")
 //
-// Return it wrapped with context, and test for it with errors.Is, which
-// looks through every layer of %w wrapping. Comparing with == only matches
-// the bare value and breaks the moment anyone adds context.
+// Callers rarely get the bare value. Once a layer adds context to the
+// message, the error is a new value that holds the sentinel inside it, and
+// err == ErrExpired is false even though the cause is the same. The
+// errors package can look through those layers.
 //
-//	if errors.Is(err, ErrExpired) { ... }
-//
-// TODO:
-//  1. Make Name return an error that wraps ErrNotFound, with the message
-//     "user <id>: not found".
-//  2. Make Greeting detect it with errors.Is instead of ==.
+// Done when: for a Directory without user 7, Name(7) returns an error that
+// errors.Is finds ErrNotFound in, with the message "user 7: not found",
+// and Greeting greets a known user by name and an unknown one as "guest".
 package users
 
 import (

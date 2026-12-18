@@ -11,9 +11,8 @@
 // Neither is an error, so a missing tag goes unnoticed until a value is
 // wrong.
 //
-// TODO:
-//  1. Run the exercise: TLS stays false although the input says true.
-//  2. Add the tag that maps the "use_tls" key to the TLS field.
+// Done when: Parse fills every field of the Server it returns from the JSON
+// in the test, TLS included.
 package tags
 
 import "encoding/json"

@@ -10,7 +10,7 @@
 //	n := copy(dst, []int{7, 8, 9}) // n is 2, dst is [7 8]
 //
 // Copying into a nil or empty dst copies nothing, and that is the bug in
-// this exercise. The slices package also has a one-call way to copy.
+// this exercise.
 //
 // TODO:
 //  1. Run the test: Header returns nothing.

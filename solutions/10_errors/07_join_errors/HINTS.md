@@ -12,5 +12,5 @@ function can only ever report one problem.
 ## Collect, then join
 
 Keep a slice of errors, append one for each rule that fails instead of
-returning, and finish with errors.Join on the slice. Join gives nil for
-an empty list.
+returning, and finish with errors.Join (Go 1.20) on the slice. Join ignores nil
+values and gives nil for an empty list.

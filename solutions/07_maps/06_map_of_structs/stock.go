@@ -3,18 +3,11 @@
 //
 //	m["pen"].Qty = 3 // compile error: cannot assign to struct field
 //
-// There are two fixes. Read the value, change the copy, and write it back:
+// Read the compile error, then think about what you can do with a value
+// that you have copied out of the map.
 //
-//	item := m["pen"]
-//	item.Qty = 3
-//	m["pen"] = item
-//
-// Or store pointers (map[string]*Item), at the cost of nil checks and
-// shared mutation. Prefer the copy-and-store-back form for small structs.
-//
-// TODO:
-//  1. Read the compile error.
-//  2. Fix Sell with read-modify-write.
+// Done when: the package compiles, Sell lowers the Item's Qty in the map,
+// and Sell fails when there is not enough stock or the SKU is unknown.
 package stock
 
 import "fmt"

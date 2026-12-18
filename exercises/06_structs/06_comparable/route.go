@@ -12,8 +12,7 @@
 //	type Tags struct{ Names []string }
 //	Tags{} == Tags{}           // compile error
 //
-// Such a type needs its own comparison, field by field. The slices package
-// has a helper for comparing two slices by their elements.
+// Such a type needs its own comparison, field by field.
 //
 // Done when: Route.Equal is true for routes with the same From, To and
 // Stops, and false when the Stops differ.

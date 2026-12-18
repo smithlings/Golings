@@ -13,6 +13,6 @@ looks at one layer only.
 
 ## Search the whole chain
 
-Use errors.AsType (or errors.As with a variable) to find a *FieldError
+Use errors.AsType (Go 1.26) or errors.As with a variable to find a *FieldError
 anywhere in the chain. If it is found, return its Field; otherwise return
 the empty string.

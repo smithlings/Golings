@@ -4,9 +4,8 @@
 // no array around them. json.Unmarshal rejects that ("invalid character
 // after top-level value") because it expects a single value.
 //
-// A json.Decoder reads one value per Decode call. Call it in a loop until
-// it returns io.EOF, which means the input ended cleanly. Any other error
-// is a real one.
+// A json.Decoder reads one value per Decode call, and reports the end of
+// the input with a special error that is not a failure.
 //
 // Done when: CountLevels returns how many entries of each level a stream of
 // one-object-per-line JSON holds, and an error for a malformed line.

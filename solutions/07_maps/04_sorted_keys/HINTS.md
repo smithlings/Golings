@@ -13,5 +13,5 @@ over the map directly can never give a stable output.
 ## Sort the keys, then range over them
 
 Collect the keys into a sorted slice, loop over that, and look each value
-up in the map. The maps and slices packages can build the sorted slice
-in one expression.
+up in the map. maps.Keys gives an iterator over the keys and slices.Sorted
+collects it into a sorted slice, so one expression builds it.

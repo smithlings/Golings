@@ -6,9 +6,10 @@
 // Something learned in an earlier chapter is wrong in this code, so
 // recipients receive entries that are not theirs.
 //
-// Done when: Build returns one Payload per own entry, whose JSON is the
-// shared entries followed by that recipient's own entry and nothing else,
-// whatever spare room the shared slice has.
+// Done when: Build, with Entry and Payload, returns one Payload per
+// recipient. Each payload's JSON is the shared entries followed by that
+// recipient's own entry and nothing else, whatever spare room the shared
+// slice has.
 package batchpayloads
 
 import "slices"

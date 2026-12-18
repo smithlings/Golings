@@ -1,18 +1,12 @@
 // When callers need more than "which condition" (which field, which line,
 // which status code), return a type that implements error and carries it.
 //
-// errors.As finds such a type anywhere in a wrapped chain, and since
-// Go 1.26 errors.AsType does the same without a target variable:
+// Callers often get such an error wrapped in others, so a plain type
+// assertion on it may not be enough. The errors package can search the
+// whole chain.
 //
-//	if pe, ok := errors.AsType[*fs.PathError](err); ok {
-//		fmt.Println(pe.Path)
-//	}
-//
-// Use a pointer receiver for Error() and return &FieldError{...}, then ask
-// for *FieldError.
-//
-// TODO:
-//  1. Fix BadField so it finds a *FieldError even when it is wrapped.
+// Done when: BadField returns the field of a *FieldError found anywhere in
+// the error chain Validate returns, and "" for an unrelated error.
 package signup
 
 import (

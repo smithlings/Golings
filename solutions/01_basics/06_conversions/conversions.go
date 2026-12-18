@@ -1,17 +1,20 @@
 // Go never converts between types implicitly. Numbers convert with T(x):
 // float64(n), int(f). Text to and from numbers goes through strconv:
 //
-//	strconv.Itoa(65)          // "65"
-//	n, err := strconv.Atoi(s) // err != nil when s is not a number
+//	strconv.FormatInt(255, 16)            // "ff": an int64 as base-16 text
+//	ok, err := strconv.ParseBool("maybe") // err != nil
 //
-// Always handle the error. A failed Atoi returns 0, which looks like a
-// real answer.
+// Always handle the error. A failed parse returns a zero value, which looks
+// like a real answer. Base 10 has shorter names for these two conversions.
 //
 // TODO:
 //  1. Fix Label so a port of 8080 gives "port 8080".
 //  2. Fix ParsePort so it returns an error for text that is not a number,
 //     instead of ignoring it.
 //  3. Fix Average so Average(1, 2) is 1.5.
+//
+// Done when: Label(8080) is "port 8080", ParsePort("443") is 443, nil
+// while ParsePort("https") returns an error, and Average(1, 2) is 1.5.
 package conversions
 
 import "strconv"

@@ -1,18 +1,14 @@
-// You cannot sort a map, but you can sort its keys. To order by value, sort
-// the keys with a comparison that looks the values up:
+// You cannot sort a map, but you can sort a slice taken from it.
+// slices.SortFunc orders a slice by any comparison you give it: a function
+// of two elements that returns negative, zero or positive, like cmp.Compare.
+// slices.Collect turns an iterator into a slice.
 //
-//	keys := slices.Collect(maps.Keys(scores))
-//	slices.SortFunc(keys, func(a, b string) int {
-//		return cmp.Compare(scores[a], scores[b])
-//	})
+// Ask yourself: Where does the sort find a word's count, and what decides
+// the order of two words with the same count?
 //
-// slices.Collect turns an iterator into a slice. cmp.Or chains tie-breakers
-// (see 05_slices/06_sort_func).
-//
-// TODO: implement TopN so it returns the n most frequent words:
-//  1. highest count first
-//  2. equal counts in alphabetical order
-//  3. fewer than n words means return them all
+// Done when: TopN returns the n most frequent words, highest count first and
+// equal counts in alphabetical order, or every word when there are fewer
+// than n, and an empty list when n is zero or negative.
 package topn
 
 import (
@@ -30,5 +26,5 @@ func TopN(counts map[string]int, n int) []string {
 			cmp.Compare(a, b),
 		)
 	})
-	return words[:min(n, len(words))]
+	return words[:max(0, min(n, len(words)))]
 }

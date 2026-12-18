@@ -7,5 +7,5 @@ header says a slice is not converted automatically.
 
 ## Spread the slice
 
-A slice can be handed to a variadic parameter if you mark it. Add the
-marker described in the header right after the slice in the call.
+A slice can be handed to a variadic parameter if you mark it. Put ...
+right after the slice in the call, as append does with `append(all, more...)`.

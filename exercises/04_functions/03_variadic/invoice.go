@@ -7,13 +7,10 @@
 //	Log("info")                 // parts is nil
 //	Log("info", "a", "b")       // parts is []string{"a", "b"}
 //
-// To pass a slice you already have, put ... after it in the call. The
-// built-in append works this way when you add one slice to another:
-//
-//	all = append(all, more...)
-//
-// A slice is not converted automatically: without the dots it counts as one
-// single argument of the wrong type.
+// A slice is not converted automatically: it counts as one single
+// argument of the wrong type. Passing a slice you already have takes a
+// marker in the call, and append uses it when you add one slice to
+// another.
 //
 // TODO:
 //  1. Run the exercise and read the compile error.

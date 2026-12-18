@@ -16,7 +16,7 @@
 // and why can InitialIdiomatic do without a separate check for ""?
 //
 // TODO:
-//  1. Make Length count characters (runes), not bytes. Import "unicode/utf8".
+//  1. Make Length count characters (runes), not bytes.
 //  2. Make Initial return the first character as a string, even when that
 //     character is more than one byte. Return "" for an empty string.
 //  3. Make InitialIdiomatic do the same as Initial without ranging over the

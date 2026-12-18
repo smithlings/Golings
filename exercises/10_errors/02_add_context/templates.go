@@ -5,11 +5,9 @@
 //
 //	render welcome email: load template "welcome": open tmpl/welcome.tmpl: no such file or directory
 //
-// The %w verb of fmt.Errorf keeps the original error inside the new one,
-// so callers can still ask what caused it:
-//
-//	err := fmt.Errorf("sync %s: %w", host, ErrTimeout)
-//	errors.Is(err, ErrTimeout) // true
+// Adding context must not hide the cause: the new error can keep the
+// original inside it, so callers can still ask what caused it with
+// errors.Is.
 //
 // Replacing the cause with errors.New("failed to ...") throws away both the
 // detail and the ability to inspect it. Leave "failed to" and "error:" out

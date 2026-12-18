@@ -4,13 +4,16 @@
 // struct incomparable, and == on it is a compile error. (Such a struct also
 // cannot be a map key.)
 //
-// For those, compare field by field, and use slices.Equal for the slice:
+//	type Point struct{ X, Y int }
+//	Point{1, 2} == Point{1, 2} // true
 //
-//	slices.Equal([]int{1, 2}, []int{1, 2}) // true
+//	type Tags struct{ Names []string }
+//	Tags{} == Tags{}           // compile error
 //
-// TODO:
-//  1. Read the compile error.
-//  2. Fix Equal by comparing the fields, using slices.Equal for Stops.
+// Such a type needs its own comparison, field by field.
+//
+// Done when: Route.Equal is true for routes with the same From, To and
+// Stops, and false when the Stops differ.
 package route
 
 import "slices"

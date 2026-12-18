@@ -12,6 +12,6 @@ is expired when that gap is longer than ttl.
 
 ## Count by comparing lengths
 
-Note len before you delete, remove the expired entries (the maps package
+Note len before you delete, remove the expired entries (maps.DeleteFunc
 can do it in one call with a test per entry), and return the difference
 from the new len.

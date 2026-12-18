@@ -12,6 +12,8 @@ ReadFile, so the cause is gone. Callers cannot find it with errors.Is.
 
 ## Wrap the original with fmt.Errorf
 
+The %w verb keeps the original error inside the new one.
+
 Use fmt.Errorf with a format that has the quoted name, a colon, and the
 wrapping verb %w for err. The errors import is then unused, so replace
 it with fmt.

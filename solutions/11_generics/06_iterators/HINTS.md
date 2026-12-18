@@ -14,4 +14,4 @@ as an iterator.
 ## Collect sorted
 
 Skip empty tags after trimming, add the rest to the set, then turn the
-keys into a sorted slice in one call from the slices package.
+keys into a sorted slice in one call from the slices package (slices.Sorted).

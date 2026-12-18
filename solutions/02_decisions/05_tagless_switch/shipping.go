@@ -15,9 +15,12 @@
 //
 // TODO:
 //  1. Run the exercise: nothing is ever a letter. Find out why.
-//  2. Reorder the cases so each weight lands in its tier:
+//  2. Fix Tier so each weight lands in its tier:
 //     0 or less is invalid, up to 0.5 kg is a letter, up to 20 kg is a
 //     parcel, anything heavier is freight.
+//
+// Done when: Tier returns "invalid", "letter", "parcel" or "freight" by
+// those limits, with 0.5 a letter and 20 a parcel.
 package shipping
 
 func Tier(kg float64) string {

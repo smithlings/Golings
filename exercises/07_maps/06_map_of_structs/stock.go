@@ -5,10 +5,8 @@
 //
 //	m["pen"].Qty = 3 // compile error: cannot assign to struct field
 //
-// Read the compile error. There are two ways out: store pointers
-// (map[string]*Item), at the cost of nil checks and shared mutation, or
-// never change a value while it sits in the map. For small structs,
-// prefer the second.
+// Read the compile error, then think about what you can do with a value
+// that you have copied out of the map.
 //
 // Done when: the package compiles, Sell lowers the Item's Qty in the map,
 // and Sell fails when there is not enough stock or the SKU is unknown.

@@ -5,12 +5,11 @@
 //	paid := Filter(slices.Values(orders), func(o Order) bool { return o.Paid })
 //	byCustomer := GroupBy(paid, func(o Order) string { return o.Customer })
 //
-// TODO:
-//  1. Filter returns a new iterator that yields only the values keep
-//     accepts. It must be lazy (nothing runs until someone ranges over it)
-//     and must stop when its consumer stops.
-//  2. GroupBy ranges over seq and returns a map from key(v) to every v
-//     with that key, in the order they arrived.
+// Done when: Filter returns an iterator that yields only the values keep
+// accepts, runs nothing until someone ranges over it, and stops when its
+// consumer stops; GroupBy returns a map from key(v) to every v with that
+// key, in the order they arrived. The test chains them over Order values
+// as in the example above.
 package pipeline
 
 import "iter"

@@ -10,8 +10,6 @@
 //	b := append(a, 1)
 //	c := append(a, 2) // b[2] is now 2 as well: b and c share an array
 //
-// The slices package has helpers that copy or trim a slice.
-//
 // TODO:
 //  1. Fix WithArg so appending never writes into the caller's array.
 //

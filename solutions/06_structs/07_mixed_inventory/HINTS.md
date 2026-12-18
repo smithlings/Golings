@@ -9,7 +9,7 @@ then Remove, then Items.
 
 Add and Remove both need to know whether the SKU is already in the slice,
 and where. A helper that returns the index, or -1, saves repeating
-the search.
+the search. slices.IndexFunc finds an element by predicate.
 
 ## Each method has a few steps
 

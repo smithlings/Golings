@@ -3,21 +3,12 @@
 // (break, return). Your function must then stop too. If it calls yield
 // again after false, the program panics.
 //
-//	func Countdown(from int) iter.Seq[int] {
-//		return func(yield func(int) bool) {
-//			for i := from; i > 0; i-- {
-//				if !yield(i) {
-//					return
-//				}
-//			}
-//		}
-//	}
-//
 // iter.Seq2[K, V] is the same with two values per step, like range over a map.
 //
-// TODO:
-//  1. Run the exercise and read the panic from the test that breaks early.
-//  2. Fix Pages so it stops when yield returns false.
+// Run the exercise and read the panic from the test that breaks early.
+//
+// Done when: Pages yields every page, and when the loop breaks it stops
+// at once: no panic and no further pages fetched.
 package pages
 
 import "iter"

@@ -1,16 +1,14 @@
 // Go has no set type. The idiom is a map whose values carry nothing:
 // struct{} takes zero bytes, unlike bool.
 //
-//	seen := map[string]struct{}{}
-//	seen["ada"] = struct{}{}       // add
-//	_, ok := seen["ada"]           // membership
+//	online := map[int]struct{}{7: {}, 9: {}} // elements are the keys
+//	delete(online, 7)
+//	len(online) // 1
 //
 // Giving it a name and methods makes call sites read well.
 //
-// TODO: implement the Set methods:
-//  1. Add puts every name in the set.
-//  2. Has reports membership.
-//  3. Missing returns the names in want that are not in the set, sorted.
+// Done when: Add puts every name in the Set once, Has reports membership,
+// and Missing returns the names in want that are not in the set, sorted.
 package sets
 
 import "slices"

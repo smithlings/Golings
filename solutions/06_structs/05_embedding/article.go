@@ -2,20 +2,17 @@
 // The embedded type's fields and methods are promoted, so you can use them
 // as if they were declared on the outer type.
 //
-//	type Logger struct{ Prefix string }
-//	func (l *Logger) Log(msg string) { ... }
-//
-//	type Job struct {
-//		Logger // embedded: job.Log("x") and job.Prefix both work
-//		ID int
+//	type Cache struct {
+//		sync.Mutex // embedded: c.Lock() and c.Unlock() both work
+//		data       map[string]int
 //	}
 //
-// A Job contains a Logger and can still reach it as job.Logger. It is not a
-// Logger: a function that takes a Logger will not accept a Job.
+// A Cache contains a Mutex and can still reach it as c.Mutex. It is not a
+// Mutex: a function that takes a sync.Mutex will not accept a Cache.
 //
-// TODO:
-//  1. Embed Timestamps in Article so the test can call a.Touch and read
-//     a.Created and a.Updated directly.
+// Done when: calling Touch on an Article twice leaves Created at the first
+// time and Updated at the second, with a.Touch, a.Created and a.Updated
+// all reachable directly on the Article.
 package article
 
 import "time"

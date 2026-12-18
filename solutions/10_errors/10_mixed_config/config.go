@@ -10,11 +10,13 @@
 //     "load config <path>: <cause>" with %w.
 //   - Fields missing from the file keep their Default values (decode into a
 //     copy of Default).
-//   - Invalid values: report all of them at once. Each one wraps ErrInvalid,
-//     e.g. fmt.Errorf("%w: workers must be at least 1", ErrInvalid).
-//     The rules are that addr is not empty and workers is at least 1.
+//   - Invalid values: report all of them at once. Each one wraps ErrInvalid
+//     and says which rule failed. The rules are that addr is not empty and
+//     workers is at least 1.
 //
-// TODO: implement Load.
+// Done when: Load returns a Config as listed above: Default for a missing
+// file, wrapped errors for unreadable files and bad JSON, and every invalid
+// value reported in one error wrapping ErrInvalid.
 package config
 
 import (

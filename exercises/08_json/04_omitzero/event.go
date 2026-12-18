@@ -4,9 +4,8 @@
 // "", or a nil or empty slice or map. A struct is never "empty", so a zero
 // time.Time is still written out, as "0001-01-01T00:00:00Z".
 //
-// Go 1.24 added ",omitzero": it leaves a field out when it holds the zero
-// value of its type, or when its IsZero() method returns true. time.Time has
-// IsZero.
+// Later Go releases added another tag option for exactly this case. Check
+// the encoding/json documentation.
 //
 // Run the exercise and look at the starts_at value in the failure.
 //

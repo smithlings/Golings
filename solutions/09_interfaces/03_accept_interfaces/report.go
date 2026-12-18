@@ -1,24 +1,16 @@
-// Accept interfaces, return structs. A function that only writes should take
-// an io.Writer. An *os.File parameter limits it to files, while io.Writer
-// also accepts a network connection, an HTTP response, a bytes.Buffer in a
-// test, and anything else with a Write method. The same goes for io.Reader
-// on the reading side.
+// Accept interfaces, return structs. A function that only writes does not
+// need a file: it needs something it can call Write on. Asking for the
+// concrete *os.File limits callers to files, while a small interface also
+// admits a network connection, an HTTP response, a bytes.Buffer in a test,
+// and anything else with the method. The io package has the small
+// interfaces for the writing and the reading side.
 //
-//	func Render(w io.Writer, p Page) error {
-//		_, err := fmt.Fprintf(w, "<h1>%s</h1>", p.Title)
-//		return err
-//	}
+// bufio.Scanner reads line by line from such a reader. Check its Err
+// method once the loop ends.
 //
-// bufio.Scanner reads an io.Reader line by line:
-//
-//	sc := bufio.NewScanner(r)
-//	for sc.Scan() { line := sc.Text() }
-//	return sc.Err()
-//
-// TODO:
-//  1. Make WriteReport take an io.Writer instead of an *os.File.
-//  2. Make CountErrors take an io.Reader instead of a file path, and count
-//     the lines that contain "level=error" with a bufio.Scanner.
+// Done when: WriteReport writes a []Row to any destination, such as a
+// bytes.Buffer, and CountErrors counts the lines read from any source,
+// such as a strings.Reader, that contain "level=error".
 package report
 
 import (

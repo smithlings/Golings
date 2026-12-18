@@ -15,8 +15,11 @@
 // TODO:
 //  1. Run the exercise: when the copy fails, the file stays open and the
 //     lock is never released.
-//  2. Use defer so "close" and "unlock" always happen, in that order,
-//     whichever way Backup returns.
+//  2. Make "close" and "unlock" always happen, in that order, whichever
+//     way Backup returns.
+//
+// Done when: Backup records lock, open, copy, close, unlock on success,
+// and lock, open, close, unlock with an error matching ErrCopy on failure.
 package backup
 
 import "errors"

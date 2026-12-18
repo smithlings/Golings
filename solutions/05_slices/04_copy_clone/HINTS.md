@@ -12,5 +12,4 @@ Sub-slicing the packet would not help either, since that shares the array.
 
 ## Let the slices package make the copy
 
-The slices package has a function that returns a new slice with the same
-elements. Apply it to the first four bytes and return the result.
+slices.Clone returns a new slice with the same elements. Apply it to the first four bytes and return the result.

@@ -8,9 +8,8 @@
 //		return cmp.Compare(len(a), len(b)) // shortest first
 //	})
 //
-// cmp.Or returns its first non-zero argument. Since Compare gives 0 for a
-// tie, Or can chain tie-breakers: later comparisons only count when the
-// earlier ones say equal. Swapping the two operands reverses a comparison.
+// Compare gives 0 for a tie, so a second key only matters when the first
+// says equal. Swapping the two operands reverses a comparison.
 //
 // TODO:
 //  1. Sort newest first: higher Major first, then higher Minor.

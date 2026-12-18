@@ -1,10 +1,8 @@
 // Mixed: variables, strings, conversions and the error-as-value habit.
 //
 // A badge line looks like "name:level", for example "ada:3". Parse it and
-// render it. strings.Cut splits on the first separator and tells you
-// whether it was found:
-//
-//	key, value, ok := strings.Cut("ada:3", ":") // "ada", "3", true
+// render it. A line with no colon is malformed, and so is a level that is
+// not a number.
 //
 // %q in a format string prints a quoted string, handy in error messages.
 //
@@ -13,7 +11,8 @@
 //   - "ada"    returns an error that mentions the input, quoted
 //   - "ada:x"  returns an error (no wrapping yet, report it)
 //
-// strings.ToUpper and strconv.Atoi will help.
+// Done when: Badge("ada:3") returns "ADA (level 3)", nil, and Badge
+// returns an error for "ada", "ada:x" and "", quoting the input for "ada".
 package badge
 
 import (

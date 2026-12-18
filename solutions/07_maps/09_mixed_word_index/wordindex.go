@@ -8,7 +8,6 @@
 //	  - lines are numbered from 1
 //	  - words come from strings.Fields and are lowercased
 //	  - a word that repeats on one line lists that line once
-//	    (slices.Contains, or check the last element)
 //
 // Summary renders the index one word per line, words sorted, line numbers
 // joined with commas:
@@ -19,7 +18,7 @@
 //
 // Appending to a nil slice stored in a map works: m[k] = append(m[k], v).
 //
-// TODO: implement Index and Summary.
+// Done when: Index and Summary behave as described above.
 package wordindex
 
 import (

@@ -3,17 +3,17 @@
 //
 //	type Stringer interface { String() string }
 //
-// A method with a pointer receiver, func (p *T) String(), belongs only to
-// *T. When you print a plain T value, fmt gets a copy that has no
-// String method and falls back to the default format. For a small value
-// that String does not modify, use a value receiver.
+// The receiver type decides which values get a method. When fmt does not
+// see a String method on what it was given, it falls back to the default
+// format.
 //
 // Do not call fmt.Sprint(ip) or %v on the receiver inside String itself:
 // that calls String again, forever.
 //
-// TODO:
-//  1. Run the exercise: the address prints as [192 168 0 1].
-//  2. Change one thing so a plain IPv4 value prints as 192.168.0.1.
+// Run the exercise: the address prints as [192 168 0 1].
+//
+// Done when: a plain IPv4 value prints as 192.168.0.1, with Println and
+// with %v.
 package ip
 
 import "fmt"

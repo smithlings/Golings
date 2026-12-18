@@ -13,4 +13,4 @@ writes to the caller's data. Returning it does not make a new one.
 ## Work on a copy
 
 Make a copy of defaults first, apply the overrides to that copy, and
-return it. The maps package has a function for each of those two steps.
+return it. maps.Clone makes the copy and maps.Copy writes the overrides into it.

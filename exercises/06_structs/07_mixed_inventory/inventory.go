@@ -11,7 +11,6 @@
 //	Items()          a copy of the items sorted by SKU, so callers cannot
 //	                 change the inventory through it.
 //
-// slices.IndexFunc(items, func(it Item) bool { ... }) finds by predicate.
 // The zero Inventory must be ready to use.
 //
 // TODO: implement the three methods.

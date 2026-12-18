@@ -2,8 +2,7 @@
 
 // json.Unmarshal wants the whole input as a []byte. json.NewDecoder reads
 // from any io.Reader (a file, an HTTP body) and has options Unmarshal does
-// not, such as DisallowUnknownFields, which rejects keys that match no
-// field.
+// not, including one about keys that match no field.
 //
 // Config files need this. Without it a misspelt key is ignored and the
 // setting keeps its default without any error.

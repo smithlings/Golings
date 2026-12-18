@@ -13,5 +13,8 @@ the variable from the lookup.
 
 ## Change the copy, then store it back
 
+(Storing pointers, map[string]*Item, also works, but costs nil checks and
+shared mutation. For small structs prefer the copy.)
+
 Lower Qty on the local item, then assign that item to the map under the
 same key.

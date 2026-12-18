@@ -13,5 +13,6 @@ has settings that Unmarshal lacks.
 
 ## Build a Decoder and switch on strictness
 
-Create a decoder from r, turn on the option that rejects unknown fields,
+Create a decoder from r, turn on the option that rejects unknown fields
+(DisallowUnknownFields),
 and call Decode into the Config. The ReadAll step is no longer needed.

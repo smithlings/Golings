@@ -5,9 +5,9 @@
 //
 //	type Stringer interface { String() string }
 //
-// A method with a pointer receiver, func (p *T) String(), belongs only to
-// *T. When you print a plain T value, fmt gets a copy that has no
-// String method and falls back to the default format.
+// The receiver type decides which values get a method. When fmt does not
+// see a String method on what it was given, it falls back to the default
+// format.
 //
 // Do not call fmt.Sprint(ip) or %v on the receiver inside String itself:
 // that calls String again, forever.

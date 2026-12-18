@@ -5,12 +5,14 @@
 // When a function returns a value you do not need, assign it to the blank
 // identifier _ :
 //
-//	_, err := strconv.Atoi(s) // keep the error, drop the number
+//	for _, name := range names { ... } // keep the element, drop the index
 //
 // TODO:
 //  1. Run the exercise and read the compiler errors.
-//  2. Fix them without adding code that pretends to use the values:
-//     remove what is not needed, use _ where a value must be received.
+//  2. Fix them without adding code that pretends to use the values.
+//
+// Done when: the package compiles and FirstWord returns the first
+// space-separated word of a line, or "" for an empty line.
 package unused
 
 import "strings"

@@ -13,10 +13,10 @@
 //
 // Callers rarely write the types out. In Last(ports), Go infers T from ports.
 //
-// TODO:
-//  1. Read the compiler error: IndexBy only accepts []User.
-//  2. Make IndexBy generic over the key type K and the item type V, so the
-//     test can index products by an int ID as well as users by email.
+// Read the compiler error: IndexBy only accepts []User.
+//
+// Done when: IndexBy indexes each User by their email and products by their
+// int ID, using whatever key function the caller passes.
 package index
 
 type User struct {

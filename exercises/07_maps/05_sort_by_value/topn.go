@@ -1,19 +1,16 @@
 // I AM NOT DONE
 
-// You cannot sort a map, but you can sort a slice taken from it. To order
-// by something other than the natural order, give slices.SortFunc a
-// comparison that returns negative, zero or positive:
+// You cannot sort a map, but you can sort a slice taken from it.
+// slices.SortFunc orders a slice by any comparison you give it: a function
+// of two elements that returns negative, zero or positive, like cmp.Compare.
+// slices.Collect turns an iterator into a slice.
 //
-//	slices.SortFunc(names, func(a, b string) int {
-//		return cmp.Or(cmp.Compare(len(a), len(b)), strings.Compare(a, b))
-//	})
-//
-// cmp.Or returns the first non-zero result, which chains tie-breakers (see
-// 05_slices/06_sort_func). slices.Collect turns an iterator into a slice.
+// Ask yourself: Where does the sort find a word's count, and what decides
+// the order of two words with the same count?
 //
 // Done when: TopN returns the n most frequent words, highest count first and
 // equal counts in alphabetical order, or every word when there are fewer
-// than n.
+// than n, and an empty list when n is zero or negative.
 package topn
 
 // TopN returns the n words with the highest counts.

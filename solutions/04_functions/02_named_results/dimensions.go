@@ -4,16 +4,19 @@
 //
 // Be careful with := inside a nested block. `width, err := ...` there
 // declares new variables that shadow the named results, and the compiler
-// refuses a bare return while the results are shadowed. Use = to assign
-// to the named results.
+// refuses a bare return while the results are shadowed.
 //
 // In long functions, prefer explicit `return width, height, nil`: a bare
 // return far from the signature hides what is returned.
 //
 // TODO:
 //  1. Run the exercise and read the "shadowed" errors.
-//  2. Fix ParseDimensions so it assigns to the named results instead of
-//     declaring new variables. Keep the named results.
+//  2. Fix ParseDimensions so the parsed values reach the caller. Keep the
+//     named results.
+//
+// Done when: ParseDimensions("1920x1080") returns 1920, 1080, nil,
+// "800x" returns 800, 0, nil, and "1920", "widexhigh" and "1920xtall"
+// return an error.
 package dimensions
 
 import (

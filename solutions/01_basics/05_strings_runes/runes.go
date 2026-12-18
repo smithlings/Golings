@@ -8,15 +8,21 @@
 //	utf8.RuneCountInString("café")   // 4
 //
 // utf8.DecodeRuneInString(s) returns the first rune of s and its width in
-// bytes. For "é" the width is 2, so s[:width] is the whole character.
+// bytes. For "é" the width is 2.
+//
+// Hard challenge: what does DecodeRuneInString return for an empty string,
+// and why can InitialIdiomatic do without a separate check for ""?
 //
 // TODO:
-//  1. Make Length count characters (runes), not bytes. Import "unicode/utf8".
+//  1. Make Length count characters (runes), not bytes.
 //  2. Make Initial return the first character as a string, even when that
 //     character is more than one byte. Return "" for an empty string.
 //  3. Make InitialIdiomatic do the same as Initial without ranging over the
-//     string. Use utf8.DecodeRuneInString and slice the string.
-//  4. Attempt the hard challenge.
+//     string or converting it.
+//
+// Done when: Length counts characters, not bytes, and Initial and
+// InitialIdiomatic return the whole first character, even a multi-byte
+// one, or "" for "".
 package runes
 
 import "unicode/utf8"

@@ -2,14 +2,11 @@
 // counts the keys. Deleting entries while ranging over the same map is
 // allowed in Go.
 //
-// For "delete everything matching a rule" the maps package has a one-liner
-// (Go 1.21):
+// "Remove everything matching a rule" is common enough that the standard
+// library has a helper for it, for slices and for maps.
 //
-//	maps.DeleteFunc(m, func(k string, v int) bool { return v == 0 })
-//
-// TODO:
-//  1. Make Evict remove every session last seen more than ttl before now.
-//  2. Return how many sessions were removed (compare len before and after).
+// Done when: Evict removes every session last seen more than ttl before now,
+// keeps the rest, and returns how many it removed.
 package sessions
 
 import (

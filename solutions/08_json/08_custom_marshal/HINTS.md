@@ -2,8 +2,7 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## Look at which methods Duration has
 
-Encoding already works. See what is missing for decoding, then read the
-header's note about the receiver.
+Encoding already works. See what is missing for decoding.
 
 ## Decoding needs its own method
 
@@ -13,6 +12,7 @@ underneath.
 
 ## Write UnmarshalJSON on *Duration
 
+It needs a pointer receiver, since it changes the value.
 Unmarshal the data into a plain string, parse that with time.ParseDuration
 (returning its error for bad text), and store the result through the
 pointer.

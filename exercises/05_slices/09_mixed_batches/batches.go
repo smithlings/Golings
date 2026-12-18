@@ -11,11 +11,6 @@
 //   - return an error when size is less than 1
 //   - leave the caller's slice alone
 //
-// slices.Compact removes adjacent repeats. slices.Chunk (which panics on
-// a size below 1) returns an iterator of sub-slices:
-//
-//	for group := range slices.Chunk([]int{1, 2, 3}, 2) { ... } // [1 2], [3]
-//
 // TODO: implement Batches.
 //
 // Done when: Batches([15 4 8 4 42 16 23 8], 3) returns "4,8,15",

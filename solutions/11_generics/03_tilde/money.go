@@ -7,9 +7,10 @@
 //
 //	type Text interface { ~string } // string, and any type Name string
 //
-// TODO:
-//  1. Run the exercise and read the compiler error.
-//  2. Fix Number so named types built on its types are accepted too.
+// Run the exercise and read the compiler error.
+//
+// Done when: Sum adds up a []int as well as slices of the named types Cents
+// and Celsius.
 package money
 
 type Number interface {

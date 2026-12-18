@@ -1,15 +1,15 @@
-// The zero value of a map is nil. Create a map with make or a literal
-// before you store anything in it:
+// The zero value of a map is nil. Reading from a nil map works and finds
+// nothing, but storing into one panics. A map has to be created before
+// anything is stored in it, with make or a literal:
 //
 //	hits := make(map[string]int)
 //	codes := map[int]string{200: "OK"}
 //
-// A struct whose zero value should be usable creates its map lazily, on
-// first write, by checking for nil.
+// Some types are meant to be declared with var and used at once, with no
+// constructor call in between.
 //
-// TODO:
-//  1. Make Register create the map when it is nil, so `var r Registry`
-//     works without a constructor.
+// Done when: a zero-value Registry (`var r Registry`) accepts Register
+// without panicking, and Handler then returns what was registered.
 package registry
 
 type Registry struct {

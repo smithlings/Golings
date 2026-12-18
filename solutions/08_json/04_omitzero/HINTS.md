@@ -13,6 +13,7 @@ even at its zero value.
 
 ## Use the newer tag option
 
-There is a tag option added in Go 1.24 that asks whether the value is
+The tag option is `omitzero`, added in Go 1.24.
+It asks whether the value is
 the zero value, or has an IsZero method returning true. Swap it in for
 omitempty on StartsAt only.

@@ -10,11 +10,9 @@
 //		return defaultValue, nil // hides real failures
 //	}
 //
-// Branch on the specific condition with errors.Is, and return the rest.
-//
-// TODO:
-//  1. Fall back to "light" only when the error is ErrNoSettings.
-//  2. Return any other error, wrapped as "theme for <user>: <cause>".
+// Done when: For returns the saved theme, "light" when the lookup fails with
+// ErrNoSettings (even wrapped), and any other error wrapped as
+// "theme for <user>: <cause>".
 package theme
 
 import (

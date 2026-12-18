@@ -13,5 +13,4 @@ struct incomparable. So the comparison of two Routes does not compile.
 ## Compare field by field
 
 Combine one comparison per field. For the two strings == is fine, and for
-Stops use the slices package's function that compares two slices element
-by element.
+Stops use slices.Equal, which compares two slices element by element.

@@ -2,14 +2,13 @@
 // cannot come to depend on it. Output built by ranging over a map changes
 // from run to run, which breaks tests, diffs and caches.
 //
-// For a stable order, sort the keys first. maps.Keys returns an iterator
-// over the keys, and slices.Sorted collects an iterator into a sorted slice:
+// Run the test a few times and watch the output order change.
 //
-//	for _, name := range slices.Sorted(maps.Keys(m)) { ... }
+// If the output must be stable, the order has to come from you, not from
+// the map.
 //
-// TODO:
-//  1. Run the test a few times and watch the output order change.
-//  2. Make Report list keys in alphabetical order.
+// Done when: Report lists the keys in alphabetical order, the same on every
+// run.
 package report
 
 import (

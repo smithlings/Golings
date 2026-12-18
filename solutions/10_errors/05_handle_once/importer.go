@@ -8,13 +8,14 @@
 // HTTP handler, a job runner) is the one place that logs.
 //
 //	if err != nil {
-//		return fmt.Errorf("charge card %s: %w", last4, err) // no log here
+//		log.Printf("charge failed: %v", err) // logged here, and again above
+//		return err
 //	}
 //
-// TODO:
-//  1. Remove the logging from parseRow and Import, so only Run logs.
-//  2. In Import, add the line number as context: "line 2: ...", wrapping the
-//     parseRow error with %w.
+// Done when: a bad row makes an Importer's Import return an error that
+// starts with "line 2: sku B-2: " and still wraps the strconv cause, Import
+// and parseRow log nothing, and Run logs the failure exactly once, with the
+// full context, and returns exit code 1.
 package importer
 
 import (

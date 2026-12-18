@@ -1,16 +1,10 @@
 // A JSON object inside an object decodes into a struct field of struct type,
 // and a JSON array decodes into a slice. Build the Go types to mirror the
-// shape of the data:
+// shape of the data.
 //
-//	type Invoice struct {
-//		Lines []Line `json:"lines"` // "lines": [ {...}, {...} ]
-//		Payer Payer  `json:"payer"` // "payer": { ... }
-//	}
-//
-// TODO:
-//  1. Add a Customer field (type Customer) and an Items field (type []Item)
-//     to Order, with tags matching the JSON in the test.
-//  2. Make TotalCents add up qty * price_cents over every item.
+// Done when: Decode fills the Order's Customer (type Customer) and Items
+// (type []Item) from the JSON in the test, and TotalCents adds up
+// qty * price_cents over every item.
 package order
 
 import "encoding/json"

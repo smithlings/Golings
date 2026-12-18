@@ -5,15 +5,15 @@
 //
 //	var doc map[string]any
 //	json.Unmarshal(data, &doc)
-//	ratio, ok := doc["ratio"].(float64)
+//
+// Run the exercise and read the error. It names the type it got.
 //
 // When you do know the shape, a struct is clearer and checks the types for
 // you. Use the map only for data you cannot describe up front.
 //
-// TODO:
-//  1. Run the exercise and read the error. It names the type it got.
-//  2. Fix RetryLimit so a numeric "retries" value is accepted and returned
-//     as an int. Keep the error for values that are not numbers.
+// Done when: RetryLimit returns a numeric "retries" value as an int, and an
+// error when "retries" is missing, is not a number, or the input is not
+// JSON.
 package flags
 
 import (

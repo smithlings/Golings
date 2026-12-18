@@ -14,4 +14,5 @@ comparing the words.
 ## Then cut the list to n
 
 Chain the two comparisons so the second only applies on a tie. Return
-the first n words, but never slice past the end when there are fewer than n.
+the first n words, but never slice past the end when there are fewer than n,
+and return nothing when n is zero or negative.

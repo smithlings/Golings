@@ -309,7 +309,7 @@ func recordStage(ctx context.Context, dir string, n int) (string, []string, []st
 	}
 	var perf []string
 	if data, err := os.ReadFile(perfFile); err == nil {
-		perf = strings.Split(strings.TrimSpace(string(data)), "\n")
+		perf = strings.Split(strings.ReplaceAll(strings.TrimSpace(string(data)), "\r\n", "\n"), "\n")
 	}
 	if n < 2 {
 		return "", nil, perf, nil
@@ -764,7 +764,7 @@ func snapshot(dir string) string {
 }
 
 func firstLines(s string, n int) string {
-	lines := strings.Split(strings.TrimSpace(s), "\n")
+	lines := strings.Split(strings.ReplaceAll(strings.TrimSpace(s), "\r\n", "\n"), "\n")
 	return strings.Join(lines[:min(n, len(lines))], "\n")
 }
 

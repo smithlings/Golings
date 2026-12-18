@@ -33,7 +33,7 @@ func fileHeader(path string) ([]string, bool) {
 	if err != nil {
 		return nil, false
 	}
-	lines := strings.Split(string(data), "\n")
+	lines := strings.Split(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n")
 	start, end, ok := header(lines)
 	if !ok {
 		return nil, false

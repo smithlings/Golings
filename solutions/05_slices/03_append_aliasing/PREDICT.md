@@ -13,3 +13,6 @@ of the same array and the second overwrites the first.
 
 No. base still has length 2 and reads [git log]. Only the shared array
 behind it changed, at an index base does not show.
+
+## Ready? Write yes below once your answers are final.
+yes

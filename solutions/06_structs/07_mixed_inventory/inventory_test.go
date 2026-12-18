@@ -39,6 +39,14 @@ func TestInventoryErrors(t *testing.T) {
 	if err := inv.Remove("ink", 1); err == nil {
 		t.Errorf(`Remove("ink", 1) of a missing SKU should fail`)
 	}
+	for _, qty := range []int{0, -5} {
+		if err := inv.Remove("pen", qty); err == nil {
+			t.Errorf(`Remove("pen", %d) should fail`, qty)
+		}
+	}
+	if got := inv.Items(); !slices.Equal(got, []Item{{"pen", 1}}) {
+		t.Errorf("after the failed calls Items() = %v, want [{pen 1}]", got)
+	}
 }
 
 func TestItemsIsACopy(t *testing.T) {

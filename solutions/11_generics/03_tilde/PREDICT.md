@@ -12,3 +12,6 @@ int one.
 ## After your fix, would Sum([]time.Duration{...}) compile?
 
 Yes. time.Duration is defined as int64, so ~int64 accepts it.
+
+## Ready? Write yes below once your answers are final.
+yes

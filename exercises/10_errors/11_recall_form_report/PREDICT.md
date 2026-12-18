@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## Which idea from an earlier chapter do you think this is?
 
 ## Where in the code?
+
+## Ready? Write yes below once your answers are final.
+

@@ -13,3 +13,6 @@ type *ValidationError, so the interface is not nil.
 
 Panic with a nil pointer dereference: the method runs with e == nil and
 reads e.Field.
+
+## Ready? Write yes below once your answers are final.
+yes

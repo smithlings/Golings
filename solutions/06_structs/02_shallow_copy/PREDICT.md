@@ -12,3 +12,6 @@ Yes. Number is a string field, and the struct copy gave dup its own.
 
 99. The slice header was copied, but both headers point at the same array
 of Line values.
+
+## Ready? Write yes below once your answers are final.
+yes

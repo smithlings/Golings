@@ -13,3 +13,6 @@ characters, so a multi-byte letter is cut into pieces.
 
 The for loop in String, which walks the name by byte index and converts one
 byte at a time. Ranging over the string decodes runes.
+
+## Ready? Write yes below once your answers are final.
+yes

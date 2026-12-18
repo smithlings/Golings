@@ -13,3 +13,6 @@ declared once outside the loop and holds the last service at the end.
 
 Yes. Since Go 1.22 each iteration has its own port, so &port is a
 different address each time. Only ShutdownHooks is broken.
+
+## Ready? Write yes below once your answers are final.
+yes

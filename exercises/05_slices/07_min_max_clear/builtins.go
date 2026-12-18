@@ -18,7 +18,7 @@
 //  2. Make Reset zero the caller's counters.
 //
 // Done when: Clamp(v, 0, 100) gives 0 for -5, 50 for 50 and 100 for 250,
-// and Reset leaves the caller's slice as all zeros, same length.
+// and is written with the min and max built-ins, and Reset leaves the caller's slice as all zeros, same length.
 package builtins
 
 // Clamp limits v to the range [lo, hi].

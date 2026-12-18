@@ -13,3 +13,6 @@ an empty one as [].
 
 The var out []T line in Filter. When nothing matches, out stays nil.
 Map already makes its slice, which is why it behaves.
+
+## Ready? Write yes below once your answers are final.
+yes

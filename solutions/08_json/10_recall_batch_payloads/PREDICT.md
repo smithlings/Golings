@@ -13,3 +13,6 @@ writes into the caller's array, so every payload shares the same last slot.
 
 The append(shared, own[to]) call in Build. All payloads see the entry of the
 recipient served last. slices.Clip(shared) forces a copy.
+
+## Ready? Write yes below once your answers are final.
+yes

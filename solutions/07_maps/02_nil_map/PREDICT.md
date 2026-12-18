@@ -8,3 +8,6 @@ your first answers, so you can compare them with what the tests show.
 
 r.Register. Reading a nil map is fine and returns the zero value "".
 Only the write panics.
+
+## Ready? Write yes below once your answers are final.
+yes

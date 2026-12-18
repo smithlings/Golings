@@ -8,3 +8,6 @@ your first answers, so you can compare them with what the tests show.
 
 Only TRACE. The other three cases match, run their empty bodies and leave
 the switch, so the function falls to return false.
+
+## Ready? Write yes below once your answers are final.
+yes

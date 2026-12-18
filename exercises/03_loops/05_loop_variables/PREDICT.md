@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## What do the three hooks from ShutdownHooks([api worker cron]) say?
 
 ## Does TestAddresses pass as shipped?
+
+## Ready? Write yes below once your answers are final.
+

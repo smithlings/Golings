@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## After dup.Number is set, is original.Number still "INV-1"?
 
 ## After dup.Lines[0].Qty = 99, what is original.Lines[0].Qty?
+
+## Ready? Write yes below once your answers are final.
+

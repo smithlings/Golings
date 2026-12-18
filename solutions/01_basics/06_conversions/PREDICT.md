@@ -13,3 +13,6 @@ one character. Use strconv.Itoa for digits.
 ## What does Average(1, 2) return as shipped?
 
 1. (1 + 2) / 2 is integer division and gives 1 before float64 sees it.
+
+## Ready? Write yes below once your answers are final.
+yes

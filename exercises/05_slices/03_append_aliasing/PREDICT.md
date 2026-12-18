@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## After both WithArg calls in the test, what does oneline hold?
 
 ## Does base itself change?
+
+## Ready? Write yes below once your answers are final.
+

@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## As shipped, does the Sum([]int{1, 2, 3}) check in the test run and pass?
 
 ## After your fix, would Sum([]time.Duration{...}) compile?
+
+## Ready? Write yes below once your answers are final.
+

@@ -12,3 +12,6 @@ Both calls return nil errors.
 ## What does Encode produce after the round trip?
 
 {"id":"s-81"}. user_id was never decoded and is not encoded.
+
+## Ready? Write yes below once your answers are final.
+yes

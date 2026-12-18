@@ -8,3 +8,6 @@ your first answers, so you can compare them with what the tests show.
 
 "inv-1" each time. next is declared inside the literal, so every call
 starts a fresh counter at 0 and adds one to it.
+
+## Ready? Write yes below once your answers are final.
+yes

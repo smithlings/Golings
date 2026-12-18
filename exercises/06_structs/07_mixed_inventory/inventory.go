@@ -6,8 +6,9 @@
 //
 //	Add(sku, qty)    an error unless qty > 0. An existing SKU grows by
 //	                 qty, and a new SKU is appended.
-//	Remove(sku, qty) error if the SKU is missing or has fewer than qty.
-//	                 An item that reaches 0 is deleted from the slice.
+//	Remove(sku, qty) an error unless qty > 0, and an error if the SKU is
+//	                 missing or has fewer than qty. An item that reaches
+//	                 0 is deleted from the slice.
 //	Items()          a copy of the items sorted by SKU, so callers cannot
 //	                 change the inventory through it.
 //
@@ -16,8 +17,9 @@
 // TODO: implement the three methods.
 //
 // Done when: Add, Remove and Items on an Inventory behave as above: the
-// Item list is sorted, drops items at 0, and returns a copy; bad Add and Remove
-// calls return an error.
+// Item list is sorted, drops items at 0, and returns a copy; Add and Remove
+// with a quantity that is not positive, and Remove of a missing or short
+// SKU, return an error and change nothing.
 package inventory
 
 type Item struct {

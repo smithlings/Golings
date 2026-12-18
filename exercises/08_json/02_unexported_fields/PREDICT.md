@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## Does Decode or Encode return an error for the test input?
 
 ## What does Encode produce after the round trip?
+
+## Ready? Write yes below once your answers are final.
+

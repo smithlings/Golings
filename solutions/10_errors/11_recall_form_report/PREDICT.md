@@ -13,3 +13,6 @@ assigning into a nil map panics.
 
 The assignment in Add. byField is never initialised for a zero Report.
 Create the map on first use inside Add.
+
+## Ready? Write yes below once your answers are final.
+yes

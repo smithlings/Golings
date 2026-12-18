@@ -52,7 +52,7 @@ func verifyHeaders() error {
 			return err
 		}
 		if d.IsDir() {
-			if d.Name() == "testdata" || d.Name() == "compare" {
+			if d.Name() == "testdata" {
 				return filepath.SkipDir
 			}
 			return nil

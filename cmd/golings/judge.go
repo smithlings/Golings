@@ -15,7 +15,7 @@ import (
 	"github.com/smithlings/golings/internal/linediff"
 )
 
-// A judging exercise has a compare/ directory next to its code:
+// A judging exercise has a compare/ directory in its solutions/ folder:
 //
 //	CHOOSE.md             the question, answered by the learner
 //	compare/a, compare/b  two designs that pass the exercise's tests
@@ -39,8 +39,14 @@ type judging struct {
 
 func (j *judging) revealed() bool { return j.record.First != "" }
 
+// compareDir is where an exercise's designs live: next to its solution, so
+// the answers are not beside the exercise while the learner chooses.
+func compareDir(dir string) string {
+	return filepath.Join("solutions", name(dir), "compare")
+}
+
 func hasCompare(dir string) bool {
-	info, err := os.Stat(filepath.Join(dir, "compare"))
+	info, err := os.Stat(compareDir(dir))
 	return err == nil && info.IsDir()
 }
 
@@ -82,7 +88,7 @@ func judge(dir string) *judging {
 
 func reportJudge(r result) {
 	j := r.judge
-	cmp := filepath.Join(r.dir, "compare")
+	cmp := compareDir(r.dir)
 	if j.err != nil {
 		fmt.Printf("CHOOSE  %s\n\n%v\n", name(r.dir), j.err)
 		return
@@ -161,7 +167,7 @@ func verifyCompare(ctx context.Context) error {
 			continue
 		}
 		checked++
-		cmp := filepath.Join(dir, "compare")
+		cmp := compareDir(dir)
 		current := testFiles(dir)
 		change := testFiles(filepath.Join(cmp, "testdata"))
 		runs := []struct {

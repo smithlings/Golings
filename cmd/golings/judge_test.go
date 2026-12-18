@@ -28,8 +28,10 @@ func TestRelabel(t *testing.T) {
 func TestJudgeFlow(t *testing.T) {
 	t.Chdir(t.TempDir())
 	dir := filepath.Join("exercises", "01_x", "01_y")
-	if err := os.MkdirAll(filepath.Join(dir, "compare", "a"), 0o755); err != nil {
-		t.Fatal(err)
+	for _, d := range []string{dir, filepath.Join(compareDir(dir), "a")} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	if !hasCompare(dir) {
 		t.Fatal("hasCompare = false")

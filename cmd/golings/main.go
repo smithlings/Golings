@@ -128,7 +128,7 @@ func exercises(root string) ([]string, error) {
 		if err != nil {
 			return err
 		}
-		if d.IsDir() && (d.Name() == "testdata" || d.Name() == "compare") {
+		if d.IsDir() && d.Name() == "testdata" {
 			return filepath.SkipDir
 		}
 		if !d.IsDir() && strings.HasSuffix(path, "_test.go") {
@@ -748,6 +748,11 @@ func snapshot(dir string) string {
 	var b strings.Builder
 	filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
+			return nil
+		}
+		// Directories are skipped: their mtime changes whenever a test
+		// creates and removes a scratch folder inside the exercise.
+		if d.IsDir() {
 			return nil
 		}
 		if info, err := d.Info(); err == nil {

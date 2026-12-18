@@ -14,11 +14,22 @@ concurrency:
 jobs:
   check:
     strategy:
+      # Windows has never been run by a real learner. Do not let its
+      # failures hide the Linux and macOS results.
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+      - name: C compiler for the race detector (Windows)
+        if: runner.os == 'Windows'
+        # go test -race needs cgo. windows-latest ships mingw gcc on PATH;
+        # this fails early and clearly if that ever stops being true.
+        run: gcc --version
       - uses: actions/setup-go@v7
         with:
           go-version: "1.27.5"

@@ -16,3 +16,6 @@ the handler falls through to the default case.
 500 as well. errors.Is compares values, not messages. errors.New returns a
 new pointer each call, so a second errors.New("unknown coupon") never
 equals ErrUnknown. It also lacks the code, which the test asks for.
+
+## Ready? Write yes below once your answers are final.
+yes

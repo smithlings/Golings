@@ -9,3 +9,6 @@ shows it next to what happened.
 ## Next month ops start keeping the weights file by hand, with notes and blank lines in it, and want every bad line reported at once. Ports must stay strict. Which do you change, A or B?
 
 ## Why? One sentence.
+
+## Ready? Write yes below once your answers are final.
+

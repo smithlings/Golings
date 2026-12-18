@@ -17,3 +17,6 @@ The change is about how the discounts combine, and one function shows all three 
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

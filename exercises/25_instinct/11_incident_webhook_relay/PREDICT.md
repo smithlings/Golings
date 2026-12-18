@@ -8,3 +8,6 @@ what the tests show.
 ## What do you think is wrong, and which earlier chapters does it come from?
 
 ## Where in the code?
+
+## Ready? Write yes below once your answers are final.
+

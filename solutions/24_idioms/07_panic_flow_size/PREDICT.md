@@ -15,3 +15,6 @@ results are returned.
 
 Also 0 and a nil error: s[0] panics on the empty string the same way. An
 empty size reads as zero bytes, with no sign that anything went wrong.
+
+## Ready? Write yes below once your answers are final.
+yes

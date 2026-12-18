@@ -12,3 +12,6 @@ A nil pointer stored in an interface is not a nil interface (chapter 09).
 ## Where in the code?
 
 The final return of Check. probs is a nil *Problems when nothing went wrong, and returning it as an error makes a non-nil interface holding a nil pointer. Return a literal nil when there are no problems.
+
+## Ready? Write yes below once your answers are final.
+yes

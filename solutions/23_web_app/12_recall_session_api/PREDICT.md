@@ -12,3 +12,6 @@ Unexported struct fields and encoding/json (chapter 08). The package encoding/js
 ## Where in the code?
 
 The csrfToken field of Account. Its json tag does nothing because the field is not exported, so json.Marshal in Handler drops it.
+
+## Ready? Write yes below once your answers are final.
+yes

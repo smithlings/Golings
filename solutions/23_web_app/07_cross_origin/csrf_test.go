@@ -3,6 +3,7 @@ package crossorigin
 import (
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -62,6 +63,11 @@ func hint(method string, wantDeleted bool) string {
 	return ""
 }
 
+var (
+	formTag  = regexp.MustCompile(`(?i)<form\b[^>]*>`)
+	formAttr = regexp.MustCompile(`(?i)\b([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')`)
+)
+
 func TestListFormPosts(t *testing.T) {
 	a := &App{notes: []string{"rent"}}
 	h, err := a.Routes()
@@ -71,7 +77,19 @@ func TestListFormPosts(t *testing.T) {
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, httptest.NewRequest("GET", "/notes", nil))
 	body := rec.Body.String()
-	if !strings.Contains(body, `<form method="post" action="/notes/rent/delete">`) {
-		t.Errorf("GET /notes:\n%s\nwant each note to have <form method=\"post\" action=\"/notes/NAME/delete\">", body)
+	// Any <form> tag will do, with its attributes in any order and with
+	// others (class, id) beside them.
+	ok := false
+	for _, tag := range formTag.FindAllString(body, -1) {
+		attrs := map[string]string{}
+		for _, m := range formAttr.FindAllStringSubmatch(tag, -1) {
+			attrs[strings.ToLower(m[1])] = m[2] + m[3]
+		}
+		if strings.EqualFold(attrs["method"], "post") && attrs["action"] == "/notes/rent/delete" {
+			ok = true
+		}
+	}
+	if !ok {
+		t.Errorf("GET /notes:\n%s\nwant each note to have a <form> with method post and action /notes/NAME/delete", body)
 	}
 }

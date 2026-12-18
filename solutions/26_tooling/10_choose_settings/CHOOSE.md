@@ -17,3 +17,6 @@ The settings are listed once, so new ones, the error list and Describe all read 
 ## Which of these is yours closer to?
 
 B
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -3,7 +3,7 @@ Hints for this exercise, from far to near. Take one at a time.
 ## Measure before you guess
 
 Run the benchmark with a CPU profile written to a file, then open it with
-pprof. The chapter README has the commands.
+pprof. Name the file cpu.out, next to report.go. The chapter README has the commands.
 
 ## Read flat, not cum
 

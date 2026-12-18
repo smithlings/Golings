@@ -7,9 +7,9 @@
 // time spent in the function's own code and cum adds the functions it
 // calls, so a function can sit high on cum while doing little itself.
 //
-// Done when: a file named ANSWER next to this one holds the name, and
-// nothing else, of the function in this file with the most flat time while
-// BenchmarkBuild runs Build.
+// Done when: cpu.out next to this file is a CPU profile of BenchmarkBuild,
+// and a file named ANSWER holds the name, and nothing else, of the function
+// in this file with the most flat time while BenchmarkBuild runs Build.
 package slowreport
 
 import (

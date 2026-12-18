@@ -7,3 +7,6 @@ answer.
 ## How many requests does a dead backend get when a cart with one item is totalled?
 
 ## How long does the user wait before seeing the error?
+
+## Ready? Write yes below once your answers are final.
+

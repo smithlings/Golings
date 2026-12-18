@@ -60,6 +60,15 @@ func TestAnswer(t *testing.T) {
 	if i := strings.LastIndex(name, "."); i >= 0 {
 		name = name[i+1:] // accept slowreport.name as well as name
 	}
+	// The name alone is not enough: the profile of BenchmarkBuild has to be
+	// in cpu.out, and the function has to show up in it.
+	if _, err := os.Stat("cpu.out"); err != nil {
+		t.Fatal("no cpu.out yet: write the CPU profile of BenchmarkBuild there (go test -run '^$' -bench Build -cpuprofile cpu.out), then read it with go tool pprof")
+	}
+	top := gotool.Run(t, ".", "tool", "pprof", "-top", "-nodecount=40", "cpu.out")
+	if !strings.Contains(top, "slow_report.Build") || !strings.Contains(top, "slow_report."+name) {
+		t.Errorf("cpu.out is not a profile of BenchmarkBuild that shows %q: profile this package's benchmark and read the result", name)
+	}
 	sum := sha256.Sum256([]byte(name))
 	if hex.EncodeToString(sum[:]) != answerHash {
 		t.Errorf("ANSWER says %q, and the profile blames another function. Sort by time spent in the function itself (flat), not including callees (cum), and take the first line from this package", name)

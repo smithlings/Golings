@@ -12,3 +12,6 @@ answer.
 
 2.9s. Each Client.Price waits 100ms + 200ms = 300ms, three of them make
 900ms, and Cart adds two waits of 1s between them.
+
+## Ready? Write yes below once your answers are final.
+yes

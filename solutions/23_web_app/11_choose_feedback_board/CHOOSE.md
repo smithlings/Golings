@@ -17,3 +17,6 @@ Every handler needs the logger, so one struct field beats a new argument in ever
 ## Which of these is yours closer to?
 
 B
+
+## Ready? Write yes below once your answers are final.
+yes

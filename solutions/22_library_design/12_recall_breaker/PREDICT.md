@@ -11,3 +11,6 @@ A value receiver changing a copy instead of the caller's value (06_structs, poin
 ## Where in the code?
 
 The receivers of Allow and Record are (b Breaker), so Record increments a copy of failed and the breaker never opens.
+
+## Ready? Write yes below once your answers are final.
+yes

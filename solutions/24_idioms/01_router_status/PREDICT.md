@@ -15,3 +15,6 @@ in range.
 Any path that is a bare number from 1 to 100, such as "42". A path like
 "/users/abc" is fine by luck: the Atoi error is thrown away too, but the
 zero it leaves is out of range.
+
+## Ready? Write yes below once your answers are final.
+yes

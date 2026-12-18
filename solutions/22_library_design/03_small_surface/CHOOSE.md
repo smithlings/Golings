@@ -17,3 +17,6 @@ It already counts what it writes one rune at a time, and a byte limit is about r
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

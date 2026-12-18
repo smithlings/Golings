@@ -17,3 +17,6 @@ Only Weights changes, and with its own loop I edit it without any risk to Ports.
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

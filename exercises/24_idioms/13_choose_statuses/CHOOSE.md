@@ -9,3 +9,6 @@ the runner shows it next to what happened.
 ## Next month support wants a drop-down of every status, the payment webhook sends statuses by name, and a Refunded status is added. Which do you change, A or B?
 
 ## Why? One sentence.
+
+## Ready? Write yes below once your answers are final.
+

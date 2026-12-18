@@ -17,3 +17,6 @@ It already has an error type with a Line field, so I add one field instead of ma
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

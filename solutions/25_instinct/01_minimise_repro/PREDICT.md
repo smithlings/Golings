@@ -14,3 +14,6 @@ it filters in place and shares the backing array of orders.
 
 Parsing and validation, by passing the lines straight to batch. They only
 decide which IDs get through, so the bug should survive.
+
+## Ready? Write yes below once your answers are final.
+yes

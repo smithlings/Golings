@@ -7,3 +7,6 @@ answer.
 ## Run without -race, does TestMonitor pass or fail? Every time?
 
 ## The race detector names two lines. In which files will they be, and is either of them the bug?
+
+## Ready? Write yes below once your answers are final.
+

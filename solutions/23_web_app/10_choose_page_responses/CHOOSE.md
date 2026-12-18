@@ -17,3 +17,6 @@ A redirect and a cookie are things net/http already does, so the handler can cal
 ## Which of these is yours closer to?
 
 B
+
+## Ready? Write yes below once your answers are final.
+yes

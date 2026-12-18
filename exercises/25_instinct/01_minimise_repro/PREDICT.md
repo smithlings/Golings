@@ -8,3 +8,6 @@ to be.
 ## Which function do you think holds the bug, and why?
 
 ## What will you delete first, and what do you expect to happen?
+
+## Ready? Write yes below once your answers are final.
+

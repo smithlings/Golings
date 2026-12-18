@@ -17,3 +17,6 @@ open even after the caller gave up (chapter 17).
 
 The loop that reads results in Publish, the make of the results channel,
 and http.NewRequest in deliver.
+
+## Ready? Write yes below once your answers are final.
+yes

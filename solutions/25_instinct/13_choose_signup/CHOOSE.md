@@ -17,3 +17,6 @@ The list already has every problem and its field, so the form is a second reader
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

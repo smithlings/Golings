@@ -7,3 +7,6 @@ your first answers, so you can compare them with what the tests show.
 ## What does ParseSize("512") return, and why?
 
 ## What does ParseSize("") return?
+
+## Ready? Write yes below once your answers are final.
+

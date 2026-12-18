@@ -23,3 +23,6 @@ Snapshot: maps.Clone copies the map, but its values are pointers, so the
 "copy" hands the reporter the very HostStats that Record keeps changing.
 Snapshot has to copy each HostStats, and the Latencies slice inside it,
 so the reporter owns what it reads.
+
+## Ready? Write yes below once your answers are final.
+yes

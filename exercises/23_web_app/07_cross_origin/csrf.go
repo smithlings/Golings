@@ -16,7 +16,7 @@
 // Done when: a form on another site, or an old browser sending only a
 // foreign Origin, gets 403 and deletes nothing; same-origin forms, curl and
 // the admin site can delete; a GET deletes nothing; and GET /notes gives
-// each note a <form method="post" action="/notes/NAME/delete">. The tests
+// each note a <form> with method post and action /notes/NAME/delete. The tests
 // build an App and use Routes.
 package crossorigin
 

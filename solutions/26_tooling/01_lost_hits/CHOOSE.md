@@ -17,3 +17,6 @@ It is one lock and one map, so a copy under the lock is already one moment.
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

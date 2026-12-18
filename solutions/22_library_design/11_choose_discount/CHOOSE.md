@@ -17,3 +17,6 @@ Its discounts are two plain fields so saving them is just tags, while the other 
 ## Which of these is yours closer to?
 
 A
+
+## Ready? Write yes below once your answers are final.
+yes

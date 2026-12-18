@@ -16,3 +16,6 @@ the first.
 No. The loop ranges over a map, so the parse order changes from run to run
 and so does the page that wins. A bug that moves around like this usually
 means shared state.
+
+## Ready? Write yes below once your answers are final.
+yes

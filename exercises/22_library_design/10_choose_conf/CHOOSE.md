@@ -10,3 +10,5 @@ and the runner shows it next to what happened.
 
 ## Why? One sentence.
 
+## Ready? Write yes below once your answers are final.
+

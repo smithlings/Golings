@@ -15,3 +15,6 @@ number of customers. A map[string]bool makes it linear.
 
 About 90% with 40000 rows and 10000 customers, counting the string
 comparisons it calls (memeqbody, memequal). Parsing is a few percent.
+
+## Ready? Write yes below once your answers are final.
+yes

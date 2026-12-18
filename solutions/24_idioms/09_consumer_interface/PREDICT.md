@@ -15,3 +15,6 @@ only to panic.
 Store and every package with a fake or mock of Store, including billing's
 tests, though billing's code never calls the new method. With the
 interface in billing, only store changes.
+
+## Ready? Write yes below once your answers are final.
+yes

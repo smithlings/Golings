@@ -12,3 +12,6 @@ Sorting structs with slices.SortFunc and a comparison that has tie-breakers (cha
 ## Where in the code?
 
 The comparison function in Rank. It compares Views only, so pages with equal Views keep whatever order they arrived in. It needs a second key, Path ascending, for example with cmp.Or.
+
+## Ready? Write yes below once your answers are final.
+yes

@@ -8,3 +8,6 @@ can compare them with what the tests show.
 ## What status does an expired code such as SPRING25 get, and why?
 
 ## Redeem("SUMMER50") returns an error whose text is exactly ErrUnknown's. What status does it get?
+
+## Ready? Write yes below once your answers are final.
+

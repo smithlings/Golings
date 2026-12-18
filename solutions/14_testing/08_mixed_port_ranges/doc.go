@@ -11,7 +11,7 @@
 // This time the code has a bug too. Write the tests first, watch one fail,
 // then fix ports.go.
 //
-// check_test.go runs your TestParseRange against three broken copies
+// check_test.go runs your TestParseRange against four broken copies
 // (ports_mutant*.go), and runs its own cases against the real ParseRange.
 //
 // For the error cases, a wantErr bool field in the table is enough, and

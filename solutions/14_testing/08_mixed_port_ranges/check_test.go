@@ -1,4 +1,4 @@
-//go:build !mutant1 && !mutant2 && !mutant3
+//go:build !mutant1 && !mutant2 && !mutant3 && !mutant4
 
 package ports
 
@@ -34,6 +34,7 @@ func TestCheckYourTests(t *testing.T) {
 		"mutant1": "a port above 65535",
 		"mutant2": "a range whose start is after its end",
 		"mutant3": "a single port with no dash",
+		"mutant4": "text that is not a number",
 	}
 	for tag, hint := range hints {
 		if _, failed := goTest(t, "-tags", tag, "-run", "^TestParseRange$", "."); !failed {

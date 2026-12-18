@@ -31,6 +31,15 @@ func TestAddCourse(t *testing.T) {
 	if err != nil || id != 11 {
 		t.Fatalf("AddCourse = %d, %v; want the new row's id 11, nil", id, err)
 	}
+	id, err = AddCourse(t.Context(), db, "Concurrency")
+	if err != nil || id != 12 {
+		t.Fatalf("second AddCourse = %d, %v; want the new row's id 12, nil", id, err)
+	}
+	var title string
+	db.QueryRowContext(t.Context(), "SELECT title FROM courses WHERE id = 12").Scan(&title)
+	if title != "Concurrency" {
+		t.Errorf("title of row 12 = %q, want %q", title, "Concurrency")
+	}
 }
 
 func TestRenameCourse(t *testing.T) {

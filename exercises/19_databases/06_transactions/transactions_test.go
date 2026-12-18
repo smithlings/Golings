@@ -17,7 +17,10 @@ func newDB(t *testing.T) *sql.DB {
 	t.Cleanup(func() { db.Close() })
 	_, err = db.ExecContext(t.Context(), `
 		CREATE TABLE wallets (student TEXT PRIMARY KEY, balance INTEGER NOT NULL CHECK (balance >= 0));
-		INSERT INTO wallets VALUES ('ada', 50), ('linus', 10);`)
+		INSERT INTO wallets VALUES ('ada', 50), ('linus', 10), ('frozen', 5);
+		CREATE TRIGGER frozen_wallet BEFORE UPDATE ON wallets
+		WHEN NEW.student = 'frozen'
+		BEGIN SELECT RAISE(ABORT, 'wallet is frozen'); END;`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,5 +54,23 @@ func TestTransferOverdraft(t *testing.T) {
 	}
 	if inUse := db.Stats().InUse; inUse != 0 {
 		t.Errorf("%d connection(s) still in use: a transaction that is never rolled back holds its connection", inUse)
+	}
+}
+
+// The frozen wallet refuses every update, so a transfer to it fails on the
+// second statement and a transfer from it fails on the first, whichever
+// order the statements run in.
+func TestTransferFrozen(t *testing.T) {
+	for _, tc := range []struct{ from, to string }{{"ada", "frozen"}, {"frozen", "ada"}} {
+		db := newDB(t)
+		if err := Transfer(t.Context(), db, tc.from, tc.to, 5); err == nil {
+			t.Fatalf("Transfer from %s to %s returned no error", tc.from, tc.to)
+		}
+		if ada, linus := balances(t, db); ada != 50 || linus != 10 {
+			t.Errorf("after a failed transfer from %s to %s, balances = ada %d, linus %d; want 50 and 10 unchanged", tc.from, tc.to, ada, linus)
+		}
+		if inUse := db.Stats().InUse; inUse != 0 {
+			t.Errorf("%d connection(s) still in use after a failed transfer", inUse)
+		}
 	}
 }

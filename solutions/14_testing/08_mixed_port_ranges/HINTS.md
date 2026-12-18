@@ -15,6 +15,6 @@ about the ends.
 ## Fix the loop bound, then check the mutants
 
 Both ends are included, so the loop must run through the last port too.
-After that, add cases until none of the three broken copies passes: one
+After that, add cases until none of the four broken copies passes: one
 checks the range ends, one the error for start after end, one a single
-port without a dash.
+port without a dash, one text that is not a number.

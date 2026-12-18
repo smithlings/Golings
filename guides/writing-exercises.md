@@ -105,7 +105,10 @@ the runner does not read.
   instructions, then one `## ` heading per question. The runner runs
   nothing while a heading has no text under it, and it keeps the first
   filled-in copy in `.golings/predictions/` to show next to later runs.
-  The solution's copy is filled in with the reference answers.
+  End the file with the heading "Ready? Write yes below once your answers
+  are final." (predict.Submit), so an editor that saves as you type cannot
+  lock in half a sentence; CHOOSE.md ends the same way. The solution's copy
+  is filled in with the reference answers and a yes.
 - **Minimising.** The test proves the bug is still there across several
   inputs, so that hard-coding a result fails, and counts lines of code with
   `go/scanner` (01_minimise_repro has the helper).

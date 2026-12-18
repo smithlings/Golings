@@ -60,7 +60,8 @@ with the same paths. Look there after you have a passing answer, to compare
 your answer with ours.
 
 Some later exercises ask more of you than a passing test. With a
-`PREDICT.md`, nothing runs until you answer its questions. A staged
+`PREDICT.md`, nothing runs until you answer its questions and write `yes`
+under the last one, so a half-typed answer is never kept. A staged
 exercise adds tests one stage at a time, and the runner prints what each
 stage cost you next to what it cost the reference solution. The runner
 keeps your first predictions and the code from each stage in `.golings/`,
@@ -126,8 +127,11 @@ Chapters 10, 16 and 21 to 27 each have a README with more background.
 golings changes often. Pull before you start a session:
 
 ```
-git pull --rebase
+git pull --rebase --autostash
 ```
+
+`--autostash` sets your edited exercise files aside for the pull and puts
+them back after. Without it, git refuses to rebase while they have changes.
 
 If you use [lefthook](https://github.com/evilmartians/lefthook)
 (`lefthook install`), it checks for you. After a checkout or merge it prints

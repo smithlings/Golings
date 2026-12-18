@@ -1,8 +1,9 @@
 // strings.CutLast (Go 1.27, along with bytes.CutLast) works like
-// strings.Cut from the other end. It splits around the last separator:
+// strings.Cut from the other end. It splits around the last separator and
+// gives the same three results:
 //
-//	before, after, found := strings.CutLast("2026-12-01.backup.tar.gz", ".")
-//	// "2026-12-01.backup.tar", "gz", true
+//	before, after, found := strings.Cut("key=value=1", "=")
+//	// "key", "value=1", true
 //
 // Before 1.27 this took strings.LastIndex and two slice expressions.
 //
@@ -11,11 +12,9 @@
 //
 //	registry.example.com:5000/team/api:v1.2
 //
-// TODO:
-//  1. Split on the last colon, not the first.
-//  2. When a "/" comes after the last colon, that colon belongs to a
-//     registry port. Use the whole reference as the name and the tag
-//     "latest".
+// Done when: ParseImage returns the name and tag of every reference in the
+// test, including ones with a registry port, and the tag "latest" when the
+// reference has none.
 package cutlast
 
 import "strings"

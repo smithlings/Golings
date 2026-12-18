@@ -4,13 +4,13 @@
 // outer attempt runs the whole inner loop: requests multiply and waits add
 // up, while each layer's tests still pass because each is tested alone.
 // When a backend is down, that multiplied load arrives just when it can
-// least take it. Retries belong in one layer, chosen on purpose: the one
-// that knows whether a call is safe to repeat and how long to wait.
+// least take it. Who may repeat a call, and how long to wait between
+// tries, is something one layer should know, on purpose.
 //
-// TODO:
-//  1. Wired together as the shop wires them, the parts keep the promise:
-//     a dead backend sees at most 3 requests per SKU, and one that fails
-//     twice and then answers still gets a price.
+// Done when: with a Cart over a Client over the backend, as the shop wires
+// them, a dead backend sees at most 3 requests per SKU and Total returns an
+// error wrapping the backend's error, while a backend that fails twice and
+// then answers still gets a price. Each part's own tests keep passing.
 package stackedretries
 
 import (

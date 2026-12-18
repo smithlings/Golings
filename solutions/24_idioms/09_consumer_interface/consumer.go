@@ -11,8 +11,8 @@
 //
 // testdata/shop is a module with two packages, store and billing.
 //
-// TODO:
-//  1. Change shop so that store offers a concrete type, and billing (and its
-//     tests) depend only on what billing calls. go run . must still print
-//     1200.
+// Done when: the shop module builds, passes its tests and prints 1200 from
+// go run .; store exports no interface and NewStore returns a concrete type;
+// billing declares an interface with only the methods billing calls; and the
+// fakes in billing_test.go carry no other methods.
 package consumerinterface

@@ -1,4 +1,13 @@
-// Package orders names the states an order goes through.
+// An order goes through a few states, and other code asks about them:
+// what to print, and whether the customer can still cancel. Each question
+// is answered in a switch over the constants, and a switch does not say
+// when you forget a case. Go does not warn about it either: a switch with
+// a default compiles with a hole in it. Run the tests and see which status
+// prints wrong.
+//
+// Done when: String names each Status (Pending, Paid, Shipped, Delivered)
+// and says "unknown" for any other value, and CanCancel is true only for
+// Pending and Paid.
 package orders
 
 // Status is where an order is in its life.

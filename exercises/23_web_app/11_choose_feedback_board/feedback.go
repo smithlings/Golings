@@ -1,12 +1,12 @@
 // I AM NOT DONE
 
 // Code that reads the clock directly cannot be tested: the output changes
-// every minute. The fix is to treat the time as a dependency. The app is
-// handed a function that returns "now", main passes time.Now, and a test
-// passes a function that always says the same moment.
+// every minute. Time is a dependency like a store: the app is handed a
+// function that returns "now", main passes time.Now, and a test passes a
+// function that always says the same moment.
 //
-// This app already takes such a function in NewApp. One handler does not
-// use it.
+// This app already takes such a function in NewApp, and its output still
+// follows the machine's clock.
 //
 // Done when: a message posted to the app from NewApp (with a store from
 // NewStore) is stamped with the time from the clock passed to NewApp, and

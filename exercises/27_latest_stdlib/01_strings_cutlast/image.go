@@ -1,10 +1,11 @@
 // I AM NOT DONE
 
 // strings.CutLast (Go 1.27, along with bytes.CutLast) works like
-// strings.Cut from the other end. It splits around the last separator:
+// strings.Cut from the other end. It splits around the last separator and
+// gives the same three results:
 //
-//	before, after, found := strings.CutLast("2026-12-01.backup.tar.gz", ".")
-//	// "2026-12-01.backup.tar", "gz", true
+//	before, after, found := strings.Cut("key=value=1", "=")
+//	// "key", "value=1", true
 //
 // Before 1.27 this took strings.LastIndex and two slice expressions.
 //

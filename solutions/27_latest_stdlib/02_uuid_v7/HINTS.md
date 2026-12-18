@@ -7,7 +7,7 @@ dashed form. Random bytes written as hex do neither.
 
 ## Go 1.27 has a uuid package, and v7 starts with a timestamp
 
-The header lists the constructors and Parse. A version 7 UUID has the time
+`go doc uuid` lists the constructors and Parse. A version 7 UUID has the time
 in front, so later IDs compare greater. String gives the dashed form.
 
 ## Generate with the package, validate by parsing

@@ -24,6 +24,9 @@ each one, so none of it depends on notes you might not keep.
   two layers that both retry, a snapshot that copies a map but still
   shares what the map points to. Each part passes its own tests. Test
   them joined, and run with `-race`.
+- **Start from a ticket.** One exercise gives you an incident report and
+  a small service instead of a named idea. The bugs come from earlier
+  chapters, and finding which ones is the exercise.
 - **Keep a log.** On a long hunt, write the hypothesis, the test and the
   result before the next change. Compare yours with the reference log.
 - **Blast radius.** Before changing a package, list what imports it,

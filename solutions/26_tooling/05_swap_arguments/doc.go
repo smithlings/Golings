@@ -11,7 +11,7 @@
 // side. Add -l to list the files that would change before you add -w. The
 // chapter README names the command.
 //
-// TODO:
-//  1. testdata/shop calls money.Format wherever it called money.Cents, and
-//     package money no longer declares Cents.
+// Done when: testdata/shop calls money.Format wherever it called
+// money.Cents, with the arguments in Format's order, and package money no
+// longer declares Cents.
 package swaparguments

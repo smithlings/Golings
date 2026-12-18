@@ -1,7 +1,11 @@
-// Package loaders parses lists of settings, one value per line.
+// Two loaders read a list of values, one per line, and both name the first
+// bad line. Weights has a hole. strconv.ParseFloat accepts "NaN" and "Inf"
+// as well as "2.5", and every comparison with NaN is false, so a check such
+// as w <= 0 lets NaN through. Run the tests and read what each failing
+// input does.
 //
-// A float parses from "NaN" and "Inf" as happily as from "2.5", and every
-// comparison with NaN is false, so a check like w <= 0 lets it through.
+// Done when: Weights rejects every value that is not a positive, finite
+// number, and Ports and Weights still name the first bad line.
 package loaders
 
 import (

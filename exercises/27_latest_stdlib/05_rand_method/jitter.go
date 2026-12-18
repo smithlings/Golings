@@ -7,13 +7,9 @@
 //	r := rand.New(rand.NewPCG(1, 2)) // seeded: same numbers every run
 //	die := r.N(6) + 1                // an int from 1 to 6
 //
-// The argument can be any integer type, including time.Duration, and the
-// result has that type.
-//
-// Before 1.27 only the top-level rand.N was generic, and code with its own
-// *Rand wrote time.Duration(r.Int64N(int64(max))). When a function takes a
-// *rand.Rand as a parameter, a test can pass in a seeded one. The top-level
-// functions cannot be seeded.
+// Before 1.27 only the top-level rand.N was generic. When a function takes
+// a *rand.Rand as a parameter, a test can pass in a seeded one. The
+// top-level functions cannot be seeded.
 //
 // Done when: Backoff returns a duration in [base, 1.5*base), and two
 // *rand.Rand values seeded the same give the same Backoff sequence.

@@ -6,9 +6,6 @@
 // 200. Calling WriteHeader after the body has started changes nothing: the
 // client has already been told 200.
 //
-// So a handler that renders an error page must choose the status first and
-// write the page second.
-//
 // Done when: an app from NewApp answers GET /notes/{id} for a note that
 // does not exist with 404 and the "There is no note" page, and the notes
 // that do exist still get 200.

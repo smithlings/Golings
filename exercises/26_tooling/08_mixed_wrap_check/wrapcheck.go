@@ -5,10 +5,7 @@
 // service, and review keeps finding fmt.Errorf calls in it that format an
 // error with %v or %s. A checker that finds them all needs types, not
 // names: a variable called err can be a string. go/types type-checks
-// parsed files and records the type of every expression in an Info:
-//
-//	tv := info.Types[expr] // tv.Type is the type, tv.Value a constant's value
-//	types.Implements(tv.Type, errorType)
+// parsed files and records the type of every expression in an Info.
 //
 // A checker reports patterns, not bugs: not every finding needs a change.
 //

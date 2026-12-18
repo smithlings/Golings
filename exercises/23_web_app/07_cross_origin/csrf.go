@@ -4,9 +4,9 @@
 // posts to your app, and the victim's browser sends it with their session
 // cookie. Browsers label every request with where it came from, in the
 // Sec-Fetch-Site header (older ones send at least Origin). Since Go 1.25,
-// http.CrossOriginProtection reads those headers and rejects cross-origin
+// net/http can read those headers and reject cross-origin
 // requests with 403, with no tokens in your forms. Origins you trust, such
-// as your own admin site, can be added to it.
+// as your own admin site, can be allowed.
 //
 // The check lets GET, HEAD and OPTIONS through, because those methods are
 // meant to change nothing. A link or an <img src> on another site can make

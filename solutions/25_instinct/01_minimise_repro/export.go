@@ -6,9 +6,9 @@
 // is left is a reproduction short enough to read at a glance and to paste
 // into a bug report. Do not fix the bug, and keep Export's signature.
 //
-// TODO:
-//  1. Cut the .go files here to 25 lines of code or fewer (comments and blank
-//     lines do not count) while TestReproductionStillFails keeps passing.
+// Done when: the .go files here hold 25 lines of code or fewer (comments
+// and blank lines do not count), and Export still returns batches that are
+// all copies of the last one.
 package minimiserepro
 
 // What was left once every safe cut was made: only the batching. Parsing,

@@ -2,19 +2,20 @@
 // posts to your app, and the victim's browser sends it with their session
 // cookie. Browsers label every request with where it came from, in the
 // Sec-Fetch-Site header (older ones send at least Origin). Since Go 1.25,
-// http.CrossOriginProtection reads those headers and rejects cross-origin
+// net/http can read those headers and reject cross-origin
 // requests with 403, with no tokens in your forms. Origins you trust, such
-// as your own admin site, can be added to it.
+// as your own admin site, can be allowed.
 //
 // The check lets GET, HEAD and OPTIONS through, because those methods are
 // meant to change nothing. A link or an <img src> on another site can make
 // the browser send a GET, so a GET handler that changes data is open to
 // CSRF whatever middleware sits in front of it.
 //
-// TODO:
-//  1. A form on another site cannot delete a note; the admin site and
-//     this site's own forms can.
-//  2. Nothing that a GET request can reach deletes anything.
+// Done when: a form on another site, or an old browser sending only a
+// foreign Origin, gets 403 and deletes nothing; same-origin forms, curl and
+// the admin site can delete; a GET deletes nothing; and GET /notes gives
+// each note a <form method="post" action="/notes/NAME/delete">. The tests
+// build an App and use Routes.
 package crossorigin
 
 import (

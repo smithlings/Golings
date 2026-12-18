@@ -8,8 +8,7 @@
 // Windows-only function will not show up. internal, vendor and cmd are not
 // public API. Read three or four hits before you trust a pattern.
 //
-// TODO:
-//  1. Count the packages under GOROOT/src with a .go file, not _test.go, that
-//     has a line starting "func Must". Skip internal, vendor, cmd, testdata.
-//  2. Write the number alone on the first line of ANSWER.
+// Done when: the first line of ANSWER holds only the number of packages
+// under GOROOT/src that have a non-test .go file with a line starting "func
+// Must", skipping internal, vendor, cmd and testdata.
 package searchmust

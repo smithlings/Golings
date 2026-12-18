@@ -1,16 +1,16 @@
 // Since Go 1.27 a method can declare its own type parameters, in addition
 // to the ones its receiver type already has.
 //
-//	func (p Page[T]) Map[U any](f func(T) U) Page[U] { ... }
+//	func (s Stack[T]) Fold[A any](start A, f func(A, T) A) A { ... }
 //
-// Before 1.27 this had to be a top-level function, Map(p, f), because a
-// method could only use the receiver's parameters. A generic method cannot
+// Before 1.27 this had to be a top-level function that took the stack as
+// its first argument, because a method could only use the receiver's
+// parameters. A generic method cannot
 // satisfy an interface method, and interfaces cannot declare generic
 // methods, so generic methods are a convenience on concrete types.
 //
-// TODO:
-//  1. Turn the top-level Pluck function into a method on List[T], so the
-//     test's calls like skus.Pluck(...) compile.
+// Done when: a List made with Of has a Pluck method, so the test's calls
+// like skus.Pluck(...) compile and return the plucked values in order.
 package inventory
 
 type List[T any] struct {

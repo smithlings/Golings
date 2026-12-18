@@ -12,7 +12,7 @@
 // exception for localhost), SameSite=Lax stops it riding along on most
 // cross-site requests, and Path says which URLs it is sent to. Signing out
 // has two halves: the server forgets the session, and the browser is told
-// to drop the cookie, which it does when MaxAge is negative.
+// to drop the cookie.
 //
 // Done when: on an App from NewApp, GET /me with a cookie the client made up
 // gets 401; a wrong password gets 401; each login gets its own long random

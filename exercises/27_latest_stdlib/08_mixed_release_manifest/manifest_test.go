@@ -18,7 +18,7 @@ func decode(t *testing.T, data []byte) Manifest {
 }
 
 func TestBuild(t *testing.T) {
-	data, err := Build([]string{"api:v1.2", "", "registry.example.com:5000/team/worker"})
+	data, err := Build([]string{"api:v1.2", "", "registry.example.com:5000/team/worker", "registry.example.com:5000/team/worker:v1"})
 	if err != nil {
 		t.Fatalf("Build = %v, want no error", err)
 	}
@@ -29,7 +29,7 @@ func TestBuild(t *testing.T) {
 	if m.ID == uuid.Nil() || m.ID[6]>>4 != 7 {
 		t.Errorf("ID = %s, want a version 7 UUID", m.ID)
 	}
-	want := []Image{{"api", "v1.2"}, {"registry.example.com:5000/team/worker", "latest"}}
+	want := []Image{{"api", "v1.2"}, {"registry.example.com:5000/team/worker", "latest"}, {"registry.example.com:5000/team/worker", "v1"}}
 	if len(m.Images) != len(want) {
 		t.Fatalf("Images = %v, want %v", m.Images, want)
 	}

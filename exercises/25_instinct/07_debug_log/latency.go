@@ -11,7 +11,9 @@
 // log, prints the right count, error rate, p50 and p95 for every route, and
 // LOG.md has at least 3 entries, one per attempt, each with Hypothesis,
 // Test, Result and Dead ends filled in. Small attempts count: "the parser
-// drops lines" is one. Then compare your log with the one in solutions/.
+// drops lines" is one. The test checks only the log's shape: it cannot
+// tell an honest entry from filler, so the log is worth what you put in it.
+// Then compare your log with the one in solutions/.
 package debuglog
 
 import (

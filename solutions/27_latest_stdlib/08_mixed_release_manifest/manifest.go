@@ -6,15 +6,12 @@
 //
 //	{"id":"<uuid v7>","images":[{"name":"...","tag":"..."}],"skipped":[]}
 //
-// TODO: implement Build so that
-//   - ID is a new version 7 UUID.
-//   - Each non-empty line is split with ParseImage-style rules: the tag is
-//     after the last ":" unless that colon is part of a registry port
-//     (a "/" follows it), and defaults to "latest".
-//   - A line containing a space is invalid: put it in Skipped and keep
-//     going. Build returns an error wrapping ErrSkipped (use errors.Join or
-//     %w) if anything was skipped, alongside the manifest.
-//   - Marshal with encoding/json/v2, so an empty Skipped is written as [].
+// Done when: Build returns a Manifest whose ID is a new version 7 UUID
+// (later manifests sort after earlier ones), whose Images hold an Image with the
+// name and tag of each non-empty line (tag after the last ":" unless that colon is a
+// registry port, "latest" when there is none), and whose Skipped holds every
+// line containing a space. When anything was skipped, Build also returns an
+// error wrapping ErrSkipped. Marshalled, an empty Skipped is [].
 package manifest
 
 import (

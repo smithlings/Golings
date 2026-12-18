@@ -10,7 +10,7 @@ answer.
 
 A package that imports one of those packages is affected too, and so on down
 the chain. Also check imports that appear only in test files, which go list
-shows under separate fields, and imports written with a blank identifier for
+shows in the TestImports and XTestImports fields, and imports written with a blank identifier for
 their side effects.
 
 ## Grow the set until nothing new joins it

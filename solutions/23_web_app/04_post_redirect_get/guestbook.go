@@ -11,9 +11,9 @@
 // A form that fails validation is not a success. It shows the form again
 // with its error, as in the last exercise, and does not redirect.
 //
-// TODO:
-//  1. After an entry is saved, reloading the page cannot post it again.
-//  2. An empty entry still shows the form with its error.
+// Done when: after a Guestbook saves an entry the browser ends up at GET /,
+// so a reload cannot post it again (the POST answers 303 See Other to /),
+// and an empty entry gets 422 and the form with its error.
 package postredirectget
 
 import (

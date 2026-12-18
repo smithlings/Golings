@@ -6,10 +6,8 @@
 // a test cannot hand in a store with known data.
 //
 // A handler does not have to be a plain function. Anything with the
-// signature func(http.ResponseWriter, *http.Request) will do, and a method
-// value such as a.list has that signature while carrying its receiver
-// along. So the dependencies can live in a struct that main builds once,
-// and each handler reaches them through the struct.
+// signature func(http.ResponseWriter, *http.Request) will do, so the
+// dependencies can travel with it instead of living in a global.
 //
 // Done when: an App from NewApp lists at GET /notes the notes of the store
 // (from NewStore) passed to NewApp, and a note added to one App never shows

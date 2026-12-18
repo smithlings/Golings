@@ -4,15 +4,16 @@
 // and requests sent with that client reach it whatever host the URL names.
 //
 //	srv := httptest.NewTestServer(t, handler)
-//	resp, err := srv.Client().Get("http://status.example.com/healthz")
+//	client := srv.Client()
 //
 // That only works if the code under test sends requests through the client
 // it is given. Code that calls http.Get always uses http.DefaultClient, so
 // neither a test nor a caller who needs a timeout or a proxy can swap in
 // another client.
 //
-// TODO:
-//  1. Make Healthy send its request through client.
+// Done when: Healthy returns nil for a 200 from the server behind client,
+// an error for any other status, and an error when ctx is already
+// cancelled.
 package status
 
 import (

@@ -10,8 +10,8 @@
 // The few standard functions that do panic on bad input are named Must and
 // meant for values fixed at compile time.
 //
-// TODO:
-//  1. Make ParseSize report bad input without panic or recover.
+// Done when: ParseSize gives every input in the test table its size, or an
+// error for bad input, and size.go uses neither panic nor recover.
 package size
 
 import (

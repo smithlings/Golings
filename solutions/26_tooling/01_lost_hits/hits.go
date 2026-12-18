@@ -9,8 +9,8 @@
 // An empty report and exit status 0 mean no check found anything. To learn
 // what a check looks for, `go tool vet help` lists them by name.
 //
-// TODO:
-//  1. Make go vet report nothing for this package, and make the counts stick.
+// Done when: Count on a Hits reports every Hit, including ones made from
+// several goroutines at once, and go vet reports nothing for this package.
 package losthits
 
 import "sync"

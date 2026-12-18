@@ -11,6 +11,6 @@
 // fee_mutant*.go files). Covering a line is not testing it: each broken
 // copy must make TestFee fail.
 //
-// TODO (edit fee_test.go):
-//  1. TestFee runs every statement in fee.go and fails on every mutant.
+// Done when: (edit fee_test.go) TestFee covers every statement of Fee and
+// fails on each of the three broken copies.
 package untestedbranch

@@ -4,12 +4,10 @@
 // changed. Write stage 1 the way you would at work, without guessing what
 // comes next.
 //
-// TODO:
-//  1. Make Receipt print one line per item, "<qty> x <name>  <amount>",
-//     where amount is qty times the unit price, and a last line
-//     "Total  <amount>". Amounts are in euros with two decimals: 1250
-//     cents is "12.50".
-//  2. Follow the runner through stages 2 and 3.
+// Done when: Receipt prints one line per Item, "<qty> x <name>  <amount>"
+// with amount = qty times unit price, then a last line "Total  <amount>".
+// Amounts are euros with two decimals: 1250 cents is "12.50". Stages 2 and
+// 3 follow; the runner shows them when you get there.
 package stagedreceipt
 
 import (

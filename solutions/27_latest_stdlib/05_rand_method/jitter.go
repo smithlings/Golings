@@ -3,15 +3,14 @@
 // method that matches the top-level rand.N.
 //
 //	r := rand.New(rand.NewPCG(1, 2)) // seeded: same numbers every run
-//	d := r.N(500 * time.Millisecond) // a time.Duration in [0, 500ms)
+//	die := r.N(6) + 1                // an int from 1 to 6
 //
-// Before 1.27 only the top-level rand.N was generic, and code with its own
-// *Rand wrote time.Duration(r.Int64N(int64(max))). When a function takes a
-// *rand.Rand as a parameter, a test can pass in a seeded one. The top-level
-// functions cannot be seeded.
+// Before 1.27 only the top-level rand.N was generic. When a function takes
+// a *rand.Rand as a parameter, a test can pass in a seeded one. The
+// top-level functions cannot be seeded.
 //
-// TODO:
-//  1. Make Backoff use r instead of the top-level rand.N.
+// Done when: Backoff returns a duration in [base, 1.5*base), and two
+// *rand.Rand values seeded the same give the same Backoff sequence.
 package jitter
 
 import (

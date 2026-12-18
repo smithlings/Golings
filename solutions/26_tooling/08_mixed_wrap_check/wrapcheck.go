@@ -3,17 +3,13 @@
 // service, and review keeps finding fmt.Errorf calls in it that format an
 // error with %v or %s. A checker that finds them all needs types, not
 // names: a variable called err can be a string. go/types type-checks
-// parsed files and records the type of every expression in an Info:
-//
-//	tv := info.Types[expr] // tv.Type is the type, tv.Value a constant's value
-//	types.Implements(tv.Type, errorType)
+// parsed files and records the type of every expression in an Info.
 //
 // A checker reports patterns, not bugs: not every finding needs a change.
 //
-// TODO:
-//  1. Unwrapped reports exactly the unwrapped errors in testdata/corpus.
-//  2. ANSWER, next to this file, lists the findings that break behaviour in
-//     the corpus, one "file.go:line" per line.
+// Done when: Unwrapped reports exactly the unwrapped errors in
+// testdata/corpus, and ANSWER, next to this file, lists the findings that
+// change behaviour in the corpus, one "file.go:line" per line.
 package mixedwrapcheck
 
 import (

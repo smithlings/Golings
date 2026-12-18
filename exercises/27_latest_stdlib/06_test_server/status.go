@@ -6,7 +6,7 @@
 // and requests sent with that client reach it whatever host the URL names.
 //
 //	srv := httptest.NewTestServer(t, handler)
-//	resp, err := srv.Client().Get("http://status.example.com/healthz")
+//	client := srv.Client()
 //
 // That only works if the code under test sends requests through the client
 // it is given. Code that calls http.Get always uses http.DefaultClient, so

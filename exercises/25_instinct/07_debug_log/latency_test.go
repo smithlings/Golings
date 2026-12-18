@@ -52,7 +52,9 @@ skipped=2
 }
 
 // TestLog checks the shape of LOG.md: at least 3 "## " entries, each with
-// the four "### " sections, and text under every one of them.
+// the four "### " sections, and text under every one of them. It cannot
+// judge whether the reasoning is real; comparing with the reference log in
+// solutions/ is the only check on that.
 func TestLog(t *testing.T) {
 	src, err := os.ReadFile("LOG.md")
 	if err != nil {

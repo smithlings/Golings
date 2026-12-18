@@ -13,9 +13,9 @@
 // a fixed set of constants, a Go reader expects a switch, not a chain of
 // comparisons joined with && or ||.
 //
-// TODO:
-//  1. Make Status give every request in the test table its listed status,
-//     without throwing any result away.
+// Done when: Status gives every request in the test table its listed status,
+// router.go throws no result away with _, and method is not compared with a
+// chain of !=.
 package routerstatus
 
 import (

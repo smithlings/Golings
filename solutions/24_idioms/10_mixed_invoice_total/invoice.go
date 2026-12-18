@@ -13,9 +13,12 @@
 // Not everything unusual here is wrong. Judge each spot before you change
 // it, and leave alone what already reads well.
 //
-// TODO:
-//  1. Make the test pass: every order, catalog and discount code in it must
-//     get its listed result, and the idiom check must find nothing.
+// Done when: Build gives every order and discount code in the test table its
+// listed Total, or an error errors.Is matches to ErrEmptyOrder,
+// ErrBadQuantity, ErrUnknownSKU or ErrUnknownCode; the Catalog from
+// ReadCatalog gives the listed SKUs and Price and rejects each bad catalog
+// the same way; ExampleInvoice_Print prints its output; and the idiom check
+// finds nothing.
 package invoice
 
 import (

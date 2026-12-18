@@ -14,6 +14,6 @@ already passed in, together with the interface to test against.
 ## Test the type of each argument, then answer from the callers
 
 Look up each argument's type in info and ask whether it implements the error
-interface. For ANSWER, follow each finding to the code that receives the
+interface, with types.Implements. For ANSWER, follow each finding to the code that receives the
 error: only where some caller checks it with errors.Is or errors.As does the
 missing wrapping change what happens.

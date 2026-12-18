@@ -8,9 +8,7 @@
 //
 //	git clone exercises/26_tooling/07_find_regression/testdata/history.bundle /tmp/invoice
 //
-// TODO:
-//  1. Find the first commit after v1.0 where `go run . march.csv` stops
-//     printing "total 1190.04".
-//  2. Write its subject line, and nothing else, in a file named ANSWER next
-//     to this one.
+// Done when: a file named ANSWER next to this one holds the subject line,
+// and nothing else, of the first commit after v1.0 where `go run .
+// march.csv` stops printing "total 1190.04".
 package findregression

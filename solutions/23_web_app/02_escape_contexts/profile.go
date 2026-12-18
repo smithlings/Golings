@@ -10,10 +10,10 @@
 // the source. It cannot hold for anything a user typed, because the type
 // changes what the package does, not what the text contains.
 //
-// TODO:
-//  1. Run the exercise: a hostile profile runs script in the page.
-//  2. Every field of a profile renders as harmless text, whatever the user
-//     typed, and an ordinary profile looks the same as before.
+// Done when: Render shows every field of a Profile as harmless text,
+// whatever the user typed: a javascript: website becomes #ZgotmplZ, the bio
+// is not raw HTML and the name stays inside its title attribute. An ordinary
+// profile looks the same as before.
 package escapecontexts
 
 import (

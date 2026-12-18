@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -57,6 +58,9 @@ func main() {
 		t.Fatal(err)
 	}
 	bin := filepath.Join(t.TempDir(), "welcome")
+	if runtime.GOOS == "windows" {
+		bin += ".exe" // Windows will not run a program without it
+	}
 	build := exec.Command("go", "build", "-trimpath", "-o", bin, "./"+filepath.Base(probe))
 	if b, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("go build: %v\n%s", err, b)

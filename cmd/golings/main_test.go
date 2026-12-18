@@ -201,6 +201,13 @@ func TestWriteSnapshotLeavesNoPartial(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { os.Chmod(parent, 0o755) })
+	// Windows ignores directory permission bits, and root ignores them too.
+	probe := filepath.Join(parent, "probe")
+	if f, err := os.Create(probe); err == nil {
+		f.Close()
+		os.Remove(probe)
+		t.Skip("directory permissions are not enforced here")
+	}
 	if err := writeSnapshot(t.Context(), src, cur, 1); err == nil {
 		t.Fatal("writeSnapshot succeeded in a read-only directory")
 	}

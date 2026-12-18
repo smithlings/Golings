@@ -2,7 +2,7 @@
 // for it. Parsing a config file or opening a client are common examples.
 // Fifty request handlers start at once and each wants the settings. A
 // plain "if not loaded yet, load" check is a data race, and two handlers
-// can both see "not loaded" and both load. The sync package has a type for
+// can both see "not loaded" and both load. The sync package has helpers for
 // work that must run exactly once.
 //
 // Ask yourself: What should the other forty-nine handlers do while the first

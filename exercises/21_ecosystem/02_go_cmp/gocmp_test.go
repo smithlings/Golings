@@ -10,6 +10,7 @@ package gocmp
 // you disagree with it, is part of the lesson.
 
 import (
+	"go/ast"
 	"go/parser"
 	"go/token"
 	"strings"
@@ -65,15 +66,45 @@ func TestDiff(t *testing.T) {
 	}
 }
 
+// TestUsesGoCmp parses gocmp.go and wants Same to call cmp.Equal and Diff to
+// call cmp.Diff, so a blank import or a hand-written comparison does not pass.
 func TestUsesGoCmp(t *testing.T) {
-	f, err := parser.ParseFile(token.NewFileSet(), "gocmp.go", nil, parser.ImportsOnly)
+	f, err := parser.ParseFile(token.NewFileSet(), "gocmp.go", nil, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
+	name := ""
 	for _, imp := range f.Imports {
 		if imp.Path.Value == `"github.com/google/go-cmp/cmp"` {
-			return
+			name = "cmp"
+			if imp.Name != nil {
+				name = imp.Name.Name
+			}
 		}
 	}
-	t.Errorf("gocmp.go does not import github.com/google/go-cmp/cmp: this exercise is about letting go-cmp do the comparing")
+	if name == "" || name == "_" || name == "." {
+		t.Fatalf("gocmp.go does not import github.com/google/go-cmp/cmp by name: this exercise is about letting go-cmp do the comparing")
+	}
+	calls := map[string]map[string]bool{}
+	for _, decl := range f.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Body == nil {
+			continue
+		}
+		calls[fn.Name.Name] = map[string]bool{}
+		ast.Inspect(fn.Body, func(n ast.Node) bool {
+			if sel, ok := n.(*ast.SelectorExpr); ok {
+				if id, ok := sel.X.(*ast.Ident); ok && id.Name == name {
+					calls[fn.Name.Name][sel.Sel.Name] = true
+				}
+			}
+			return true
+		})
+	}
+	if !calls["Same"]["Equal"] {
+		t.Errorf("Same does not call cmp.Equal: this exercise is about letting go-cmp do the comparing")
+	}
+	if !calls["Diff"]["Diff"] {
+		t.Errorf("Diff does not call cmp.Diff: it should report with go-cmp, not format the values itself")
+	}
 }

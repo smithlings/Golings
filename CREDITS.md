@@ -164,6 +164,14 @@ The exercises import these modules. Each is under its own licence, listed here.
 The tools listed in `exercises/21_ecosystem/README.md` are mentioned, not
 used.
 
+Go modules that only come in through these (such as `github.com/google/uuid`
+and `github.com/spf13/pflag`) are listed in `go.mod` as indirect
+dependencies and are not imported by any exercise.
+
+Tools for working on the repo itself, not needed to do the exercises:
+[lefthook](https://github.com/evilmartians/lefthook) (git hooks, optional)
+and [git-cliff](https://git-cliff.org) (changelog, used by `release.sh`).
+
 ## Further reading
 
 From the book's list of resources, the ones that are still maintained:

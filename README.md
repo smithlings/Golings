@@ -39,7 +39,8 @@ program of your own, golings has done its job.
 - Go 1.27 or later. With an older `go` on your PATH and the default
   `GOTOOLCHAIN=auto`, the go command downloads 1.27 for you.
 - A C compiler, because the runner uses `go test -race`, and the race
-  detector needs cgo.
+  detector needs cgo. On Windows that means a MinGW-w64 gcc on PATH
+  (for example from MSYS2 or the winget package of the same name).
 - Network access once, to download the modules in `go.mod`.
 
 ## Usage
@@ -151,7 +152,10 @@ files, and offline it does nothing. To push anyway, use
 - 14_testing/04_temp_dir leaves a `report-test*` directory in your temp
   directory every time it runs unsolved. That is the bug it teaches. Delete
   them once you have solved it.
-- Untested on Windows. CI runs Linux and macOS.
+- Windows is in CI (Linux, macOS and Windows) but no learner has used it
+  there yet. Expect rough edges, and use Git Bash or WSL if the runner
+  misbehaves in PowerShell. The git hooks in lefthook.yml are POSIX shell,
+  so they need Git for Windows or WSL.
 - 26_tooling/07_find_regression needs git. 26_tooling/01_lost_hits fails
   `go vet` as shipped, on purpose.
 - 24_idioms/08_search_std_must needs the Go source in `$(go env GOROOT)/src`,

@@ -36,22 +36,19 @@ func Parse(s string) (Money, error) {
 	if !ok || !ok2 || len(frac) != 2 || len(cur) != 3 {
 		return Money{}, fmt.Errorf("parse %q: %w", s, errFormat)
 	}
-	neg := strings.HasPrefix(whole, "-")
-	n, err := strconv.ParseInt(strings.TrimPrefix(whole, "-")+frac, 10, 64)
+	n, err := strconv.ParseInt(whole+frac, 10, 64)
 	if err != nil {
 		return Money{}, fmt.Errorf("parse %q: %w", s, err)
-	}
-	if neg {
-		n = -n
 	}
 	return Money{Cents: n, Currency: cur}, nil
 }
 
 // String formats m as "EUR 12.50" or "EUR -0.05".
 func (m Money) String() string {
-	sign, c := "", m.Cents
-	if c < 0 {
-		sign, c = "-", -c
+	// Unsigned magnitude: -c overflows for the smallest int64.
+	sign, c := "", uint64(m.Cents)
+	if m.Cents < 0 {
+		sign, c = "-", -uint64(m.Cents)
 	}
 	return fmt.Sprintf("%s %s%d.%02d", m.Currency, sign, c/100, c%100)
 }

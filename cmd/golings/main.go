@@ -39,6 +39,7 @@ const usage = `usage: go run ./cmd/golings <command>
   verify done           check that each "Done when:" line names what its tests use
   verify hints          check that every exercise has 2 to 4 hints
   verify compare        check the two designs and their changes in every compare/
+  verify headers        check that solution headers match the exercise headers
   run <name>            check one exercise, e.g. run 03_loops/02_range_int
   hint <name>           show the next hint for an exercise
 `
@@ -71,6 +72,8 @@ func main() {
 			err = verifyHints()
 		case os.Args[2] == "compare":
 			err = verifyCompare(ctx)
+		case os.Args[2] == "headers":
+			err = verifyHeaders()
 		default:
 			fmt.Fprint(os.Stderr, usage)
 			os.Exit(2)

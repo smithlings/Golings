@@ -7,6 +7,9 @@ pre-commit:
     vet:
       glob: "{cmd,solutions}/**/*.go"
       run: go vet ./cmd/... ./solutions/...
+    headers:
+      glob: "{exercises,solutions}/**/*.go"
+      run: go run ./cmd/golings verify headers > /dev/null
 
 commit-msg:
   commands:

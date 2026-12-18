@@ -38,3 +38,5 @@ jobs:
         run: go run ./cmd/golings verify compare
       - name: every exercise has hints
         run: go run ./cmd/golings verify hints
+      - name: solution headers match the exercises
+        run: go run ./cmd/golings verify headers

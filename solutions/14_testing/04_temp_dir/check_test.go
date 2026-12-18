@@ -11,7 +11,8 @@ import (
 func TestCheckNothingLeftBehind(t *testing.T) {
 	tmp := t.TempDir()
 	cmd := exec.CommandContext(t.Context(), "go", "test", "-count=1", "-run", "^TestWrite$", ".")
-	cmd.Env = append(os.Environ(), "TMPDIR="+tmp, "GOTMPDIR="+t.TempDir())
+	// TMPDIR is read on Unix; Windows reads TMP and TEMP.
+	cmd.Env = append(os.Environ(), "TMPDIR="+tmp, "TMP="+tmp, "TEMP="+tmp, "GOTMPDIR="+t.TempDir())
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("TestWrite failed:\n%s", out)
 	}

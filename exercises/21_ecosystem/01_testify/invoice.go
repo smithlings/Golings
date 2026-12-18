@@ -14,8 +14,8 @@
 // check before using the value. Use assert for independent checks. Pass the
 // expected value first and the actual value second, or the failure message
 // labels them the wrong way round. assert.Equal compares types too, so
-// int(4200) and int64(4200) are not equal. Check wrapped errors with
-// assert.ErrorIs.
+// int(4200) and int64(4200) are not equal. A wrapped error is not equal
+// to the error inside it.
 //
 // The standard testing package is enough for most tests, and t.Errorf with
 // a clear message reads as well. testify makes sense when your team already

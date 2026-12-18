@@ -3,16 +3,17 @@
 // you. Every value is a string: convert with strconv and answer 400 Bad
 // Request when the conversion fails.
 //
-//	page := 1
-//	if raw := r.URL.Query().Get("page"); raw != "" { ... strconv.Atoi(raw) ... }
+//	sort := r.URL.Query().Get("sort") // "" when absent
 //
 // http.Error writes the response but does not end your function. Without a
 // `return` after it, the handler carries on and writes more.
 //
-// TODO, for GET /search?q=term&limit=n:
-//  1. Answer 400 when q is missing.
-//  2. Read limit, defaulting to 10. Answer 400 when it is not a positive
-//     whole number.
+// Ask yourself: What should a missing limit mean, and what does the client
+// receive after an http.Error call if the function carries on?
+//
+// Done when: Search, for GET /search?q=term&limit=n, describes the search
+// with limit defaulting to 10, and answers 400 with nothing else in the body
+// when q is missing or limit is not a positive whole number.
 package search
 
 import (

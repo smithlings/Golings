@@ -6,10 +6,13 @@
 // type assertion. Interfaces belong to the code that uses them, so the
 // caller, not the library, decides which small one it needs.
 //
-// TODO:
-//  1. Load can read prices from a string, an HTTP body or a file.
-//  2. Callers of Load can use every method of the list it builds.
-//  3. The package exports no interface that only it implements.
+// Ask yourself: Which parameter type would force a caller to pass one exact
+// concrete type?
+//
+// Done when: Load reads prices from a string, an HTTP body or a file and
+// rejects a line without a comma, callers of Load can use every method of
+// the PriceList it builds, such as Len and Price, and prices.go exports no
+// interface.
 package acceptinterfaces
 
 import (

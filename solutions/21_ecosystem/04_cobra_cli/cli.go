@@ -3,27 +3,21 @@
 // *cobra.Command. You attach children with AddCommand, and each flag belongs
 // to one command.
 //
-//	deploy := &cobra.Command{
-//		Use:  "deploy ENV",
-//		Args: cobra.ExactArgs(1), // cobra rejects the wrong count before RunE
-//		RunE: func(cmd *cobra.Command, args []string) error {
-//			fmt.Fprintf(cmd.OutOrStdout(), "deploying to %s\n", args[0])
-//			return nil
-//		},
+//	version := &cobra.Command{
+//		Use:  "version",
+//		RunE: func(cmd *cobra.Command, args []string) error { ... },
 //	}
-//	deploy.Flags().BoolVar(&dryRun, "dry-run", false, "print the plan only")
-//	root.AddCommand(deploy)
 //
 // Build commands in a constructor function instead of package variables,
-// and write to cmd.OutOrStdout(). A test can then build a fresh tree, call
-// SetArgs and SetOut, and run Execute. For a single command with a few
+// and write to the command's own output writer. A test can then build a
+// fresh tree, call SetArgs and SetOut, and run Execute. For a single command with a few
 // flags, the standard flag package is enough.
 //
-// TODO:
-//  1. Attach greet to the root command.
-//  2. Make greet require exactly one argument, so a missing name is an
-//     error instead of a panic.
-//  3. Write the greeting to the command's output, not straight to stdout.
+// Ask yourself: Who checks the argument count, cobra or your RunE?
+//
+// Done when: on the tree from NewRootCmd, `greet ada` writes "Hello, ada!"
+// to the output set with SetOut, --shout writes it in capitals, and greet
+// with no name returns an error.
 package cli
 
 import (

@@ -18,8 +18,9 @@
 //
 // Ask yourself: When does a bad DSN show up, if sql.Open does not connect?
 //
-// Done when: Open returns an in-memory SQLite database that has answered a
-// ping (closed again if the ping fails), and SELECT 6 * 7 on it gives 42.
+// Done when: Open returns a SQLite database for dsn that has answered a ping,
+// so SELECT 6 * 7 on ":memory:" gives 42. For a dsn that cannot be opened,
+// Open returns the error and a nil database, and leaves nothing running.
 package opendriver
 
 import (
@@ -27,9 +28,9 @@ import (
 	"database/sql"
 )
 
-// Open opens an in-memory SQLite database and checks that it answers.
-func Open(ctx context.Context) (*sql.DB, error) {
-	db, err := sql.Open("sqlite", ":memory:")
+// Open opens the SQLite database at dsn and checks that it answers.
+func Open(ctx context.Context, dsn string) (*sql.DB, error) {
+	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
 	}

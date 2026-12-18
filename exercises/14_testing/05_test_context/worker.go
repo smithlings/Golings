@@ -1,9 +1,10 @@
 // I AM NOT DONE
 
-// Code that takes a context.Context needs one in its tests. Since Go 1.24,
-// t.Context() returns a context that is cancelled just before the test's
-// Cleanup functions run. Anything you start with it is told to stop when
-// the test ends, and a Cleanup can wait until it has stopped.
+// Code that takes a context.Context needs one in its tests. Since Go 1.24
+// the testing package can hand a test a context that is cancelled just
+// before the test's Cleanup functions run. Anything you start with it is
+// told to stop when the test ends, and a Cleanup can wait until it has
+// stopped.
 //
 // context.Background() is never cancelled, so a goroutine started with it
 // outlives the test and keeps running into the next one.

@@ -8,8 +8,8 @@ is never used. Look for where a goroutine could be made to wait.
 ## A buffered channel counts slots
 
 A send takes a slot and blocks when the buffer is full. A receive frees
-one. A channel of empty structs with capacity limit lets limit goroutines
-in at once.
+one. A channel of empty structs (struct{} takes no memory) with capacity
+limit works as a semaphore: it lets limit goroutines in at once.
 
 ## Acquire inside the goroutine, release with defer
 

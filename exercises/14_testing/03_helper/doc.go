@@ -1,12 +1,9 @@
 // I AM NOT DONE
 
 // A test helper is a function your tests call to check something, so one
-// assertion serves many cases. Calling t.Helper() first marks it as a
-// helper, and its failures are then reported at the line that called it:
-//
-//	func assertStatus(t *testing.T, got, want int) {
-//		t.Helper() // then compare and call t.Errorf as usual
-//	}
+// assertion serves many cases. The testing package lets a helper say so,
+// and failures are then reported at the line that called the helper, not
+// at the line inside it.
 //
 // check_test.go reruns your tests against a broken ParseCelsius
 // (temperature_mutant.go) and checks where the failures are reported.

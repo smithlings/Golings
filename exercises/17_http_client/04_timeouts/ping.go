@@ -4,10 +4,10 @@
 // that accepts the connection and never answers hangs your program forever.
 // Limit every request in two places:
 //
-//   - a Timeout on the *http.Client, the limit for every request it makes
+//   - on the client, as a limit for every request it makes
 //
-//   - a context on the request, so the caller can cancel this one call or
-//     give it a deadline. A request built without one carries
+//   - on the request, through a context, so the caller can cancel this one
+//     call or give it a deadline. A request built without one carries
 //     context.Background, which never ends.
 //
 // Ask yourself: What happens if the server accepts the connection and never

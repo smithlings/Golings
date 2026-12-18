@@ -4,17 +4,10 @@
 // if the test waits for real. testing/synctest (Go 1.25) runs a test in a
 // bubble with a fake clock. Inside it, time.Sleep, timers and time.Now
 // advance instantly whenever every goroutine in the bubble is blocked, so
-// a test of a one-hour timeout takes microseconds:
+// a test of a one-hour timeout takes microseconds.
 //
-//	func TestRetryBackoff(t *testing.T) {
-//		synctest.Test(t, func(t *testing.T) {
-//			start := time.Now()
-//			Retry(flakyCall)               // sleeps 1s, 2s, 4s between tries
-//			if time.Since(start) != 7*time.Second { ... }
-//		})
-//	}
-//
-// Use the t passed into the function, not the outer one.
+// Code inside the bubble must use the testing.T that the bubble gives it,
+// not the outer one.
 //
 // check_test.go runs TestExpiry with a 1 second timeout.
 //

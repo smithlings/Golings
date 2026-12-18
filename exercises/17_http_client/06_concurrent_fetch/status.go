@@ -6,8 +6,7 @@
 //
 // Goroutines that write to different slots of a slice made up front touch
 // different memory, so they need no lock and the results keep their
-// order. sync.WaitGroup.Go starts a goroutine and tracks it, and Wait
-// blocks until all of them have returned.
+// order. Chapter 12 showed how to wait until all of them have returned.
 //
 // Ask yourself: How long does the batch take if one call is much slower than
 // the rest?

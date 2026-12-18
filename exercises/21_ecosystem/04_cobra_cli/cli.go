@@ -10,9 +10,6 @@
 //		RunE: func(cmd *cobra.Command, args []string) error { ... },
 //	}
 //
-// A command's Args field takes a validator that cobra runs before RunE;
-// the package ships validators for common argument counts.
-//
 // Build commands in a constructor function instead of package variables,
 // and write to the command's own output writer. A test can then build a
 // fresh tree, call SetArgs and SetOut, and run Execute. For a single command with a few

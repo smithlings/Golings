@@ -5,19 +5,8 @@
 // can crash the program. `go test -race`, which golings uses, detects races
 // and fails the test.
 //
-// sync.Mutex lets one goroutine at a time into a critical section. Put the
-// mutex next to the data it guards, and lock for reads as well as writes:
-//
-//	type Journal struct {
-//		mu      sync.Mutex
-//		entries []string
-//	}
-//
-//	func (j *Journal) Last() string {
-//		j.mu.Lock()
-//		defer j.mu.Unlock()
-//		return j.entries[len(j.entries)-1]
-//	}
+// A mutex lets one goroutine at a time into a critical section. It only
+// protects data that every reader and every writer goes through it for.
 //
 // Ask yourself: Which reads would race if they skipped the lock, and why is the
 // lock next to the data?

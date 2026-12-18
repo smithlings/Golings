@@ -1,21 +1,16 @@
 // Some work should happen once, on first use, however many goroutines ask
 // for it. Parsing a config file or opening a client are common examples.
+// Fifty request handlers start at once and each wants the settings. A
+// plain "if not loaded yet, load" check is a data race, and two handlers
+// can both see "not loaded" and both load. The sync package has a type for
+// work that must run exactly once.
 //
-// sync.OnceValue wraps a function so the first call runs it and every later
-// call (concurrent or not) gets the same result without running it again:
+// Ask yourself: What should the other forty-nine handlers do while the first
+// one is still loading, and what should they get back?
 //
-//	var loadTemplates = sync.OnceValue(func() *template.Template {
-//		return template.Must(template.ParseFS(files, "*.html"))
-//	})
-//
-//	t := loadTemplates() // parsed on the first call only
-//
-// sync.OnceValues does the same for a function returning (T, error), and
-// sync.Once is the older form for a function with no result.
-//
-// TODO:
-//  1. Make Config load the settings exactly once, even when many request
-//     handlers call it at the same time. One line is enough.
+// Done when: Config returns the settings to every caller, and the settings are
+// loaded only once, even when many request handlers call Config at the same
+// time.
 package once
 
 import "sync"

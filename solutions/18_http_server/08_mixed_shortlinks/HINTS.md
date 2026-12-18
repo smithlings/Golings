@@ -8,7 +8,8 @@ and the JSON output are done.
 Decode the body into a struct with the url field and parse it with
 url.ParseRequestURI. Check the scheme is http or https and the host is not
 empty, and answer 400 with a JSON error body otherwise. Only then lock, make
-the code from nextID, increment it and store the link.
+the code from nextID (strconv.FormatInt with base 36), increment it and
+store the link.
 
 ## Header order, and redirect
 Set Location before writeJSON sends the 201. For redirect, read the code with

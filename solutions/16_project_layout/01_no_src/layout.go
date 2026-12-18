@@ -4,13 +4,15 @@
 // root, and every directory below it is a package whose import path is the
 // module path plus the directory.
 //
-//	go.mod             module github.com/acme/todo
-//	main.go            package main: `go run .` and `go install` work
-//	todo/todo.go       import "github.com/acme/todo/todo"
+// So with `module example.org/wiki` in go.mod, a render directory next to
+// it is the package example.org/wiki/render, and a main.go beside go.mod
+// is what `go run .` and `go install` build. A directory in between,
+// such as src/, becomes part of every import path below it.
 //
 // See https://go.dev/doc/modules/layout and this chapter's README.
 //
-// TODO, inside testdata/project:
-//  1. Move src/main.go to the project root and src/todo/ to todo/.
-//  2. Fix the import path in main.go, then delete the empty src/.
+// Ask yourself: What does go run . need to find, and where does it look?
+//
+// Done when: testdata/project has no src/, its main package is at the project
+// root, go vet ./... is clean, and go run . prints the two todos.
 package nosrc

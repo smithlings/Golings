@@ -6,10 +6,11 @@
 //	var email string
 //	err := db.QueryRowContext(ctx, "SELECT email FROM users WHERE id = ?", id).Scan(&email)
 //
-// When no row matches, Scan returns sql.ErrNoRows. The database did not
-// fail. It answered "no such course", and callers want to tell that apart
-// from a broken connection. A package usually reports it as its own
-// sentinel error, so callers need not know which database sits behind it.
+// When no row matches, Scan reports it as an error, not as an empty
+// result. The database did not fail. It answered "no such course", and
+// callers want to tell that apart from a broken connection. A package
+// usually reports it as its own sentinel error, so callers need not know
+// which database sits behind it.
 //
 // Ask yourself: How does the caller tell a missing row from a broken
 // connection?

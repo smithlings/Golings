@@ -1,11 +1,8 @@
 // I AM NOT DONE
 
 // time.Duration is an int64 count of nanoseconds with a unit attached.
-// Make one by multiplying a unit constant, and let time.ParseDuration read
-// config text like "1m30s" or "250ms":
-//
-//	timeout := 3 * time.Second
-//	d, err := time.ParseDuration("1h15m")
+// Make one by multiplying a unit constant, as in 3 * time.Second. Config
+// text like "1m30s" or "250ms" is read by a parser in the time package.
 //
 // Ask yourself: What does a bare number mean, and why is that a bug for a
 // timeout?

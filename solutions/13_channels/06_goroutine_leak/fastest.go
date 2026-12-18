@@ -2,14 +2,15 @@
 // never frees it or anything it references. In a server, each request
 // leaks a few more until the process runs out of memory.
 //
-// A send on an unbuffered channel blocks until someone receives. A send on
-// a buffered channel blocks only when the buffer is full, so a buffer with
-// room for every sender means no send blocks:
+// A send blocks until the channel can take the value: for an unbuffered
+// channel that means a receiver is waiting (01_unbuffered and
+// 04_semaphore in this chapter cover both kinds).
 //
-//	results := make(chan T, len(workers))
+// Ask yourself: Which goroutine is still running after Fastest returns, and
+// what is it waiting for?
 //
-// TODO:
-//  1. Fix Fastest so every goroutine it starts can finish.
+// Done when: Fastest returns the quickest mirror's reply, and no goroutine it
+// started is still blocked after it returns.
 package goroutineleak
 
 // Fastest asks every mirror for the file and returns the first reply.

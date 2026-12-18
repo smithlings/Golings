@@ -7,8 +7,8 @@ come out too low without -race, because ++ is a read followed by a write.
 
 ## Atomic types do the update in one step
 
-The sync/atomic package has integer types whose methods are safe to call
-from many goroutines. Their zero value is ready, and every access goes
+The sync/atomic package has integer types (atomic.Int64, atomic.Int32)
+whose methods are safe to call from many goroutines. Their zero value is ready, and every access goes
 through a method.
 
 ## Change the fields, then the three users

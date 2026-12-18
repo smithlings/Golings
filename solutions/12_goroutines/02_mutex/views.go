@@ -3,23 +3,15 @@
 // can crash the program. `go test -race`, which golings uses, detects races
 // and fails the test.
 //
-// sync.Mutex lets one goroutine at a time into a critical section. Put the
-// mutex next to the data it guards, and lock for reads as well as writes:
+// A mutex lets one goroutine at a time into a critical section. It only
+// protects data that every reader and every writer goes through it for.
 //
-//	type Inventory struct {
-//		mu    sync.Mutex
-//		stock map[string]int
-//	}
+// Ask yourself: Which reads would race if they skipped the lock, and why is the
+// lock next to the data?
 //
-//	func (i *Inventory) Take(sku string) {
-//		i.mu.Lock()
-//		defer i.mu.Unlock()
-//		i.stock[sku]--
-//	}
-//
-// TODO:
-//  1. Run the exercise and read the race report.
-//  2. Add a sync.Mutex to Views and lock it in both Hit and Count.
+// Done when: Views from NewViews counts every Hit, even when many goroutines
+// call Hit at once, Count reports each path's exact total, and go test -race
+// reports no race.
 package mutex
 
 import "sync"

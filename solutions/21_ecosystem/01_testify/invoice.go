@@ -12,17 +12,19 @@
 // check before using the value. Use assert for independent checks. Pass the
 // expected value first and the actual value second, or the failure message
 // labels them the wrong way round. assert.Equal compares types too, so
-// int(4200) and int64(4200) are not equal. Check wrapped errors with
-// assert.ErrorIs.
+// int(4200) and int64(4200) are not equal. A wrapped error is not equal
+// to the error inside it.
 //
 // The standard testing package is enough for most tests, and t.Errorf with
 // a clear message reads as well. testify makes sense when your team already
 // uses it.
 //
-// TODO (in invoice_test.go):
-//  1. Use require for the error check that guards the value.
-//  2. Put expected before actual, and give the expected total the right type.
-//  3. Check the wrapped error with ErrorIs.
+// Ask yourself: Which failure should stop the test, and which should let it
+// keep checking?
+//
+// Done when: invoice_test.go passes against this code, still checks
+// everything it checks now about ParseLine, Total and ErrBadLine, and
+// reports a failure as a clear message, not a panic.
 package testify
 
 import (

@@ -10,6 +10,6 @@ blocks until a token is free, or returns an error if the context ends or its
 deadline cannot be met.
 
 ## Build the limiter, wait before each send
-In NewNotifier create the limiter from perSecond and burst. In Notify call
+In NewNotifier create the limiter from perSecond (rate.Every turns an interval into a rate) and burst. In Notify call
 the limiter's Wait with ctx before each send, and return its error, wrapped
 with some context, without sending that message.

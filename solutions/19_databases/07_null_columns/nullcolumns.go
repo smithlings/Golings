@@ -1,17 +1,17 @@
 // SQL NULL means "no value", and a Go string cannot hold "no value".
-// Scan nullable columns into a type that can say "absent":
-//
-//	var nickname sql.NullString      // .Valid is false for NULL, .String holds the value
-//	var nickname sql.Null[string]    // the generic form (Go 1.22): .Valid and .V
-//	var nickname *string             // nil for NULL
+// Scanning a NULL into one fails. Scan needs a target that can say
+// "absent": database/sql has wrapper types for that, and a pointer does it
+// too, since Scan leaves it nil for NULL.
 //
 // Pick the representation your API wants and convert once, at the edge.
 // Here, the Course struct uses a pointer so callers can tell "no
 // description" from an empty one.
 //
-// TODO:
-//  1. Scan description into a type that accepts NULL and fill
-//     Course.Description: nil for NULL, a pointer to the text otherwise.
+// Ask yourself: How does a pointer differ from a plain string for a missing
+// value?
+//
+// Done when: GetCourse returns a nil Description for a NULL description, and
+// a pointer to the text for a stored one, even when the text is empty.
 package nullcolumns
 
 import (

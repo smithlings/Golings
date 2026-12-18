@@ -5,8 +5,8 @@
 // exits the process on a bad flag. That works in a tiny main, but it gets
 // in the way as soon as you want to test the parsing or add subcommands.
 //
-// A *flag.FlagSet from flag.NewFlagSet has the same methods as the package
-// (Int, Bool, Parse, Args) but parses whatever slice you hand it. Its error
+// The package can also make a flag set of your own, with the same methods
+// as the package, which parses whatever slice you hand it. Its error
 // handling mode decides between returning an error and calling os.Exit.
 // There are flag types beyond numbers and strings, such as durations
 // written as "30s".

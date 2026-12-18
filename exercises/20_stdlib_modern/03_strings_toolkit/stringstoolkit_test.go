@@ -20,6 +20,8 @@ func TestParseHeader(t *testing.T) {
 		{"Content-Type: application/json", "Content-Type", "application/json", true},
 		{"Location: https://go.dev/doc", "Location", "https://go.dev/doc", true},
 		{"Host:example.com", "Host", "example.com", true},
+		{"  Accept :   text/html \t", "Accept", "text/html", true},
+		{"X-Empty:", "X-Empty", "", true},
 		{"not a header", "", "", false},
 	}
 	for _, c := range cases {

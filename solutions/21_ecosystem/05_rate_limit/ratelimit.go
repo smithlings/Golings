@@ -1,22 +1,23 @@
 // golang.org/x/time/rate is a token-bucket rate limiter. The bucket holds
 // up to `burst` tokens and refills at `r` tokens per second. Every action
-// takes one. Wait blocks until a token is free or the context ends, which
-// is how you stay under a partner API's "10 requests per second".
+// takes one. That is how you stay under a partner API's "10 requests per
+// second".
 //
-//	limiter := rate.NewLimiter(rate.Every(200*time.Millisecond), 1) // 5 per second, no bursts
-//	if err := limiter.Wait(ctx); err != nil { return err }            // ctx cancelled or deadline too close
+//	if !limiter.Allow() { // non-blocking: take a token or say no
+//		http.Error(w, "slow down", http.StatusTooManyRequests)
+//	}
 //
-// Allow() is the non-blocking form, for servers that reject a request
-// instead of waiting. For a single goroutine working at a fixed pace, a
-// time.Ticker from the standard library is enough. Use the limiter when you
-// need bursts, one limit shared by several goroutines, or Wait's context
-// handling.
+// A rate.Limit is events per second. For a single goroutine working at a
+// fixed pace, a time.Ticker from the standard library is enough. Use the
+// limiter when you need bursts, one limit shared by several goroutines, or
+// a wait that gives up when the context ends.
 //
-// TODO:
-//  1. Make NewNotifier build a limiter allowing perSecond sends with the
-//     given burst.
-//  2. Make Notify wait for the limiter before every send, and return the
-//     wait error (wrapped) if the context ends first.
+// Ask yourself: When would a ticker be enough, and when do you need the
+// limiter?
+//
+// Done when: a Notifier from NewNotifier sends at most perSecond messages a
+// second after the first burst, and Notify returns an error, without
+// sending more, once ctx's deadline cannot be met.
 package ratelimit
 
 import (

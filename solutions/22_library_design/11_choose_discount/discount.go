@@ -5,10 +5,11 @@
 // Two discounts together can take off more than the cart is worth. The
 // customer must never be paid to check out.
 //
-// TODO:
-//  1. Cart.Total never returns less than 0, however many discounts a cart
-//     holds.
-//  2. Every other total stays as it is.
+// Ask yourself: Where is the one place that sees every discount at once?
+//
+// Done when: Cart.Total never returns less than 0, however many Discount
+// values from Percent, Fixed and BuyGet a cart holds, and every other total
+// stays as it is.
 package discount
 
 // Discount takes cents off a cart.

@@ -4,18 +4,19 @@
 //	var email string
 //	err := db.QueryRowContext(ctx, "SELECT email FROM users WHERE id = ?", id).Scan(&email)
 //
-// When no row matches, Scan returns sql.ErrNoRows. The database did not
-// fail. It answered "no such course", and callers want to tell that apart
-// from a broken connection. Translate it into your own sentinel error,
-// wrapped with %w, and test for it with errors.Is:
+// When no row matches, Scan reports it as an error, not as an empty
+// result. The database did not fail. It answered "no such course", and
+// callers want to tell that apart from a broken connection. A package
+// usually reports it as its own sentinel error, so callers need not know
+// which database sits behind it.
 //
-//	if errors.Is(err, sql.ErrNoRows) { return fmt.Errorf("user %d: %w", id, ErrNoUser) }
+// Ask yourself: How does the caller tell a missing row from a broken
+// connection?
 //
-// TODO:
-//  1. In CourseTitle, when Scan returns sql.ErrNoRows, return an error that
-//     wraps ErrCourseNotFound and mentions the id.
-//  2. Wrap any other error with context too, but keep it as it is
-//     (errors.Is must still find it).
+// Done when: CourseTitle returns the title for an existing id; for a missing
+// id an error that errors.Is matches to ErrCourseNotFound and that mentions
+// the id; and for any other failure an error that still matches its cause
+// and is not ErrCourseNotFound.
 package queryrow
 
 import (

@@ -5,19 +5,15 @@
 //
 // That is path traversal. Checking for ".." by hand misses symlinks and
 // absolute paths. os.Root (Go 1.24) keeps every operation inside its
-// directory and returns an error for any path that would leave it.
+// directory and returns an error for any path that would leave it. A Root
+// is opened on a directory, must be closed, and has the usual file methods:
+// Open, ReadFile, WriteFile, Create, Mkdir, Remove and Stat.
 //
-//	root, err := os.OpenRoot("/srv/uploads")
-//	if err != nil { return err }
-//	defer root.Close()
-//	f, err := root.Open(name) // fails if name leaves /srv/uploads
+// Ask yourself: Which path would Join let escape, and which would os.Root
+// refuse?
 //
-// Root also has ReadFile, WriteFile, Create, Mkdir, Remove and Stat.
-//
-// TODO:
-//  1. Run the exercise: "../secret.txt" reads a file outside the uploads
-//     directory.
-//  2. Read the file through an os.Root opened on dir.
+// Done when: ReadUpload reads files inside dir and returns an error for any
+// name that leads outside it, whether by ".." or an absolute path.
 package osroot
 
 import "os"

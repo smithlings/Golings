@@ -4,11 +4,10 @@
 // append reads and writes the slice header, so concurrent appends race,
 // lose values, and come back in whatever order the goroutines finished.
 //
-// When you know how many results there will be, you need no lock.
-// Different elements of a slice are different variables, so goroutines
-// that never write the same element do not race with each other.
+// Think about which parts of a slice two goroutines would both touch, and
+// whether they have to.
 //
-// Ask yourself: Why does writing scores[i] need no lock when append does?
+// Ask yourself: What does append read and write that every goroutine shares?
 //
 // Done when: Sizes still fetches the sizes concurrently, without a race, and
 // sizes[i] is the size of files[i].

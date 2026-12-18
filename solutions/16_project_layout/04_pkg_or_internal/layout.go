@@ -12,7 +12,9 @@
 // testdata/project is a billing service. Somebody put its packages under
 // pkg/, and another team now imports pkg/invoices and breaks on every change.
 //
-// TODO, inside testdata/project:
-//  1. Move pkg/config and pkg/invoices under internal/.
-//  2. Fix the imports in cmd/billing-api/main.go and delete pkg/.
+// Ask yourself: Who breaks when this billing code moves under a different path?
+//
+// Done when: testdata/project has no pkg/, no other module can import its
+// invoices package, go vet ./... is clean, and go run ./cmd/billing-api prints
+// the same line as before.
 package pkgorinternal

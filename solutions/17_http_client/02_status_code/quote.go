@@ -1,14 +1,12 @@
 // client.Get returns an error only when no response arrived at all: a DNS
 // failure, a refused connection or a timeout. Whether the server was happy
-// with the request is in resp.StatusCode, and checking it is your job:
+// with the request is in the response itself, as a number and as text such
+// as "503 Service Unavailable".
 //
-//	if resp.StatusCode != http.StatusOK {
-//		return fmt.Errorf("get %s: %s", url, resp.Status) // "503 Service Unavailable"
-//	}
+// Ask yourself: Why does client.Get return no error for a 503 response?
 //
-// TODO:
-//  1. Make Quote return an error, mentioning the status, when the server
-//     does not answer 200 OK. Never hand an error page back as a quote.
+// Done when: Quote returns an error that mentions the status for any answer
+// other than 200 OK, and no quote.
 package quote
 
 import (

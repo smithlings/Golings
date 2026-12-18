@@ -12,7 +12,10 @@
 // importing example.com/shop/pricing, and the discount codes inside are
 // not something the shop wants to support.
 //
-// TODO:
-//  1. Move testdata/shop/pricing/ to testdata/shop/internal/pricing/.
-//  2. Fix the import in testdata/shop/cmd/shop/main.go.
+// Ask yourself: Who may import pricing, and who is outside the boundary?
+//
+// Done when: testdata/shop has no pricing/ at its root, go run ./cmd/shop
+// still prints 3600, and a build in another module that imports
+// example.com/shop/internal/pricing is refused with "use of internal package
+// not allowed".
 package internal

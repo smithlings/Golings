@@ -1,19 +1,17 @@
 // The strings package covers most text chores. Check it before you write
 // index arithmetic or a regexp.
 //
-//	strings.Fields("  go   vet  ./... ")     // ["go" "vet" "./..."]: splits on any run of spaces
-//	strings.Split("a  b", " ")               // ["a" "" "b"]: one cut per separator
-//	k, v, ok := strings.Cut("Accept: */*", ":") // split once, and say if found
+//	strings.Fields(" go \t vet\n")  // ["go" "vet"]: any run of white space
+//	strings.Split("a,,b", ",")      // ["a" "" "b"]: one cut per separator
+//	b, a, ok := strings.Cut("v1.2.3", ".") // "v1", "2.3", true: first match
 //	for line := range strings.Lines(text) {} // Go 1.24: each line, newline kept
 //
-// Use Split for real separators, such as commas or path slashes, and Fields
-// for words separated by whitespace. Cut replaces strings.Index followed by
-// slicing, which is where off-by-one bugs tend to appear.
+// Ask yourself: What does Split do with two spaces in a row, or with the
+// colon inside a URL?
 //
-// TODO:
-//  1. Fix Words so runs of spaces and tabs do not produce empty words.
-//  2. Rewrite ParseHeader with strings.Cut and strings.TrimSpace: the value
-//     may itself contain ':' (a URL), and a line without ':' is not a header.
+// Done when: Words splits on any run of spaces and tabs with no empty words,
+// and ParseHeader returns the trimmed name and value, keeps any ':' in the
+// value (a URL), and reports ok false for a line without ':'.
 package stringstoolkit
 
 import "strings"

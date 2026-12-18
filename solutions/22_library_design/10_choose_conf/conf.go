@@ -4,9 +4,15 @@
 // errors.Is, and a message that names the line lets a person find the
 // mistake.
 //
-// TODO:
-//  1. Parse skips blank lines and lines that start with "#".
-//  2. Keys and values are trimmed, and an error names its line.
+// Today the tool treats every line as a setting, so a blank line or a
+// comment is reported as a syntax error.
+//
+// Ask yourself: Which lines of a settings file should Parse skip, and which
+// should it reject?
+//
+// Done when: Parse skips blank lines and lines that start with "#", trims
+// spaces around keys and values, and returns an error that matches
+// ErrSyntax or ErrDuplicate with errors.Is and names the line.
 package conf
 
 import (

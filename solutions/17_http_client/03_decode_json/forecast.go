@@ -1,16 +1,16 @@
 // To read a JSON response, decode straight from the body with
 // json.NewDecoder. You do not need to read it into a []byte first.
 //
-// Decode, like json.Unmarshal, fills in the value its argument points to,
-// so it needs a pointer to a real value. Given a nil pointer, it has nowhere
-// to write and returns an error.
+// Decode, like json.Unmarshal, fills in a value through the argument you
+// hand it, so what it is handed must be somewhere it can write.
 //
-//	var user User
-//	err := json.NewDecoder(resp.Body).Decode(&user)
+//	dec := json.NewDecoder(r)
+//	err := dec.Decode(dst)
 //
-// TODO:
-//  1. Run it and read the error Decode returns.
-//  2. Fix GetForecast so it decodes into a Forecast value.
+// Ask yourself: What does Decode write into, given what GetForecast passes?
+//
+// Done when: GetForecast returns the decoded Forecast (city, temperature and
+// conditions) and no error.
 package forecast
 
 import (

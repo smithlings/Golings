@@ -10,11 +10,11 @@
 //		show(row)
 //	}
 //
-// time.After(d) returns a channel that receives once, after the duration,
-// so a timer can sit among the cases like any other channel.
+// The time package can give you a channel that receives once, after a
+// duration, so a timer can sit among the cases like any other channel.
 //
 // Ask yourself: If the message arrives first, what happens to the timer that
-// time.After started?
+// was started?
 //
 // Done when: Lookup returns the answer as soon as it arrives, and returns
 // ErrTimeout after the full timeout when no answer comes.

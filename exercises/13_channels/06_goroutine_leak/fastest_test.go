@@ -30,7 +30,7 @@ func TestFastestDoesNotLeak(t *testing.T) {
 		synctest.Wait()
 		buf := make([]byte, 1<<16)
 		if n := strings.Count(string(buf[:runtime.Stack(buf, true)]), ".Fastest.func"); n > 0 {
-			t.Errorf("%d goroutines from Fastest are still blocked: it reads one reply and returns, and the others send on an unbuffered channel nobody reads again", n)
+			t.Errorf("%d goroutines from Fastest are still blocked after it returned, each waiting to send its reply", n)
 		}
 	})
 }

@@ -8,12 +8,8 @@
 //	b, a, ok := strings.Cut("v1.2.3", ".") // "v1", "2.3", true: first match
 //	for line := range strings.Lines(text) {} // Go 1.24: each line, newline kept
 //
-// Use Split for real separators, such as commas or path slashes, and Fields
-// for words separated by whitespace. Cut replaces strings.Index followed by
-// slicing, which is where off-by-one bugs tend to appear.
-//
-// Ask yourself: What does Split return for an empty field, and when would you
-// use Fields instead?
+// Ask yourself: What does Split do with two spaces in a row, or with the
+// colon inside a URL?
 //
 // Done when: Words splits on any run of spaces and tabs with no empty words,
 // and ParseHeader returns the trimmed name and value, keeps any ':' in the

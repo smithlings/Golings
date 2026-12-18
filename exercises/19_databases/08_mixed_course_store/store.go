@@ -11,8 +11,7 @@
 //	type Store struct{ db *sql.DB }
 //	func (s *Store) Get(ctx context.Context, id int64) (Course, error)
 //
-// Everything from this chapter applies: placeholders, ErrNoRows mapped to
-// your own error, defer rows.Close() and rows.Err(), LastInsertId.
+// Everything from this chapter applies.
 //
 // Ask yourself: Why should callers of Store never see any SQL?
 //

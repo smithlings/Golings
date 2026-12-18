@@ -6,14 +6,13 @@
 // Split a grab bag by what each piece provides, so the package name says
 // half of what each call does:
 //
-//	utils.FormatMoney(c)  ->  money.Format(c)
-//	utils.RetryHTTP(f)    ->  retry.Do(f)
+//	utils.ChecksumFile(p)  ->  crc.File(p)
 //
 // This project is an application, so the new packages go under internal/.
 //
-// TODO, inside testdata/project:
-//  1. Move Slugify to internal/slug as slug.Make.
-//  2. Move ReadingTime (and the constant it needs) to internal/readtime as
-//     readtime.Estimate.
-//  3. Delete utils/ and update main.go.
+// Ask yourself: What does the package name tell a reader that utils does not?
+//
+// Done when: testdata/project has no utils/, Slugify lives on as slug.Make in
+// internal/slug and ReadingTime as readtime.Estimate in internal/readtime, go
+// vet ./... is clean, and go run . prints the same line as before.
 package grabbag

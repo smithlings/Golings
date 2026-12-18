@@ -4,9 +4,8 @@
 // formatting values into a sentence, you log a short message plus key-value
 // attributes, and a handler decides the output format:
 //
-//	logger.Warn("disk almost full", "mount", "/var", "free_pct", 4)
-//	// text: time=... level=WARN msg="disk almost full" mount=/var free_pct=4
-//	// JSON: {"time":"...","level":"WARN","msg":"disk almost full",...}
+//	text: time=... level=WARN msg="disk almost full" mount=/var free_pct=4
+//	JSON: {"time":"...","level":"WARN","msg":"disk almost full",...}
 //
 // Log tools can filter and group by the attributes without parsing a
 // sentence. The handler's Level drops anything less severe. Take the

@@ -6,16 +6,15 @@
 // (see NewServer) and shut it down when asked:
 //
 //   - srv.Serve(ln) blocks until the server stops.
-//   - srv.Shutdown(ctx) stops accepting connections, waits for requests in
-//     flight to finish (or for ctx to expire), and makes Serve return
-//     http.ErrServerClosed. That error means the server was told to stop,
-//     so it is not a failure.
+//   - The server has a method that stops it gracefully: it stops accepting
+//     connections, waits for requests in flight to finish (or for a context
+//     to expire), and makes Serve return http.ErrServerClosed. That error
+//     means the server was told to stop, so it is not a failure.
 //
-// Shutdown needs a context that is still alive, and the one that triggered
-// the shutdown is already cancelled. context.WithoutCancel(ctx) keeps its
-// values and drops the cancellation.
+// That method needs a context that is still alive, and the one that
+// triggered the shutdown is already cancelled.
 //
-// Ask yourself: Why can't Shutdown use the context that triggered it?
+// Ask yourself: Why can't the shutdown use the context that triggered it?
 //
 // Done when: Run serves on ln until ctx is done, then lets requests in flight
 // finish (waiting up to 10 seconds) and returns nil after a clean shutdown,

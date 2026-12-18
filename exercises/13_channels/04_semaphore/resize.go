@@ -4,17 +4,14 @@
 // be. A thousand image resizes at once can exhaust memory, and a thousand
 // requests at once will get you rate limited.
 //
-// A buffered channel of capacity n works as a semaphore. Sending takes a
-// slot and blocks while all n are taken. Receiving gives the slot back:
+// A send on a buffered channel blocks while the buffer is full, and a
+// receive makes room again:
 //
-//	seats := make(chan struct{}, 2)
-//	seats <- struct{}{} // fits
-//	seats <- struct{}{} // fits
-//	seats <- struct{}{} // blocks, the buffer is full
-//	<-seats             // frees a seat, so the blocked send goes through
-//
-// struct{} takes no memory. The channel only counts slots, so a goroutine
-// can take one before its work and give it back after.
+//	seats := make(chan int, 2)
+//	seats <- 1 // fits
+//	seats <- 2 // fits
+//	seats <- 3 // blocks, the buffer is full
+//	<-seats    // makes room, so the blocked send goes through
 //
 // Ask yourself: What does the buffer size limit, and what does it leave
 // unlimited?

@@ -8,9 +8,6 @@
 // "the API is broken", so a 404 is reported as the sentinel ErrNotFound,
 // which callers test with errors.Is.
 //
-// url.JoinPath joins a base URL and path segments without doubled or
-// missing slashes.
-//
 // Ask yourself: Which error should a caller check for, and why must it wrap the
 // sentinel?
 //

@@ -12,5 +12,5 @@ the test ends, so no error handling or cleanup code is needed.
 
 ## Replace the three lines that make the directory
 
-Take the directory from the t method for temp directories. The rest of
+Take the directory from t.TempDir(). The rest of
 the test, the write and the read back, stays the same.

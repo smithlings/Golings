@@ -14,5 +14,6 @@ merge afterwards. Do the slow load outside the lock.
 ## Then sort a slice built from the map
 
 Lowercase each word as you count it. Build a WordCount slice from the
-map, sort by count descending with ties broken by word, and cut it to n,
+map, sort with slices.SortFunc by count descending, with ties broken by word
+(cmp.Or chains the two comparisons), and cut it to n,
 taking care when n is larger than the number of words.

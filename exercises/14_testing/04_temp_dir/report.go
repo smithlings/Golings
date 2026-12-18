@@ -3,10 +3,10 @@
 // Tests that touch the file system need their own directory, which no
 // other test uses and which is removed when the test ends.
 //
-// t.TempDir() creates a fresh directory and registers its removal for when
-// the test ends. For other things to undo (a server to stop, an env var to
-// restore), register the undo yourself with t.Cleanup, which runs after the
-// test and its subtests, last registered first:
+// The testing package can arrange that for you. For other things to undo
+// (a server to stop, an env var to restore), register the undo yourself
+// with t.Cleanup, which runs after the test and its subtests, last
+// registered first:
 //
 //	srv := httptest.NewServer(handler)
 //	t.Cleanup(srv.Close)

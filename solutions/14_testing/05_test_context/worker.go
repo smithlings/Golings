@@ -1,19 +1,16 @@
-// Code that takes a context.Context needs one in its tests. Since Go 1.24,
-// t.Context() returns a context that is cancelled just before the test's
-// Cleanup functions run. Anything you start with it is told to stop when
-// the test ends, and a Cleanup can wait until it has stopped.
+// Code that takes a context.Context needs one in its tests. Since Go 1.24
+// the testing package can hand a test a context that is cancelled just
+// before the test's Cleanup functions run. Anything you start with it is
+// told to stop when the test ends, and a Cleanup can wait until it has
+// stopped.
 //
 // context.Background() is never cancelled, so a goroutine started with it
 // outlives the test and keeps running into the next one.
 //
-//	func TestPoller(t *testing.T) {
-//		done := StartPoller(t.Context())
-//		t.Cleanup(func() { <-done }) // ctx is already cancelled here
-//	}
+// Ask yourself: Why must the Cleanup wait for the poller, not just cancel it?
 //
-// TODO (edit worker_test.go):
-//  1. Run the exercise: the Cleanup reports the worker never stopped.
-//  2. Start the worker with the test's own context instead.
+// Done when: TestWorkerHandlesJobs in worker_test.go passes, and the worker it
+// starts with Start has stopped by the time the test's Cleanup runs.
 package worker
 
 import "context"

@@ -7,11 +7,7 @@
 // fetch), counts the words across all of them, and returns the n most
 // frequent. Split words with strings.Fields and lowercase them with
 // strings.ToLower. Sort by count, highest first, and break ties
-// alphabetically so the result is stable:
-//
-//	slices.SortFunc(xs, func(a, b T) int {
-//		return cmp.Or(cmp.Compare(b.Count, a.Count), strings.Compare(a.Word, b.Word))
-//	})
+// alphabetically so the result is stable.
 //
 // Ask yourself: Which parts of this code wait on the network, and which only
 // compute?

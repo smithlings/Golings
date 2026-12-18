@@ -1,14 +1,13 @@
 // I AM NOT DONE
 
 // golang.org/x/sync/errgroup runs a group of goroutines that can fail. It
-// is sync.WaitGroup plus three things you would otherwise write by hand:
-// Wait returns the first error, WithContext cancels the shared context as
-// soon as one goroutine fails, and SetLimit caps how many run at once.
-// Go takes a func() error instead of a func().
+// is sync.WaitGroup plus things you would otherwise write by hand: it
+// reports the first error, it can cancel the rest as soon as one
+// goroutine fails, and it can cap how many run at once.
 //
-// Writing to separate indexes of a slice needs no mutex. The cancellation
-// only helps work that is given the group's context. Plain
-// sync.WaitGroup is enough when nothing can fail.
+// Writing to separate indexes of a slice needs no mutex. Cancelling only
+// helps work that knows about the cancellation. Plain sync.WaitGroup is
+// enough when nothing can fail.
 //
 // Ask yourself: What happens to the goroutines still running after the first
 // error?

@@ -4,18 +4,10 @@
 // the source. Reading "templates/welcome.txt" at run time works when the
 // program runs from the package directory and fails anywhere else.
 //
-// //go:embed (Go 1.16) compiles files into the binary. The directive goes
-// on the line right above a package-level variable of type string, []byte
-// or embed.FS, and the path is relative to the source file:
-//
-//	import "embed"
-//
-//	//go:embed static/*.css
-//	var styles embed.FS
-//
-// A single file fits a string or []byte; embed.FS with template.ParseFS
-// suits many files. A template that never changes can be parsed once, at
-// package level.
+// Since Go 1.16 the embed package lets a build compile files into the
+// binary, so nothing is read from disk at run time. A single file fits a
+// string or []byte; an embed.FS holds many files. A template that never
+// changes can be parsed once, at package level.
 //
 // Ask yourself: What breaks if the program reads the file at run time from
 // another directory?

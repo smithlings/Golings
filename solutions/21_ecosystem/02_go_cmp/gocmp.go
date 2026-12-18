@@ -3,14 +3,18 @@
 // alternative to reflect.DeepEqual. Options say what counts as equal
 // (cmpopts is github.com/google/go-cmp/cmp/cmpopts):
 //
-//	cmp.Equal(want, got, cmpopts.EquateEmpty(), cmpopts.IgnoreFields(Order{}, "PlacedAt"))
+//	cmp.Equal(want, got, cmpopts.SortSlices(less))
 //	cmp.Diff(want, got, opts...) // "" when equal, a readable -want +got diff otherwise
 //
-// TODO:
-//  1. Make Same ignore UpdatedAt and treat nil and empty Tags or Settings as
-//     equal.
-//  2. Make Diff return "" for equal profiles (same rules) and a cmp.Diff
-//     report otherwise.
+// Browse cmpopts for the option that fits each rule.
+//
+// Ask yourself: Which differences should be ignored, and which should still
+// fail the test?
+//
+// Done when: using github.com/google/go-cmp/cmp, Same treats two Profile values as equal when they differ only
+// in UpdatedAt or in nil versus empty Tags or Settings, and not otherwise;
+// and Diff returns "" for profiles Same accepts, or a -want +got report
+// showing the differing values.
 package gocmp
 
 import (

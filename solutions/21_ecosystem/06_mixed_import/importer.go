@@ -5,15 +5,16 @@
 // concurrently, because each save is a network round trip. The test
 // compares results with go-cmp and ignores the generated IDs.
 //
-// TODO: implement Import. It should:
-//   - trim each name. An empty name fails the whole import, before anything
-//     is saved, with an error wrapping ErrInvalidName that gives the 0-based
-//     index ("name 2: ...")
-//   - give every student a fresh version 7 UUID from the standard library's
-//     uuid package (uuid.NewV7, Go 1.27)
-//   - save with an errgroup, at most 4 saves at once, passing the group's
-//     context to save
-//   - return the students in input order, or the first save error
+// The standard library's uuid package (Go 1.27) generates version 7 UUIDs.
+//
+// Ask yourself: Which work must finish before any save, and which can run at
+// the same time?
+//
+// Done when: Import returns a Student per name, trimmed, in input order, each
+// with a fresh version 7 UUID, saved concurrently with at most 4 saves at
+// once; a blank name saves nothing and returns an error wrapping
+// ErrInvalidName that gives its 0-based index ("name 2: ..."); and a
+// failed save returns that save's error.
 package importer
 
 import (

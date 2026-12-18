@@ -3,12 +3,11 @@
 // When two statements must both happen or neither, run them in a
 // transaction. Without one, a failure halfway leaves the data half-changed.
 //
-// db.BeginTx starts one and returns a *sql.Tx. Its Commit keeps the work
-// and its Rollback throws it away; a Rollback after a successful Commit
-// does nothing (it returns sql.ErrTxDone, which you ignore). A transaction
+// A transaction is a *sql.Tx that you start from the db. It ends in a
+// commit, which keeps the work, or a rollback, which throws it away. One
 // that is neither committed nor rolled back keeps its connection.
 //
-// Inside the transaction, send every statement through tx. A statement
+// Inside the transaction, send every statement through the tx. A statement
 // sent through db runs outside the transaction.
 //
 // Ask yourself: What happens to the first statement if the second one fails?

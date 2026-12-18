@@ -6,11 +6,11 @@
 // may crash with "concurrent map writes". The race detector (go test -race,
 // which golings always uses) reports it even when it does not crash.
 //
-// Guard shared state with a sync.Mutex next to the data it protects, and
-// hold the lock for as short a time as you can. Run it first and read the
-// race report: it names the two goroutines and the lines they ran.
+// Shared state needs a lock held next to the data it protects, for as short
+// a time as you can (chapter 12). Run it first and read the race report: it
+// names the two goroutines and the lines they ran.
 //
-// Ask yourself: Which fields does the mutex guard, and which can be read
+// Ask yourself: Which fields does the lock guard, and which can be read
 // without it?
 //
 // Done when: the Store from NewStore serves the course CRUD API through

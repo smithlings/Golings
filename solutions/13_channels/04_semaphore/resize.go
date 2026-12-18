@@ -2,21 +2,20 @@
 // be. A thousand image resizes at once can exhaust memory, and a thousand
 // requests at once will get you rate limited.
 //
-// A buffered channel of capacity n works as a semaphore. Sending takes a
-// slot and blocks while all n are taken. Receiving gives the slot back:
+// A send on a buffered channel blocks while the buffer is full, and a
+// receive makes room again:
 //
-//	slots := make(chan struct{}, 3) // at most 3 at once
-//	wg.Go(func() {
-//		slots <- struct{}{}        // acquire
-//		defer func() { <-slots }() // release
-//		download(url)
-//	})
+//	seats := make(chan int, 2)
+//	seats <- 1 // fits
+//	seats <- 2 // fits
+//	seats <- 3 // blocks, the buffer is full
+//	<-seats    // makes room, so the blocked send goes through
 //
-// struct{} takes no memory. The channel only counts slots.
+// Ask yourself: What does the buffer size limit, and what does it leave
+// unlimited?
 //
-// TODO:
-//  1. Run the exercise: all the resizes run at the same time.
-//  2. Use a buffered channel so at most `limit` resizes run at once.
+// Done when: ResizeAll resizes every image, with up to limit resizes, and
+// never more, running at the same time.
 package semaphore
 
 import "sync"

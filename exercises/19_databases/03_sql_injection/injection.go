@@ -7,11 +7,11 @@
 // turns `WHERE name = '...'` into a condition that is always true, and the
 // query returns every row. This is called SQL injection.
 //
-// Pass values as arguments instead. The driver sends them separately from
-// the SQL text, so they can never change the query's shape. In the query a
-// placeholder marks where each value goes: SQLite and MySQL use ?, and
-// Postgres uses $1, $2. Building the query with
-// fmt.Sprintf is as unsafe as using +, and so is escaping quotes by hand.
+// The driver can carry values separately from the SQL text, so they can
+// never change the query's shape (the example in the last exercise did
+// this with id). Building the query with fmt.Sprintf is as unsafe as using
+// +, and so is escaping quotes by hand. Placeholder style differs by
+// database: SQLite and MySQL use ?, and Postgres uses $1, $2.
 //
 // Ask yourself: Which input would change the shape of the query if you built it
 // with +?

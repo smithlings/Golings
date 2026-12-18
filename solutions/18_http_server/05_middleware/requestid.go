@@ -11,12 +11,12 @@
 //	}
 //
 // To pass a value to the handlers further in, put it in the request's
-// context. r.WithContext(ctx) does not change r. It returns a new request,
-// and that is the one to pass on.
+// context. r.WithContext(ctx) does not change r. It returns a new request.
 //
-// TODO:
-//  1. Make RequestID pass the request carrying the ID to next, so handlers
-//     can read it with IDFrom.
+// Ask yourself: In what order do the middleware run around the handler?
+//
+// Done when: RequestID sets an X-Request-ID response header (the caller's,
+// or a new one) and IDFrom in the next handler returns that same ID.
 package requestid
 
 import (

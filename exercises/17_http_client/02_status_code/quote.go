@@ -2,8 +2,8 @@
 
 // client.Get returns an error only when no response arrived at all: a DNS
 // failure, a refused connection or a timeout. Whether the server was happy
-// with the request is in the response itself: resp.StatusCode holds the
-// number and resp.Status the text, such as "503 Service Unavailable".
+// with the request is in the response itself, as a number and as text such
+// as "503 Service Unavailable".
 //
 // Ask yourself: Why does client.Get return no error for a 503 response?
 //

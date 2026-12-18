@@ -2,18 +2,17 @@
 
 // golang.org/x/time/rate is a token-bucket rate limiter. The bucket holds
 // up to `burst` tokens and refills at `r` tokens per second. Every action
-// takes one. Wait blocks until a token is free or the context ends, which
-// is how you stay under a partner API's "10 requests per second".
+// takes one. That is how you stay under a partner API's "10 requests per
+// second".
 //
 //	if !limiter.Allow() { // non-blocking: take a token or say no
 //		http.Error(w, "slow down", http.StatusTooManyRequests)
 //	}
 //
-// A rate.Limit is events per second, and rate.Every turns an interval into
-// one. For a single goroutine working at a fixed pace, a
-// time.Ticker from the standard library is enough. Use the limiter when you
-// need bursts, one limit shared by several goroutines, or Wait's context
-// handling.
+// A rate.Limit is events per second. For a single goroutine working at a
+// fixed pace, a time.Ticker from the standard library is enough. Use the
+// limiter when you need bursts, one limit shared by several goroutines, or
+// a wait that gives up when the context ends.
 //
 // Ask yourself: When would a ticker be enough, and when do you need the
 // limiter?

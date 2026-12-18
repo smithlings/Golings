@@ -5,10 +5,10 @@
 // chapter's patterns, status codes and header order.
 //
 // The list handler is done and shows the pattern to follow. Codes are the
-// next ID in base 36: strconv.FormatInt(int64(id), 36), starting from 1000.
+// next ID written in base 36, starting from 1000.
 //
-// url.ParseRequestURI parses a URL; whether it has a scheme and a host is
-// for you to check.
+// A URL that parses is not necessarily one you can redirect to: whether it
+// has a scheme and a host is for you to check.
 //
 // Ask yourself: Which status code should a bad URL get, and what should the
 // body say?

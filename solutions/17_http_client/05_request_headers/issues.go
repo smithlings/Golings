@@ -1,16 +1,13 @@
 // Anything beyond a plain GET needs a *http.Request you build yourself, and
-// most APIs then want headers: what you are sending (Content-Type) and who
-// you are (Authorization). Set them on req.Header before client.Do.
-//
-//	req.Header.Set("Accept", "application/json")
-//	req.Header.Set("Authorization", "Bearer "+token)
-//
-// Header.Set canonicalises the name, so "content-type" and "Content-Type"
+// most APIs then want headers: what you are sending and who you are. They
+// live on the request and must be in place before client.Do sends it.
+// Header names are case-insensitive, so "content-type" and "Content-Type"
 // are the same header.
 //
-// TODO:
-//  1. Tell the server the body is JSON (Content-Type: application/json).
-//  2. Authenticate with the token as a bearer token.
+// Ask yourself: How does the server know how to read the body you send?
+//
+// Done when: Create files the Issue with a tracker that accepts only JSON
+// bodies and bearer-token auth, and returns the new issue's number.
 package issues
 
 import (

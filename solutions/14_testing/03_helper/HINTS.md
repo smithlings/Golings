@@ -12,5 +12,5 @@ Failures are then attributed to the nearest caller that is not marked.
 
 ## One call at the top of assertTemp
 
-Add the t method for it as the first statement of assertTemp. Keep the
+Add t.Helper() as the first statement of assertTemp. Keep the
 calls in TestParseCelsius as they are.

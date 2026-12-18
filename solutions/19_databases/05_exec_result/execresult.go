@@ -1,19 +1,20 @@
 // INSERT, UPDATE and DELETE return no rows, so they go through ExecContext.
-// It returns an sql.Result with two numbers:
+// It returns an sql.Result next to the error:
 //
-//	res, err := db.ExecContext(ctx, "UPDATE carts SET total = ? WHERE id = ?", total, id)
-//	n, err := res.RowsAffected() // how many rows the statement changed
-//	id, err := res.LastInsertId() // the new row's id, after an INSERT
+//	res, err := db.ExecContext(ctx, "DELETE FROM sessions WHERE expires < ?", now)
 //
-// An UPDATE that matches no row is not an error to the database. If "no
-// such row" matters to your caller, check RowsAffected yourself.
+// The Result can report how many rows the statement changed and the id the
+// database gave a new row. A statement that matches no row is not an error
+// to the database, so if "no such row" matters, your code has to notice.
 // (Postgres drivers do not support LastInsertId. With Postgres, write
 // `INSERT ... RETURNING id` and use QueryRowContext.)
 //
-// TODO:
-//  1. Make AddCourse return the id of the inserted row.
-//  2. Make RenameCourse return an error wrapping ErrCourseNotFound when no
-//     row was updated.
+// Ask yourself: What does the database report for an UPDATE that matched no
+// row?
+//
+// Done when: AddCourse returns the id of the row it inserted, and
+// RenameCourse returns an error wrapping ErrCourseNotFound when no course
+// has that id.
 package execresult
 
 import (

@@ -5,10 +5,12 @@
 // a sentinel, keep returning it: callers that check for it break silently
 // if you stop.
 //
-// TODO:
-//  1. A caller's errors.Is recognises every error Redeem returns as
-//     ErrUnknown or ErrExpired.
-//  2. Every error still names the coupon code.
+// Ask yourself: What breaks silently if you stop returning a sentinel you
+// already published?
+//
+// Done when: Redeem gives each valid code its percent, a caller's errors.Is
+// matches every error it returns to ErrUnknown or ErrExpired, and every
+// error still names the coupon code.
 package coupon
 
 import (

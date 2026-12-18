@@ -12,11 +12,14 @@
 //
 // For several lines, put each on its own comment line under `// Output:`.
 //
-// TODO:
-//  1. Open bytesize_test.go. ExampleFormat prints four lines but its
-//     Output block is empty, so it fails.
-//  2. Work out what Format prints for each call (read the code below) and
-//     write the four lines under `// Output:`. Run to check.
+// ExampleFormat in bytesize_test.go prints four lines but its Output block
+// is empty, so it fails. Read Format below to see what it prints.
+//
+// Ask yourself: What does a passing Example show a reader that a plain test
+// does not?
+//
+// Done when: ExampleFormat in bytesize_test.go passes, with an Output block
+// that lists the four lines Format prints.
 package bytesize
 
 import "fmt"

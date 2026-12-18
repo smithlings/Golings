@@ -2,27 +2,13 @@
 
 // Some work should happen once, on first use, however many goroutines ask
 // for it. Parsing a config file or opening a client are common examples.
+// Fifty request handlers start at once and each wants the settings. A
+// plain "if not loaded yet, load" check is a data race, and two handlers
+// can both see "not loaded" and both load. The sync package has a type for
+// work that must run exactly once.
 //
-// sync.Once runs a function on the first call to Do, and every later or
-// concurrent call waits for that run and then skips it:
-//
-//	type Client struct {
-//		once sync.Once
-//		conn net.Conn
-//	}
-//
-//	func (c *Client) Conn() net.Conn {
-//		c.once.Do(func() { c.conn = dial() })
-//		return c.conn
-//	}
-//
-// sync.OnceValue is the shorter form for a function that returns a
-// result: given a func() T, it returns another func() T that runs the
-// original once and hands every caller the same value. sync.OnceValues
-// does the same for a function returning (T, error).
-//
-// Ask yourself: What happens to the other callers while the first call is still
-// running?
+// Ask yourself: What should the other forty-nine handlers do while the first
+// one is still loading, and what should they get back?
 //
 // Done when: Config returns the settings to every caller, and the settings are
 // loaded only once, even when many request handlers call Config at the same

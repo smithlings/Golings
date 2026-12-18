@@ -16,8 +16,8 @@
 //		}
 //	}
 //
-// A time.Ticker has a channel C that receives once per interval, so it
-// can be one of the cases too. Call its Stop method when you are done.
+// The time package also has a type that delivers a value on a channel at
+// a fixed interval. It must be stopped when you are done with it.
 //
 // Ask yourself: Which blocking call in this loop would ignore cancellation
 // without the select?

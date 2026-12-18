@@ -3,13 +3,16 @@
 // hands and both goroutines continue. The receive also synchronises them,
 // so you need no WaitGroup to wait for a single result.
 //
-//	done := make(chan string)
-//	go func() { done <- render(page) }() // send
-//	html := <-done                       // receive, waits for the send
+//	errs := make(chan error)
+//	go func() { errs <- upload(photo) }() // send
+//	if err := <-errs; err != nil {        // receive, waits for the send
+//		log.Print(err)
+//	}
 //
-// TODO:
-//  1. Total starts a goroutine that sums the invoice and sends the sum, but
-//     never receives it. Receive from the channel and return the value.
+// Ask yourself: What would the sender do if no goroutine ever received?
+//
+// Done when: Total returns the sum of the invoice lines in cents, and 0 for no
+// lines.
 package unbuffered
 
 // Total adds up the invoice lines in the background.

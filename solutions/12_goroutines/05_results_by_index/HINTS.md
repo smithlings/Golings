@@ -7,6 +7,8 @@ values, and put them in finishing order.
 
 ## Elements are separate variables
 
+When you know how many results there will be, you need no lock.
+
 Goroutines that write different elements do not race. For that, the slice
 has to exist at full length before any goroutine starts, and each
 goroutine needs to know its own position.

@@ -4,19 +4,19 @@
 // (see NewServer) and shut it down when asked:
 //
 //   - srv.Serve(ln) blocks until the server stops.
-//   - srv.Shutdown(ctx) stops accepting connections, waits for requests in
-//     flight to finish (or for ctx to expire), and makes Serve return
-//     http.ErrServerClosed. That error means the server was told to stop,
-//     so it is not a failure.
+//   - The server has a method that stops it gracefully: it stops accepting
+//     connections, waits for requests in flight to finish (or for a context
+//     to expire), and makes Serve return http.ErrServerClosed. That error
+//     means the server was told to stop, so it is not a failure.
 //
-// Shutdown needs a context that is still alive, and the one that triggered
-// the shutdown is already cancelled. context.WithoutCancel(ctx) keeps its
-// values and drops the cancellation.
+// That method needs a context that is still alive, and the one that
+// triggered the shutdown is already cancelled.
 //
-// TODO: rewrite Run. It should:
-//  1. serve on ln in a goroutine and send Serve's error on a channel
-//  2. call Shutdown with a 10 second timeout when ctx is done
-//  3. return nil after a clean shutdown, or Serve's error if it failed
+// Ask yourself: Why can't the shutdown use the context that triggered it?
+//
+// Done when: Run serves on ln until ctx is done, then lets requests in flight
+// finish (waiting up to 10 seconds) and returns nil after a clean shutdown,
+// or Serve's error if serving failed. NewServer stays as it is.
 package serve
 
 import (

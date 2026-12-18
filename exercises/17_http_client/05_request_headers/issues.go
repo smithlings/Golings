@@ -2,12 +2,8 @@
 
 // Anything beyond a plain GET needs a *http.Request you build yourself, and
 // most APIs then want headers: what you are sending and who you are. They
-// live on req.Header and must be in place before client.Do sends the
-// request.
-//
-//	req.Header.Set("Accept-Language", "en")
-//
-// Header.Set canonicalises the name, so "content-type" and "Content-Type"
+// live on the request and must be in place before client.Do sends it.
+// Header names are case-insensitive, so "content-type" and "Content-Type"
 // are the same header.
 //
 // Ask yourself: How does the server know how to read the body you send?

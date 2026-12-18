@@ -1,5 +1,14 @@
 package builtins
 
+// A note on the checks in this file. They read your source code to look for
+// one way of writing it, and code rarely has only one right answer: good
+// programmers disagree about style all the time. If your version is correct
+// and a check still rejects it, the check is at fault, not you. This kind of
+// judgement is hard to grade by machine, and we are sorry for the trouble.
+// To move on, comment out your version, copy ours from solutions/ at the
+// same path, and compare the two. Seeing what we were going for, and where
+// you disagree with it, is part of the lesson.
+
 import (
 	"go/ast"
 	"go/parser"
@@ -48,6 +57,6 @@ func TestClampUsesBuiltins(t *testing.T) {
 		}
 	}
 	if !used["min"] || !used["max"] {
-		t.Errorf("Clamp does not call both min and max: this exercise is about the built-ins")
+		t.Errorf("Clamp does not call both min and max. Its results may be right, but this exercise teaches the min and max built-ins, so the check wants them used")
 	}
 }

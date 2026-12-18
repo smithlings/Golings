@@ -64,7 +64,7 @@ func TestUsesSlicesNoLoops(t *testing.T) {
 		ast.Inspect(fn, func(n ast.Node) bool {
 			switch n := n.(type) {
 			case *ast.ForStmt, *ast.RangeStmt:
-				t.Errorf("line %d: %s contains a loop, want none in this exercise",
+				t.Errorf("line %d: %s contains a loop. Its behaviour may be fine, but this exercise teaches the slices package, so the check wants no loop here",
 					fset.Position(n.Pos()).Line, fn.Name.Name)
 			case *ast.SelectorExpr:
 				if id, ok := n.X.(*ast.Ident); ok && id.Name == "slices" {
@@ -74,7 +74,7 @@ func TestUsesSlicesNoLoops(t *testing.T) {
 			return true
 		})
 		if !usesSlices {
-			t.Errorf("%s never calls a function from the slices package", fn.Name.Name)
+			t.Errorf("%s never calls a function from the slices package. Its behaviour may be fine, but this exercise teaches that package", fn.Name.Name)
 		}
 	}
 }

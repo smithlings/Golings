@@ -50,7 +50,7 @@ func TestCheckBenchmarkUsesLoop(t *testing.T) {
 		return true
 	})
 	if !loops {
-		t.Error("BenchmarkRender has no `for b.Loop()` loop")
+		t.Error("BenchmarkRender has no `for b.Loop()` loop. A b.N loop may measure the same, but this exercise teaches b.Loop")
 	}
 	if !renders {
 		t.Error("BenchmarkRender never calls Render")

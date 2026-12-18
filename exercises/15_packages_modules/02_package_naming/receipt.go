@@ -16,8 +16,8 @@
 // Ask yourself: Does money.Format read better than money.FormatMoney, and why?
 //
 // Done when: Line still formats "espresso" at "2.50" the same way, the
-// helpers live in a package money with no utils/ left, and no name inside
-// money repeats the word money.
+// helpers live in a package money with no utils/ left, and no exported
+// name inside money repeats the word money.
 package receipt
 
 import "github.com/smithlings/golings/exercises/15_packages_modules/02_package_naming/utils"

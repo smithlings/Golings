@@ -11,7 +11,7 @@
 // A zero struct is the default, so callers name only what they change.
 //
 // Done when: ReceiptLine and ReportCell match their doc comments for every
-// amount in the test table, and no function in price.go takes a bool
+// amount in the test table, negative ones included, and no function in price.go takes a bool
 // parameter.
 package price
 
@@ -22,7 +22,12 @@ import (
 
 // Format writes cents as euros with two decimals: "1234.50". With symbol it
 // adds "EUR " in front; with thousands it groups digits: "1,234.50".
+// A negative amount keeps its sign next to the digits: "-0.01", "EUR -0.01".
 func Format(cents int, symbol, thousands bool) string {
+	sign := ""
+	if cents < 0 {
+		sign, cents = "-", -cents
+	}
 	euros := fmt.Sprint(cents / 100)
 	if thousands {
 		var b strings.Builder
@@ -34,7 +39,7 @@ func Format(cents int, symbol, thousands bool) string {
 		}
 		euros = b.String()
 	}
-	s := fmt.Sprintf("%s.%02d", euros, cents%100)
+	s := fmt.Sprintf("%s%s.%02d", sign, euros, cents%100)
 	if symbol {
 		s = "EUR " + s
 	}

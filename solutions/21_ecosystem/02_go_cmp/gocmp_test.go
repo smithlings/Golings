@@ -83,7 +83,7 @@ func TestUsesGoCmp(t *testing.T) {
 		}
 	}
 	if name == "" || name == "_" || name == "." {
-		t.Fatalf("gocmp.go does not import github.com/google/go-cmp/cmp by name: this exercise is about letting go-cmp do the comparing")
+		t.Fatalf("gocmp.go does not import github.com/google/go-cmp/cmp by name. Comparing by hand may behave correctly, but this exercise teaches go-cmp")
 	}
 	calls := map[string]map[string]bool{}
 	for _, decl := range f.Decls {
@@ -102,9 +102,9 @@ func TestUsesGoCmp(t *testing.T) {
 		})
 	}
 	if !calls["Same"]["Equal"] {
-		t.Errorf("Same does not call cmp.Equal: this exercise is about letting go-cmp do the comparing")
+		t.Errorf("Same does not call cmp.Equal. Its behaviour may be fine, but this exercise teaches go-cmp")
 	}
 	if !calls["Diff"]["Diff"] {
-		t.Errorf("Diff does not call cmp.Diff: it should report with go-cmp, not format the values itself")
+		t.Errorf("Diff does not call cmp.Diff. Its report may be fine, but this exercise teaches go-cmp")
 	}
 }

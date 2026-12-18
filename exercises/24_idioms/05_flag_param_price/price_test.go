@@ -27,6 +27,9 @@ func TestReceiptLine(t *testing.T) {
 		{"Espresso machine", 49900, "Espresso machine EUR 499.00"},
 		{"Laptop", 123456, "Laptop EUR 1234.56"},
 		{"Server", 1250000, "Server EUR 12500.00"},
+		{"Refund", -1, "Refund EUR -0.01"},
+		{"Return", -320, "Return EUR -3.20"},
+		{"Credit", -123456, "Credit EUR -1234.56"},
 	}
 	for _, tc := range tests {
 		if got := ReceiptLine(tc.item, tc.cents); got != tc.want {
@@ -44,6 +47,9 @@ func TestReportCell(t *testing.T) {
 		{99999, "999.99"},
 		{100000, "1,000.00"},
 		{123456789, "1,234,567.89"},
+		{-1, "-0.01"},
+		{-100000, "-1,000.00"},
+		{-123456789, "-1,234,567.89"},
 	}
 	for _, tc := range tests {
 		if got := ReportCell(tc.cents); got != tc.want {

@@ -2,6 +2,15 @@ package session
 
 // This file grades your tests. You can read it, but don't edit it.
 
+// A note on the checks in this file. They read your source code to look for
+// one way of writing it, and code rarely has only one right answer: good
+// programmers disagree about style all the time. If your version is correct
+// and a check still rejects it, the check is at fault, not you. This kind of
+// judgement is hard to grade by machine, and we are sorry for the trouble.
+// To move on, comment out your version, copy ours from solutions/ at the
+// same path, and compare the two. Seeing what we were going for, and where
+// you disagree with it, is part of the lesson.
+
 import (
 	"go/ast"
 	"go/parser"
@@ -46,7 +55,7 @@ func TestCheckUsesSynctest(t *testing.T) {
 		return true
 	})
 	if !found {
-		t.Error("session_test.go does not call synctest.Test: this exercise is about running the test on synctest's fake clock")
+		t.Error("session_test.go does not call synctest.Test. A test that is fast some other way may be fine, but this exercise teaches synctest's fake clock")
 	}
 }
 

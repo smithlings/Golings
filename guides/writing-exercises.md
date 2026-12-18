@@ -135,7 +135,7 @@ the runner does not read.
   real tradeoff, such as `[]rune` allocating where byte slicing does not.
 
 - **Choosing between designs.** A judging exercise has a `CHOOSE.md` and
-  a `compare/` directory next to the code. Once the tests pass, the
+  a `compare/` directory under its `solutions/<path>/`, so the answers are not beside the exercise. Once the tests pass, the
   runner shows `compare/a` and `compare/b` as A and B, in a random order
   it keeps in `.golings/choices/`. `CHOOSE.md` is in the `PREDICT.md`
   format: the first answer must start with A or B ("which would you rather

@@ -5,9 +5,10 @@ Hints for this exercise, from far to near. Take one at a time.
 It receives from answers with nothing else to wake it, so a missing answer
 blocks forever and ErrTimeout is never returned.
 
-## select runs the first case that is ready
+## select runs a case that is ready
 
-Put the receive in one case and a timer channel in another. Whichever
+Put the receive in one case and a timer channel in another:
+time.After(d) returns a channel that receives once, after d. Whichever
 becomes ready first decides what Lookup returns.
 
 ## Two cases, two return values

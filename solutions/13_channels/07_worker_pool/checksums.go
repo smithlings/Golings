@@ -4,6 +4,11 @@
 // it again. Here two loops wait for that: the workers' on jobs, and the
 // collector's on results.
 //
+// "all goroutines in bubble are blocked" means that every goroutine of the test
+// waits for another one, so none can go on. The output has a paragraph for each:
+// "goroutine 19 [chan receive ...]" says what it waits for, and the first line
+// with checksums.go below it says where. Skip the paragraphs without checksums.go.
+//
 // Ask yourself: Who must be finished before results is closed, and who tells
 // the collector?
 //

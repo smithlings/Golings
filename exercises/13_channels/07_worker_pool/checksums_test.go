@@ -24,3 +24,18 @@ func TestChecksums(t *testing.T) {
 		}
 	})
 }
+
+func TestChecksumsUsesItsWorkers(t *testing.T) {
+	paths := []string{"a", "b", "c", "d", "e", "f"}
+	for workers, want := range map[int]time.Duration{
+		1: 60 * time.Millisecond, 2: 30 * time.Millisecond, 3: 20 * time.Millisecond,
+	} {
+		synctest.Test(t, func(t *testing.T) {
+			start := time.Now()
+			Checksums(paths, workers, func(string) uint32 { time.Sleep(10 * time.Millisecond); return 1 })
+			if took := time.Since(start); took != want {
+				t.Errorf("6 jobs of 10ms on %d workers took %v, want %v", workers, took, want)
+			}
+		})
+	}
+}

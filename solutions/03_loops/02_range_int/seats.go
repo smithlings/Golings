@@ -10,7 +10,8 @@
 // TODO:
 //  1. Implement Seats: rows numbered from 1, seats lettered from 'A',
 //     row by row. Seats(2, 3) is 1A 1B 1C 2A 2B 2C.
-//     Count with range over ints. %c in a format prints a rune.
+//     Count with range over ints. A rune is a number: 'A' + 1 is 'B'. %c in a
+//     format prints a rune.
 //  2. Implement Banner, which repeats "=" width times, with a range
 //     loop. strings.Repeat does this already, but write the loop here
 //     for the practice.

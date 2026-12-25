@@ -1,19 +1,17 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Two values change together
+## Print d as well
 
-Backoff needs a counter and a delay that both move on each step. The
-header shows a for loop whose init and post parts set two variables at
-once.
+Backoff puts min(d, limit) into the result. Print d next to it, for 60 attempts. An
+int64 has 64 bits, and doubling moves all of them one place up. What is left of the
+number when they have moved out at the top?
 
-## Halvings has no counter to drive it
+## Limit the variable, not the output
 
-The number of halvings is not known in advance. It depends on n itself, so
-a loop with only a condition fits better than a counted one.
+If d never grows above limit, it never gets too big for its type. Both the init
+part and the post part of the loop set d, so look at both.
 
-## The pieces
+## Do Halvings(1) by hand
 
-For Backoff, start the counter at 0 and the delay at base, stop when the
-counter reaches attempts, and double the delay in the post part. Append the
-delay in the body. For Halvings, keep going while n is above 1, halve it,
-and count each time.
+The condition decides whether the body runs once more. Which value of n should
+stop the loop?

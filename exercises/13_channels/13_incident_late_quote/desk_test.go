@@ -161,7 +161,7 @@ func TestGoneBeforeTheQuestion(t *testing.T) {
 // The answer comes at the very moment when the customer gives up. Which of the two is first
 // is not fixed, and the next customer gets the right price in both cases.
 func TestSameMoment(t *testing.T) {
-	const days = 1000
+	const days = 20_000 // a mistake here can show once in 1000 days
 	wrong, got := 0, ""
 	for range days {
 		synctest.Test(t, func(t *testing.T) {

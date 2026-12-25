@@ -1,8 +1,10 @@
 package quote
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -29,5 +31,23 @@ func TestQuote(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "503") {
 		t.Errorf("error %q should mention the status, 503", err)
+	}
+}
+
+func TestQuoteOnlyOn200(t *testing.T) {
+	for _, status := range []int{201, 204, 301, 404, 500} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(status) // no Location with the 301, so the client cannot follow it
+			if status != http.StatusNoContent {
+				fmt.Fprint(w, "not a quote")
+			}
+		}))
+		got, err := Quote(srv.Client(), srv.URL)
+		srv.Close()
+		if err == nil || got != "" {
+			t.Errorf("Quote with answer %d = %q, %v; want no quote and an error", status, got, err)
+		} else if !strings.Contains(err.Error(), strconv.Itoa(status)) {
+			t.Errorf("error %q should mention the status, %d", err, status)
+		}
 	}
 }

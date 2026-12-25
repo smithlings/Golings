@@ -10,8 +10,8 @@
 //     call or give it a deadline. A request built without one carries
 //     context.Background, which never ends.
 //
-// Ask yourself: What happens if the server accepts the connection and never
-// replies?
+// Ask yourself: If the client gives up after 10 seconds and ctx after 2, when
+// does the request end?
 //
 // Done when: NewClient's client gives up on any request after 10 seconds,
 // and Ping returns context.DeadlineExceeded as soon as ctx expires.

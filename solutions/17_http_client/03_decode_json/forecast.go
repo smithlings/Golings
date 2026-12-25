@@ -7,14 +7,28 @@
 //	dec := json.NewDecoder(r)
 //	err := dec.Decode(dst)
 //
-// Ask yourself: What does Decode write into, given what GetForecast passes?
+// Decode does not complain about a field that is missing. The field in your
+// struct keeps the value it had. At night, when its sensor sleeps, a station
+// sends its city without a temperature, and a farmer who reads 0 degrees will
+// cover the plants.
 //
-// Done when: GetForecast returns the decoded Forecast (city, temperature and
-// conditions) and no error.
+// Ask yourself: What does Decode write into, given what GetForecast passes? And
+// which Go type can say "there was no number"?
+//
+// Done when:
+//
+//   - GetForecast returns the decoded Forecast (city, temperature and
+//     conditions) and no error. A temperature of 0 is a normal one.
+//   - When temp_c is missing or null, it returns an error that wraps
+//     ErrNoReading.
+//   - When the body is cut off in the middle, it returns an error that wraps
+//     io.ErrUnexpectedEOF, and not ErrNoReading.
+//   - Forecast keeps its fields and their types. Other code uses them.
 package forecast
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 )
@@ -26,6 +40,9 @@ type Forecast struct {
 	Conditions []string `json:"conditions"`
 }
 
+// ErrNoReading means that the station answered without a temperature.
+var ErrNoReading = errors.New("no temperature reading")
+
 // GetForecast fetches and decodes the forecast at url.
 func GetForecast(client *http.Client, url string) (Forecast, error) {
 	resp, err := client.Get(url)
@@ -36,9 +53,16 @@ func GetForecast(client *http.Client, url string) (Forecast, error) {
 	if resp.StatusCode != http.StatusOK {
 		return Forecast{}, fmt.Errorf("get %s: %s", url, resp.Status)
 	}
-	var f Forecast
-	if err := json.NewDecoder(resp.Body).Decode(&f); err != nil {
+	var body struct {
+		City       string   `json:"city"`
+		TempC      *float64 `json:"temp_c"` // nil when there is none
+		Conditions []string `json:"conditions"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
 		return Forecast{}, fmt.Errorf("decode forecast: %w", err)
 	}
-	return f, nil
+	if body.TempC == nil {
+		return Forecast{}, fmt.Errorf("forecast for %q: %w", body.City, ErrNoReading)
+	}
+	return Forecast{City: body.City, TempC: *body.TempC, Conditions: body.Conditions}, nil
 }

@@ -1,8 +1,8 @@
 // Anything beyond a plain GET needs a *http.Request you build yourself, and
-// most APIs then want headers: what you are sending and who you are. They
-// live on the request and must be in place before client.Do sends it.
+// most APIs then want headers: what you are sending and who you are. Set
+// them on the request before client.Do sends it.
 // Header names are case-insensitive, so "content-type" and "Content-Type"
-// are the same header.
+// are the same header. A bearer token is sent as "Authorization: Bearer TOKEN".
 //
 // Ask yourself: How does the server know how to read the body you send?
 //

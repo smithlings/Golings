@@ -5,7 +5,8 @@
 // with the request is in the response itself, as a number and as text such
 // as "503 Service Unavailable".
 //
-// Ask yourself: Why does client.Get return no error for a 503 response?
+// Ask yourself: What would a caller do with a page that says "503 Service
+// Unavailable" if it came back as the quote?
 //
 // Done when: Quote returns an error that mentions the status for any answer
 // other than 200 OK, and no quote.

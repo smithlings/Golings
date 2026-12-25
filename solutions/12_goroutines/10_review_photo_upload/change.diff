@@ -1,0 +1,88 @@
+=== album.go
+   1  // Package album sends the photos of an album to a server.
+   2  package album
+   3
+     -import "fmt"
+   4 +import (
+   5 +	"fmt"
+   6 +	"sync"
+   7 +)
+   8
+   9  // Album is one album of a customer.
+  10  type Album struct {
+  11 +	mu   sync.Mutex
+  12  	sent int
+  13  }
+  14
+  15  // Upload sends the photos to the server and returns their links. The page shows the
+  16  // photos in the order of the links. An error names the photo that was not sent.
+  17  func (a *Album) Upload(photos []string, send func(photo string) (link string, err error)) ([]string, error) {
+  18  	var links []string
+  19 +	var failed error
+  20 +	var wg sync.WaitGroup
+  21  	for _, photo := range photos {
+     -		link, err := send(photo)
+     -		if err != nil {
+     -			return nil, fmt.Errorf("upload %s: %w", photo, err)
+     -		}
+     -		links = append(links, link)
+     -		a.sent++
+  22 +		wg.Go(func() {
+  23 +			link, err := send(photo)
+  24 +
+  25 +			a.mu.Lock()
+  26 +			if err != nil {
+  27 +				failed = fmt.Errorf("upload %s: %w", photo, err)
+  28 +				return
+  29 +			}
+  30 +			links = append(links, link)
+  31 +			a.sent++
+  32 +			a.mu.Unlock()
+  33 +		})
+  34  	}
+  35 +	wg.Wait()
+  36 +
+  37 +	if failed != nil {
+  38 +		return nil, failed
+  39 +	}
+  40  	return links, nil
+  41  }
+  42
+     -// Sent returns how many photos were sent.
+  43 +// Sent returns how many photos were sent. The page asks once a second and
+  44 +// moves the bar.
+  45  func (a *Album) Sent() int {
+  46  	return a.sent
+  47  }
+
+=== album_test.go
+   1  package album
+   2
+   3  import (
+   4  	"errors"
+   5  	"slices"
+   6  	"testing"
+   7  )
+   8
+   9  func TestUpload(t *testing.T) {
+  10  	var a Album
+  11  	links, err := a.Upload([]string{"beach.jpg", "boat.jpg"}, func(photo string) (string, error) {
+  12  		return "/p/" + photo, nil
+  13  	})
+  14 +	slices.Sort(links) // they finish in any order
+  15  	if want := []string{"/p/beach.jpg", "/p/boat.jpg"}; err != nil || !slices.Equal(links, want) {
+  16  		t.Errorf("Upload = %v, %v; want %v", links, err, want)
+  17  	}
+  18  	if a.Sent() != 2 {
+  19  		t.Errorf("Sent = %d, want 2", a.Sent())
+  20  	}
+  21  }
+  22
+  23  func TestUploadFails(t *testing.T) {
+  24  	var a Album
+  25  	errFull := errors.New("disk full")
+  26  	_, err := a.Upload([]string{"beach.jpg"}, func(string) (string, error) { return "", errFull })
+  27  	if !errors.Is(err, errFull) {
+  28  		t.Errorf("Upload = %v, want %v", err, errFull)
+  29  	}
+  30  }

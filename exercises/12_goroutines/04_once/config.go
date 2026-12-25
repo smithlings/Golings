@@ -11,14 +11,16 @@
 // one is still loading, and what should they get back?
 //
 // Done when: Config returns the settings to every caller, and the settings are
-// loaded only once, even when many request handlers call Config at the same
-// time.
+// loaded only once, on the first call and not when the program starts, even
+// when many request handlers call Config at the same time.
 package once
 
-var loads int // how many times the file was read, checked by the test
+import "sync/atomic"
+
+var loads atomic.Int64 // how many times the file was read, checked by the test
 
 func loadConfig() map[string]string {
-	loads++
+	loads.Add(1)
 	return map[string]string{"region": "eu-west-1", "log_level": "info"}
 }
 

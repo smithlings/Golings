@@ -5,6 +5,17 @@ import (
 	"testing"
 )
 
+// loadsAtStart is how often the config was loaded before any test ran.
+var loadsAtStart int64
+
+func init() { loadsAtStart = loads.Load() }
+
+func TestConfigLoadsOnFirstUse(t *testing.T) {
+	if loadsAtStart != 0 {
+		t.Errorf("the config was loaded %d times before anything called Config, want 0", loadsAtStart)
+	}
+}
+
 func TestConfigLoadsOnce(t *testing.T) {
 	var wg sync.WaitGroup
 	for range 50 {
@@ -15,7 +26,7 @@ func TestConfigLoadsOnce(t *testing.T) {
 		})
 	}
 	wg.Wait()
-	if loads != 1 {
-		t.Errorf("the config was loaded %d times, want exactly 1", loads)
+	if n := loads.Load(); n != 1 {
+		t.Errorf("the config was loaded %d times, want exactly 1", n)
 	}
 }

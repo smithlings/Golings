@@ -3,6 +3,7 @@ package resultsbyindex
 import (
 	"slices"
 	"testing"
+	"testing/synctest"
 	"time"
 )
 
@@ -19,4 +20,14 @@ func TestSizesKeepsOrder(t *testing.T) {
 	if !slices.Equal(got, want) {
 		t.Errorf("Sizes() = %v, want %v: sizes[i] must belong to files[i]", got, want)
 	}
+}
+
+func TestSizesIsConcurrent(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		start := time.Now()
+		Sizes(make([]string, 5), func(string) int64 { time.Sleep(time.Second); return 1 })
+		if took := time.Since(start); took >= 5*time.Second {
+			t.Errorf("five files that each take 1s to measure took %v, want less: that is one file after another", took)
+		}
+	})
 }

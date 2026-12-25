@@ -334,6 +334,7 @@ func check(ctx context.Context, dir string, peek bool) result {
 			args = append(args, "-tags", strings.Join(tags, ","))
 		}
 		cmd := exec.CommandContext(ctx, "go", append(args, "./"+filepath.ToSlash(dir))...)
+		cmd.Cancel = func() error { return endTests(cmd.Process) }
 		// After an interrupt, do not wait for a test binary that outlives go.
 		cmd.WaitDelay = time.Second
 		out, err := cmd.CombinedOutput()
@@ -365,6 +366,19 @@ func check(ctx context.Context, dir string, peek bool) result {
 		r.judge = judge(dir)
 	}
 	return r
+}
+
+// endTests ends go test. On Windows it ends the test binary too, which would
+// otherwise go on and keep its folder from being deleted.
+func endTests(goTest *os.Process) error {
+	if runtime.GOOS == "windows" {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if exec.CommandContext(ctx, "taskkill", "/T", "/F", "/PID", strconv.Itoa(goTest.Pid)).Run() == nil {
+			return nil
+		}
+	}
+	return goTest.Kill()
 }
 
 // quietFor is how long checkOne prints nothing.

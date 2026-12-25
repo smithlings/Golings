@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 )
 
 // The first line of a wrong solution says what is wrong with it. The second
@@ -187,7 +188,7 @@ func withOverlay(sol, dir string, use func(scratch string) error) (err error) {
 		return err
 	}
 	defer func() {
-		if rmErr := os.RemoveAll(tmp); err == nil {
+		if rmErr := removeScratch(tmp); err == nil {
 			err = rmErr
 		}
 	}()
@@ -226,6 +227,17 @@ func withOverlay(sol, dir string, use func(scratch string) error) (err error) {
 		return err
 	}
 	return use(scratch)
+}
+
+// removeScratch deletes dir. Windows can hold the files of a program for a moment
+// after its end, so there it tries again for about two seconds.
+func removeScratch(dir string) error {
+	err := os.RemoveAll(dir)
+	for try := 0; err != nil && runtime.GOOS == "windows" && try < 20; try++ {
+		time.Sleep(100 * time.Millisecond)
+		err = os.RemoveAll(dir)
+	}
+	return err
 }
 
 // rewriteImports points imports of the package at from, or below it, to the

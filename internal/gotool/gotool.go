@@ -4,6 +4,7 @@
 package gotool
 
 import (
+	"bytes"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -17,12 +18,16 @@ import (
 // the combined output. It never goes online: a wrong import path has to fail
 // here and at once, not on somebody's server.
 func Try(dir string, env []string, args ...string) (string, error) {
+	out, err := command(dir, env, args).CombinedOutput()
+	return string(out), err
+}
+
+func command(dir string, env, args []string) *exec.Cmd {
 	cmd := exec.Command("go", args...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "GOWORK=off", "GOPROXY=off", "GOFLAGS="+modFlag(dir), "CGO_ENABLED=0")
 	cmd.Env = append(cmd.Env, env...)
-	out, err := cmd.CombinedOutput()
-	return string(out), err
+	return cmd
 }
 
 // modFlag lets the go command complete the go.mod and go.sum of a nested
@@ -49,14 +54,18 @@ func modFlag(dir string) string {
 	return "-mod=mod"
 }
 
-// Run runs `go args...` in dir and stops the test with the output if it fails.
+// Run runs `go args...` in dir and returns its standard output. If it fails, Run
+// stops the test with all that it printed. Notes on standard error are left out:
+// go doc writes some for each module that was never downloaded.
 func Run(t testing.TB, dir string, args ...string) string {
 	t.Helper()
-	out, err := Try(dir, nil, args...)
-	if err != nil {
-		t.Fatalf("go %s in %s failed:\n%s", strings.Join(args, " "), dir, out)
+	var out, notes bytes.Buffer
+	cmd := command(dir, nil, args)
+	cmd.Stdout, cmd.Stderr = &out, &notes
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("go %s in %s failed:\n%s%s", strings.Join(args, " "), dir, &out, &notes)
 	}
-	return out
+	return out.String()
 }
 
 // Packages lists the packages of the module in dir, relative to the module

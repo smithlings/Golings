@@ -11,6 +11,7 @@ package port
 
 import (
 	"errors"
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -73,20 +74,50 @@ func TestIdioms(t *testing.T) {
 		if err != nil || s == "" {
 			return true
 		}
-		line := fset.Position(lit.Pos()).Line
-		first, size := utf8.DecodeRuneInString(s)
-		second, _ := utf8.DecodeRuneInString(s[size:])
-		if unicode.IsUpper(first) && unicode.IsLower(second) {
-			t.Errorf("line %d: error string %q starts with a capital letter, but it will be read after a colon in a longer message", line, s)
-		}
-		if last, _ := utf8.DecodeLastRuneInString(s); strings.ContainsRune(".!?:\n", last) {
-			t.Errorf("line %d: error string %q ends with %q, so a wrapped message gets punctuation in the middle", line, s, last)
-		}
-		if strings.Contains(strings.ToLower(s), "failed to") {
-			t.Errorf(`line %d: error string %q says "failed to". Every layer that wraps it would say the same, and an error already means something failed`, line, s)
+		for _, problem := range problems(s) {
+			t.Errorf("line %d: error string %q %s", fset.Position(lit.Pos()).Line, s, problem)
 		}
 		return true
 	})
+}
+
+// TestErrorText looks at the errors themselves, wherever their text comes from.
+func TestErrorText(t *testing.T) {
+	texts := map[string]error{"ErrOutOfRange": ErrOutOfRange}
+	for _, s := range []string{"0", "99999", "http", ""} {
+		_, err := ParsePort(s)
+		texts[fmt.Sprintf("the error from ParsePort(%q)", s)] = err
+	}
+	for _, addr := range []string{"db", "db:0", "db:http"} {
+		_, _, err := ParseListen(addr)
+		texts[fmt.Sprintf("the error from ParseListen(%q)", addr)] = err
+	}
+	for what, err := range texts {
+		if err == nil {
+			t.Errorf("%s is nil, want an error", what)
+			continue
+		}
+		for _, problem := range problems(err.Error()) {
+			t.Errorf("%s, %q, %s", what, err, problem)
+		}
+	}
+}
+
+// problems lists what is wrong with s as the text of an error.
+func problems(s string) []string {
+	var found []string
+	first, size := utf8.DecodeRuneInString(s)
+	second, _ := utf8.DecodeRuneInString(s[size:])
+	if unicode.IsUpper(first) && unicode.IsLower(second) {
+		found = append(found, "starts with a capital letter, but it will be read after a colon in a longer message")
+	}
+	if last, _ := utf8.DecodeLastRuneInString(s); strings.ContainsRune(".!?:\n", last) {
+		found = append(found, fmt.Sprintf("ends with %q, so a wrapped message gets punctuation in the middle", last))
+	}
+	if strings.Contains(strings.ToLower(s), "failed to") {
+		found = append(found, `says "failed to". Every layer that wraps it would say the same, and an error already means something failed`)
+	}
+	return found
 }
 
 func isCall(call *ast.CallExpr, pkg, name string) bool {

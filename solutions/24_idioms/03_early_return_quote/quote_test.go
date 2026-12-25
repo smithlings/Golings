@@ -11,11 +11,21 @@ package quote
 
 import (
 	"errors"
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"strings"
 	"testing"
 )
+
+// wantErr says in words which error a test wants.
+func wantErr(err error) string {
+	if err == nil {
+		return "no error"
+	}
+	return fmt.Sprintf("an error that wraps %q", err)
+}
 
 func TestQuote(t *testing.T) {
 	tests := []struct {
@@ -23,27 +33,67 @@ func TestQuote(t *testing.T) {
 		want    int
 		wantErr error
 	}{
-		{Order{"DE", 1, false}, 599, nil},
-		{Order{"DE", 1000, false}, 599, nil},
-		{Order{"DE", 1001, false}, 699, nil},
-		{Order{"FR", 2500, true}, 2298, nil},
-		{Order{"DE", 30000, false}, 3499, nil},
-		{Order{"DE", 30001, false}, 0, ErrTooHeavy},
-		{Order{"US", 500, false}, 0, ErrNoRoute},
-		{Order{"", 500, false}, 0, ErrNoCountry},
-		{Order{"DE", 0, false}, 0, ErrBadWeight},
-		{Order{"FR", -200, true}, 0, ErrBadWeight},
+		{Order{"DE", 1, false, false}, 599, nil},
+		{Order{"DE", 1000, false, false}, 599, nil},
+		{Order{"DE", 1001, false, false}, 699, nil},
+		{Order{"FR", 2500, true, false}, 2298, nil},
+		{Order{"DE", 30000, false, false}, 3499, nil},
+		{Order{"DE", 30001, false, false}, 0, ErrTooHeavy},
+		{Order{"US", 500, false, false}, 0, ErrNoRoute},
+		{Order{"", 500, false, false}, 0, ErrNoCountry},
+		{Order{"DE", 0, false, false}, 0, ErrBadWeight},
+		{Order{"FR", -200, true, false}, 0, ErrBadWeight},
 	}
 	for _, tc := range tests {
 		got, err := Quote(tc.order)
 		if !errors.Is(err, tc.wantErr) {
-			t.Errorf("Quote(%+v) error = %v, want %v", tc.order, err, tc.wantErr)
+			t.Errorf("Quote(%+v) error = %v, want %s", tc.order, err, wantErr(tc.wantErr))
 			continue
 		}
 		if got != tc.want {
 			t.Errorf("Quote(%+v) = %d, want %d", tc.order, got, tc.want)
 		}
 	}
+}
+
+func TestTotal(t *testing.T) {
+	good, cancelled := Order{Country: "DE", WeightGrams: 1000}, Order{Cancelled: true}
+	noRoute, tooHeavy := Order{Country: "US", WeightGrams: 500}, Order{Country: "DE", WeightGrams: 40000}
+	for _, tc := range []struct {
+		name    string
+		orders  []Order
+		want    int
+		wantErr error
+		names   string // the order that the error must name
+	}{
+		{"no orders", nil, 0, nil, ""},
+		{"two orders", []Order{good, good}, 1198, nil, ""},
+		{"a cancelled order costs nothing and is not checked", []Order{cancelled, good}, 599, nil, ""},
+		{"a bad order", []Order{good, noRoute, good}, 0, ErrNoRoute, "order 2"},
+		{"a cancelled order counts in the number", []Order{cancelled, good, noRoute}, 0, ErrNoRoute, "order 3"},
+		{"two bad orders", []Order{good, tooHeavy, noRoute}, 0, ErrTooHeavy, "order 2"},
+	} {
+		got, err := Total(tc.orders)
+		if got != tc.want || !errors.Is(err, tc.wantErr) {
+			t.Errorf("%s: Total = %d, %v, want %d and %s", tc.name, got, err, tc.want, wantErr(tc.wantErr))
+		} else if err != nil && !strings.Contains(err.Error(), tc.names) {
+			t.Errorf("%s: Total error = %q, want it to name %q", tc.name, err, tc.names)
+		}
+	}
+}
+
+// leaves reports whether a block ends by leaving it.
+func leaves(b *ast.BlockStmt) bool {
+	if len(b.List) == 0 {
+		return false
+	}
+	switch s := b.List[len(b.List)-1].(type) {
+	case *ast.ReturnStmt:
+		return true
+	case *ast.BranchStmt:
+		return s.Tok == token.CONTINUE
+	}
+	return false
 }
 
 // TestIdioms reads quote.go and reports how deep the if statements nest.
@@ -73,6 +123,9 @@ func TestIdioms(t *testing.T) {
 			case *ast.IfStmt:
 				visitIf(e, depth)
 			case *ast.BlockStmt:
+				if leaves(ifs.Body) {
+					t.Errorf("%s, line %d: the if above this else already left, so the else is not needed. Without it, the code moves one step to the left", fn.Name.Name, fset.Position(e.Pos()).Line)
+				}
 				walk(e, d)
 			}
 		}

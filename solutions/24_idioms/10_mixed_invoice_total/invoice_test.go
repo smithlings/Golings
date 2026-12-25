@@ -94,6 +94,9 @@ func TestReadCatalog(t *testing.T) {
 		{"MUG-01 12,00", strconv.ErrSyntax},
 		{"MUG-01 1.999", nil},
 		{"MUG-01 -1", nil},
+		{"MUG-01 -0.50", nil},
+		{"MUG-01 1.-5", strconv.ErrSyntax},
+		{"MUG-01 1.+5", strconv.ErrSyntax},
 	}
 	for _, tc := range bad {
 		_, err := ReadCatalog(strings.NewReader(tc.text))

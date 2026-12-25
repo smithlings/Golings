@@ -2,7 +2,7 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## Count who defines the abstraction, and who needs it
 
-Start in testdata/shop with `go vet` and the test file in billing. The
+Start in testdata/shop with store/store.go and the test file in billing. The
 package that implements a type exports a big interface, and billing's fake
 has to cover all of it.
 

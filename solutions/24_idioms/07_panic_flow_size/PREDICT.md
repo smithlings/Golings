@@ -6,15 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## What does ParseSize("512") return, and why?
 
-0 and a nil error. The digit loop runs off the end of a string with no
-unit and panics with index out of range. The recover catches it, but only
-sets err for a badSize, so the runtime panic is swallowed and the zero
-results are returned.
+0 and a nil error. After the last digit the loop reads one more byte, past the
+end of the string, and that panics with "index out of range". The recover in
+ParseSize stops the panic but sets err only for a badSize. So the caller gets
+the zero value of both results.
 
 ## What does ParseSize("") return?
 
-Also 0 and a nil error: s[0] panics on the empty string the same way. An
-empty size reads as zero bytes, with no sign that anything went wrong.
+Also 0 and a nil error, for the same reason: s[0] does not exist in an empty
+string. The caller cannot tell this from a real size of 0.
 
 ## Ready? Write yes below once your answers are final.
 yes

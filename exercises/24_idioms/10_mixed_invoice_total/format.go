@@ -45,9 +45,15 @@ func parseCents(s string) (int, error) {
 	cents := 0
 	if frac != "" {
 		frac += strings.Repeat("0", 2-len(frac))
-		if cents, err = strconv.Atoi(frac); err != nil {
+		// ParseUint, because Atoi would take the sign in "1.-5".
+		n, err := strconv.ParseUint(frac, 10, 0)
+		if err != nil {
 			return 0, fmt.Errorf("price %q: %w", s, err)
 		}
+		cents = int(n)
+	}
+	if strings.HasPrefix(whole, "-") {
+		cents = -cents // the sign covers the decimals too, also in "-0.50"
 	}
 	return euros*100 + cents, nil
 }

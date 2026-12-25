@@ -5,7 +5,7 @@
 // needs no NewX that takes no arguments.
 //
 // Fields are read through a method named for the field, not GetX, and a
-// setter that only assigns is a field with extra steps. Effective Go's
+// setter that only assigns does no more than a field. Effective Go's
 // section "Getters" has the convention; grep the standard library for
 // ") Get" and see how rarely it appears.
 //

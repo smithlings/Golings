@@ -1,7 +1,7 @@
 // I AM NOT DONE
 
-// This code compiles and answers most requests correctly. That is the trap:
-// untidy code hides bugs that tidy code cannot.
+// This code compiles and answers most requests correctly. Untidy code
+// can hide a bug that tidy code would show.
 //
 // Many Go functions return a second result, an ok or an err, that says
 // whether the first one means anything. When it is false or non-nil, the

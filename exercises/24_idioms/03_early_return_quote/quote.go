@@ -1,6 +1,6 @@
 // I AM NOT DONE
 
-// Go code keeps the happy path at the left margin. Check for each problem,
+// Go code keeps the normal path at the left margin. Check for each problem,
 // return as soon as you find one, and carry on unindented. A reader can then
 // read the left edge of a function to see what it does when all goes well,
 // and each error sits next to the check that produced it.
@@ -10,12 +10,24 @@
 // Open almost any function in $(go env GOROOT)/src/strconv or net/url for
 // the usual shape.
 //
-// Done when: Quote gives every Order in the test table its listed cost, or
-// its error (ErrNoCountry, ErrBadWeight, ErrTooHeavy or ErrNoRoute) for
-// errors.Is, and no if in Quote is nested more than two deep.
+// Both functions below hide a mistake in their nesting. Flatten them first, and
+// see whether the mistakes are easier to find.
+//
+// Done when:
+//
+//   - Quote gives every Order in the test table its cost, or its error
+//     (ErrNoCountry, ErrBadWeight, ErrTooHeavy or ErrNoRoute).
+//   - Total adds up the orders that are not cancelled. At the first order that
+//     has no quote, it stops and returns 0 and an error that wraps the one from
+//     Quote and names the order, counted from 1, such as "order 2".
+//   - No if is nested more than two deep, and no else block follows a branch that
+//     ends in return or continue.
 package quote
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 var (
 	ErrNoCountry = errors.New("no destination country")
@@ -29,6 +41,7 @@ type Order struct {
 	Country     string
 	WeightGrams int
 	Express     bool
+	Cancelled   bool
 }
 
 type rate struct{ base, perKg int }
@@ -62,4 +75,23 @@ func Quote(o Order) (int, error) {
 		return 0, ErrNoCountry
 	}
 	return 0, nil
+}
+
+// Total returns the cost of all orders that were not cancelled.
+func Total(orders []Order) (int, error) {
+	total := 0
+	var err error
+	for i, o := range orders {
+		if !o.Cancelled {
+			cost, quoteErr := Quote(o)
+			if quoteErr != nil {
+				err = fmt.Errorf("order %d: %w", i, quoteErr)
+			} else {
+				if cost > 0 {
+					total += cost
+				}
+			}
+		}
+	}
+	return total, err
 }

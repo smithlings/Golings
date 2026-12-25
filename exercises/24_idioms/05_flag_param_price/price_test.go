@@ -13,6 +13,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"go/types"
 	"testing"
 )
 
@@ -67,14 +68,26 @@ func TestIdioms(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Resolving types sees through "type flag bool". Errors are ignored: no
+	// importer is set, so imports fail, but types declared here still resolve.
+	info := &types.Info{Types: map[ast.Expr]types.TypeAndValue{}}
+	conf := types.Config{Error: func(error) {}}
+	conf.Check("price", fset, []*ast.File{file}, info)
 	for _, decl := range file.Decls {
 		fn, ok := decl.(*ast.FuncDecl)
 		if !ok {
 			continue
 		}
 		for _, field := range fn.Type.Params.List {
-			id, ok := field.Type.(*ast.Ident)
-			if !ok || id.Name != "bool" {
+			typ := field.Type
+			if variadic, ok := typ.(*ast.Ellipsis); ok {
+				typ = variadic.Elt
+			}
+			tv, ok := info.Types[typ]
+			if !ok {
+				continue
+			}
+			if b, ok := tv.Type.Underlying().(*types.Basic); !ok || b.Kind() != types.Bool {
 				continue
 			}
 			line := fset.Position(field.Pos()).Line

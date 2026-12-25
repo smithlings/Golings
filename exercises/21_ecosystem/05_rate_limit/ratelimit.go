@@ -14,9 +14,6 @@
 // limiter when you need bursts, one limit shared by several goroutines, or
 // a wait that gives up when the context ends.
 //
-// Ask yourself: When would a ticker be enough, and when do you need the
-// limiter?
-//
 // Done when: a Notifier from NewNotifier sends at most perSecond messages a
 // second after the first burst, and Notify returns an error, without
 // sending more, once ctx's deadline cannot be met.

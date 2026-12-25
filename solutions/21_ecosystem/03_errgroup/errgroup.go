@@ -7,9 +7,6 @@
 // helps work that knows about the cancellation. Plain sync.WaitGroup is
 // enough when nothing can fail.
 //
-// Ask yourself: What happens to the goroutines still running after the first
-// error?
-//
 // Done when: FetchAll returns each size at its url's index with exactly 3
 // fetches running at once, and on the first failure returns that error
 // promptly, with the other fetches cancelled.

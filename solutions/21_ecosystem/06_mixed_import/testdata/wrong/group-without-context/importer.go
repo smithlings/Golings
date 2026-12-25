@@ -1,0 +1,43 @@
+// Wrong: a failed save does not cancel the others.
+
+package importer
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"uuid"
+
+	"golang.org/x/sync/errgroup"
+)
+
+var ErrInvalidName = errors.New("invalid name")
+
+type Student struct {
+	ID   uuid.UUID
+	Name string
+}
+
+type SaveFunc func(ctx context.Context, s Student) error
+
+func Import(ctx context.Context, names []string, save SaveFunc) ([]Student, error) {
+	students := make([]Student, len(names))
+	for i, name := range names {
+		name = strings.TrimSpace(name)
+		if name == "" {
+			return nil, fmt.Errorf("name %d: blank: %w", i, ErrInvalidName)
+		}
+		students[i] = Student{ID: uuid.NewV7(), Name: name}
+	}
+
+	var g errgroup.Group
+	g.SetLimit(4)
+	for _, s := range students {
+		g.Go(func() error { return save(ctx, s) })
+	}
+	if err := g.Wait(); err != nil {
+		return nil, err
+	}
+	return students, nil
+}

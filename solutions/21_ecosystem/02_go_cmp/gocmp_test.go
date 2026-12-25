@@ -46,10 +46,20 @@ func TestSameEmptyIsNil(t *testing.T) {
 }
 
 func TestSameRealDifference(t *testing.T) {
-	a, b := profile(), profile()
-	b.Tags = []string{"math", "poetry"}
-	if Same(a, b) {
-		t.Errorf("profiles with different Tags reported as the same")
+	for field, change := range map[string]func(*Profile){
+		"Handle":   func(p *Profile) { p.Handle = "ada2" },
+		"Name":     func(p *Profile) { p.Name = "Augusta Ada King" },
+		"Tags":     func(p *Profile) { p.Tags = []string{"math", "poetry"} },
+		"Settings": func(p *Profile) { p.Settings = map[string]string{"theme": "light"} },
+	} {
+		a, b := profile(), profile()
+		change(&b)
+		if Same(a, b) {
+			t.Errorf("profiles with a different %s reported as the same", field)
+		}
+		if Diff(a, b) == "" {
+			t.Errorf("Diff of profiles with a different %s is empty", field)
+		}
 	}
 }
 

@@ -21,8 +21,8 @@
 // a clear message reads as well. testify makes sense when your team already
 // uses it.
 //
-// Ask yourself: Which failure should stop the test, and which should let it
-// keep checking?
+// check_test.go runs your tests against broken copies of the code below, and
+// they must fail on each.
 //
 // Done when: invoice_test.go passes against this code, still checks
 // everything it checks now about ParseLine, Total and ErrBadLine, and

@@ -1,24 +1,41 @@
 # YAML cannot be indented with tabs, so this file uses spaces.
+
+# These two are for people who change the course. They run only in a clone where
+# somebody has said so: git config golings.author true
 pre-commit:
+  only: &authors
+    - run: git config --get golings.author true
   commands:
     gofmt:
       glob: "*.go"
       run: test -z "$(gofmt -l {staged_files})"
     vet:
-      glob: "{cmd,solutions}/**/*.go"
-      run: go vet ./cmd/... ./solutions/...
+      glob: "{cmd,internal,solutions}/**/*.go"
+      run: go vet ./cmd/... ./internal/... ./solutions/...
     headers:
       glob: "{exercises,solutions}/**/*.go"
       run: go run ./cmd/golings verify headers > /dev/null
+    paths:
+      glob: "*.{go,md}"
+      run: go run ./cmd/golings verify paths > /dev/null
 
 commit-msg:
+  only: *authors
   commands:
     conventional:
       run: |
-        head -n1 {1} | grep -qE '^(feat|fix|docs|chore|refactor|test|ci)(\([a-z0-9_-]+\))?!?: [a-z]'
+        types='feat|fix|docs|chore|refactor|test|ci'
+        head -n1 {1} | grep -qE "^(Merge |Revert \"|($types)(\([a-z0-9_-]+\))?!?: [a-z])" && exit 0
+        echo "This commit message was refused:"
+        echo "  $(head -n1 {1})"
+        echo "The first line has to look like one of these:"
+        echo "  fix: name the failing test in the hint"
+        echo "  feat(19_databases): add an exercise about indexes"
+        echo "Types: $types. A small letter follows the colon."
+        exit 1
 
-# The repo changes often. These hooks fetch the upstream branch and say when
-# you are behind it. They never pull or change your files.
+# These are for everybody who installs lefthook. They say when the branch is behind
+# its upstream.
 pre-push:
   commands:
     behind:

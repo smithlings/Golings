@@ -1,2 +1,4 @@
 # Keep LF on every platform: gofmt -l flags CRLF, and the runner compares text line by line.
 * text=auto eol=lf
+# Git histories for the exercises about git.
+*.bundle binary

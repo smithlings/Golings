@@ -2,7 +2,17 @@
 *.pdf
 /golings
 
+# Compiled tests, which go test -cpuprofile leaves behind.
+*.test
+
 # What the runner records about your progress.
 /.golings/
+
+# Scratch copies of verify wrong, verify sound and verify compare, left only if
+# one of them is killed.
+/_wrong-*/
+/_compare-*/
+/extras/*/_wrong-*/
+/extras/*/_compare-*/
 
 interior/

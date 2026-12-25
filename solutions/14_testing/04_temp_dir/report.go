@@ -10,7 +10,8 @@
 //	t.Cleanup(srv.Close)
 //
 // check_test.go runs TestWrite with its own TMPDIR and fails if the test
-// leaves anything behind in it.
+// leaves anything behind in it, or here. It also runs TestWrite against broken copies
+// of Write, which TestWrite must fail.
 //
 // TestWrite makes its directory with os.MkdirTemp and never removes it, so
 // every run leaves another one in /tmp.
@@ -19,7 +20,8 @@
 // directory instead?
 //
 // Done when: TestWrite in report_test.go still checks the file Write
-// produces, passes, and leaves nothing behind in the temp directory.
+// produces, passes, and leaves nothing behind, neither in the temp directory
+// nor in the directory of this exercise.
 package report
 
 import (

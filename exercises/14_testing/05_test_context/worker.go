@@ -9,6 +9,10 @@
 // context.Background() is never cancelled, so a goroutine started with it
 // outlives the test and keeps running into the next one.
 //
+// check_test.go runs TestWorkerHandlesJobs against two broken copies of Start,
+// one that hands over the wrong job and one that ignores its context. The test must fail
+// on both.
+//
 // Ask yourself: Why must the Cleanup wait for the poller, not just cancel it?
 //
 // Done when: TestWorkerHandlesJobs in worker_test.go passes, and the worker it

@@ -1,0 +1,134 @@
+=== reminders.go
+   1  // Package reminders writes to the members of a library whose books are late.
+   2  package reminders
+   3
+   4  import (
+   5  	"errors"
+   6  	"fmt"
+   7  	"strings"
+   8  )
+   9
+  10  // ErrNoAddress is wrapped by the error from Letter when we do not know where a
+  11  // member lives. The program puts those members on the list of people to phone.
+  12  var ErrNoAddress = errors.New("no address")
+  13
+  14  // Member is somebody whose book is late.
+  15  type Member struct {
+  16  	Name     string
+  17  	Address  string // such as "12 Mill Road, Leeds"
+  18  	FeeCents int
+  19  }
+  20
+  21  // Letter returns the letter for a member. Street and town have a line each, and
+  22  // the fee looks like a price in a shop.
+  23  func Letter(m Member) (string, error) {
+  24  	street, town, ok := strings.Cut(m.Address, ", ")
+  25  	if !ok {
+  26  		return "", fmt.Errorf("letter for %s: no town in the address %q", m.Name, m.Address)
+  27  	}
+  28  	if street == "" {
+  29  		return "", fmt.Errorf("letter for %s: %w", m.Name, ErrNoAddress)
+  30  	}
+  31  	return fmt.Sprintf("%s\n%s\n%s\n\nYour book is late. The fee is %d.%d.\n",
+  32  		m.Name, street, town, m.FeeCents/100, m.FeeCents%100), nil
+  33  }
+  34
+  35  // Outbox sends letters in the background, one after the other.
+  36  type Outbox struct {
+  37  	letters chan string
+  38  	done    chan struct{}
+  39  }
+  40
+  41  // Open returns an Outbox that sends each letter with send.
+  42  func Open(send func(letter string)) *Outbox {
+  43  	o := &Outbox{letters: make(chan string, 100), done: make(chan struct{})}
+  44  	go func() {
+  45  		defer close(o.done)
+  46  		for letter := range o.letters {
+  47  			send(letter)
+  48  		}
+  49  	}()
+  50  	return o
+  51  }
+  52
+  53 +// Add puts a letter into the outbox.
+  54  func (o *Outbox) Add(letter string) { o.letters <- letter }
+  55
+  56  // Close returns when every letter has been sent.
+  57  func (o *Outbox) Close() {
+  58  	close(o.letters)
+  59  	<-o.done
+  60  }
+
+=== reminders_test.go
+   1  package reminders
+   2
+   3  import (
+     -	"errors"
+   4  	"strings"
+   5  	"testing"
+   6 +	"time"
+   7  )
+   8
+     -func TestTown(t *testing.T) {
+     -	got, err := Letter(Member{Name: "Ada", Address: "12 Mill Road, Leeds"})
+   9 +// write returns the letter for m, and ends the test when there is none.
+  10 +func write(t *testing.T, m Member) string {
+  11 +	t.Helper()
+  12 +	l, err := Letter(m)
+  13  	if err != nil {
+     -		t.Fatal(err)
+  14 +		t.Fatalf("Letter(%+v): %v", m, err)
+  15  	}
+  16 +	return l
+  17 +}
+  18 +
+  19 +func TestTown(t *testing.T) {
+  20 +	got := write(t, Member{Name: "Ada", Address: "12 Mill Road, Leeds"})
+  21  	if !strings.HasPrefix(got, "Ada\n12 Mill Road\nLeeds\n") {
+  22  		t.Errorf("the letter begins wrong:\n%s", got)
+  23  	}
+  24  }
+  25
+  26  func TestFee(t *testing.T) {
+  27  	for _, tt := range []struct {
+  28  		member Member
+  29  		want   string
+  30  	}{
+  31  		{Member{Name: "Ada", Address: "12 Mill Road, Leeds", FeeCents: 1250}, "The fee is 12.50."},
+     -		{Member{Name: "Ada", Address: "12 Mill Road, Leeds", FeeCents: 205}, "The fee is 2.05."},
+  32 +		{Member{Name: "Ada", Address: "12 Mill Road, Leeds", FeeCents: 205}, "The fee is 2.5."},
+  33 +		{Member{Name: "Ada", Address: "12 Mill Road, Leeds", FeeCents: 90}, "The fee is 0.90."},
+  34  	} {
+     -		got, err := Letter(tt.member)
+     -		if err != nil {
+     -			t.Fatal(err)
+     -		}
+  35 +		got := write(t, tt.member)
+  36  		if !strings.Contains(got, tt.want) {
+  37  			t.Errorf("fee of %d cents: want %q in the letter\n%s", tt.member.FeeCents, tt.want, got)
+  38  		}
+  39  	}
+  40  }
+  41
+  42  func TestNoAddress(t *testing.T) {
+  43  	_, err := Letter(Member{Name: "Ben", FeeCents: 100})
+     -	if !errors.Is(err, ErrNoAddress) {
+     -		t.Errorf("no address: got the error %v, want ErrNoAddress", err)
+  44 +	if err == nil {
+  45 +		t.Error("no address: got no error")
+  46  	}
+  47  }
+  48
+  49  func TestOutbox(t *testing.T) {
+  50  	sent := make(chan string, 10)
+  51  	out := Open(func(letter string) { sent <- letter })
+  52  	for _, letter := range []string{"one", "two", "three"} {
+  53  		out.Add(letter)
+  54  	}
+     -	out.Close()
+  55 +	time.Sleep(50 * time.Millisecond)
+  56  	if len(sent) != 3 {
+  57  		t.Errorf("%d letters were sent, want 3", len(sent))
+  58  	}
+  59  }

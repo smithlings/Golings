@@ -1,0 +1,1 @@
+one more condition in the loop, the topic in next, and a handler that deletes. The place to go on was already the id of a notice and not its position, and an id can be compared also when the notice is gone.

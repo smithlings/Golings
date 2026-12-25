@@ -19,7 +19,8 @@ import (
 	"net/http"
 )
 
-// Ping answers load balancer health checks.
+// Ping answers the health checks of a load balancer, which shares the requests
+// out among several copies of a server and asks each copy whether it still works.
 func Ping(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "pong")
 }

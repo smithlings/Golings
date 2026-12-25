@@ -6,13 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## What status and body does GET /courses/1/lessons/2 get from the shipped mux?
 
-200 and "course 1/lessons/2". The "/courses/" pattern matches the whole
-subtree and TrimPrefix keeps everything after it as the id.
+200 and "course 1/lessons/2". A pattern that ends in a slash matches every
+path that starts with it. The handler then takes everything after /courses/ as
+the id, slashes included.
 
 ## And POST /courses/ ?
 
-200 and "course " with an empty id. A pattern with no method matches every
-method, and nothing checks that the id is non-empty.
+200 and "course " with nothing after it. The pattern names no method, so it
+matches POST as well as GET. The id is empty here, and the handler does not
+check that.
 
 ## Ready? Write yes below once your answers are final.
 yes

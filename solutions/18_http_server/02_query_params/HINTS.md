@@ -1,7 +1,7 @@
 Hints for this exercise, from far to near. Take one at a time.
 
 ## Run it with bad input
-The happy path works. Try a request with no q, or a limit that is not a
+A normal request works. Try a request with no q, or a limit that is not a
 number, and read what comes back.
 
 ## Query values are strings, and http.Error does not stop you

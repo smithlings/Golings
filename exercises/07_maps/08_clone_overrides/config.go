@@ -7,7 +7,7 @@
 // and comparing maps.
 //
 // Done when: WithOverrides returns the defaults with the overrides applied,
-// and defaults is never modified.
+// and defaults is never modified. Either map may be nil.
 package config
 
 // WithOverrides returns defaults with overrides applied on top.

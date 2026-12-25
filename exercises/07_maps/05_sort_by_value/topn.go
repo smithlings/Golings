@@ -3,7 +3,8 @@
 // You cannot sort a map, but you can sort a slice taken from it.
 // slices.SortFunc orders a slice by any comparison you give it: a function
 // of two elements that returns negative, zero or positive, like cmp.Compare.
-// slices.Collect turns an iterator into a slice.
+// maps.Keys(m) gives the keys as an iterator, which is something that a loop can range
+// over. slices.Collect turns an iterator into a slice.
 //
 // Ask yourself: Where does the sort find a word's count, and what decides
 // the order of two words with the same count?

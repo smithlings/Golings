@@ -22,3 +22,13 @@ func TestWithOverrides(t *testing.T) {
 		t.Errorf("defaults changed to %v, want them untouched", defaults)
 	}
 }
+
+func TestWithOverridesNil(t *testing.T) {
+	set := map[string]string{"region": "eu-west-1"}
+	if got := WithOverrides(nil, set); !maps.Equal(got, set) {
+		t.Errorf("WithOverrides(nil, %v) = %v, want %v", set, got, set)
+	}
+	if got := WithOverrides(set, nil); !maps.Equal(got, set) {
+		t.Errorf("WithOverrides(%v, nil) = %v, want %v", set, got, set)
+	}
+}

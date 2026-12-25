@@ -18,7 +18,8 @@ import (
 	"strings"
 )
 
-// Report renders counts as "key=value" lines.
+// Report renders counts as "key=value" lines. The strings.Builder collects them:
+// Fprintf writes into it, and String returns the whole text.
 func Report(counts map[string]int) string {
 	var b strings.Builder
 	for _, key := range slices.Sorted(maps.Keys(counts)) {

@@ -2,7 +2,7 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## Look at the three methods
 
-All three are empty. Add and Has are simple; Missing builds on Has.
+All three are empty. Start with Add and Has. Missing builds on Has.
 
 ## A set is the keys of a map
 

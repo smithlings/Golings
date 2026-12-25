@@ -5,14 +5,15 @@
 // and comparing maps.
 //
 // Done when: WithOverrides returns the defaults with the overrides applied,
-// and defaults is never modified.
+// and defaults is never modified. Either map may be nil.
 package config
 
 import "maps"
 
 // WithOverrides returns defaults with overrides applied on top.
 func WithOverrides(defaults, overrides map[string]string) map[string]string {
-	merged := maps.Clone(defaults)
+	merged := make(map[string]string, len(defaults)+len(overrides))
+	maps.Copy(merged, defaults)
 	maps.Copy(merged, overrides)
 	return merged
 }

@@ -6,7 +6,7 @@
 //		// map[fun:[1] go:[1] is:[1 2] it?:[2]]
 //
 //	  - lines are numbered from 1
-//	  - words come from strings.Fields and are lowercased
+//	  - words come from strings.Fields and are lowercased with strings.ToLower
 //	  - a word that repeats on one line lists that line once
 //
 // Summary renders the index one word per line, words sorted, line numbers

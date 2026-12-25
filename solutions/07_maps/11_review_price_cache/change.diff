@@ -1,0 +1,101 @@
+=== prices.go
+   1  // Package prices asks the supplier what things cost.
+   2  package prices
+   3
+     -import "fmt"
+   4 +import (
+   5 +	"fmt"
+   6 +	"strings"
+   7 +)
+   8
+   9  // Fetch asks the supplier for the price of a product, in cents of the currency.
+  10  // It takes about a second.
+  11  type Fetch func(product, currency string) (int, error)
+  12
+  13  // Desk answers questions about prices.
+  14  type Desk struct {
+  15  	fetch   Fetch
+     -	percent int // what members pay less
+  16 +	percent int            // what members pay less
+  17 +	known   map[string]int // what the supplier said before
+  18  }
+  19
+  20  // New returns a Desk for all customers.
+  21  func New(fetch Fetch) *Desk {
+     -	return &Desk{fetch: fetch}
+  22 +	return &Desk{fetch: fetch, known: map[string]int{}}
+  23  }
+  24
+  25  // NewForMembers returns a Desk for members, who pay percent less.
+  26  func NewForMembers(fetch Fetch, percent int) *Desk {
+  27  	return &Desk{fetch: fetch, percent: percent}
+  28  }
+  29
+  30  // Price returns what the customer pays for product, in cents of the currency.
+  31  func (d *Desk) Price(product, currency string) (int, error) {
+  32 +	if cents, ok := d.known[product]; ok {
+  33 +		return d.reduce(cents), nil
+  34 +	}
+  35  	cents, err := d.fetch(product, currency)
+  36  	if err != nil {
+  37  		return 0, fmt.Errorf("price of %s: %w", product, err)
+  38  	}
+  39 +	d.known[product] = cents
+  40  	return d.reduce(cents), nil
+  41  }
+  42
+  43  func (d *Desk) reduce(cents int) int {
+  44  	return cents - cents*d.percent/100
+  45  }
+  46 +
+  47 +// Known returns the price of each product that we need not ask for again.
+  48 +func (d *Desk) Known() map[string]int {
+  49 +	return d.known
+  50 +}
+  51 +
+  52 +// Count returns how many prices are known. It is 0 for a new Desk.
+  53 +func (d *Desk) Count() int {
+  54 +	return len(d.known)
+  55 +}
+  56 +
+  57 +// Forget drops the prices of all products whose name starts with prefix, so that
+  58 +// they are asked for again. Forget("") drops them all.
+  59 +func (d *Desk) Forget(prefix string) {
+  60 +	for p := range d.known {
+  61 +		if strings.HasPrefix(p, prefix) {
+  62 +			delete(d.known, p)
+  63 +		}
+  64 +	}
+  65 +}
+
+=== prices_test.go
+   1  package prices
+   2
+   3  import "testing"
+   4
+   5  func TestPrice(t *testing.T) {
+   6  	d := New(func(product, currency string) (int, error) { return 1240, nil })
+   7  	if got, err := d.Price("lamp", "EUR"); err != nil || got != 1240 {
+   8  		t.Errorf("Price = %d, %v, want 1240", got, err)
+   9  	}
+  10  }
+  11 +
+  12 +func TestPriceAsksOnce(t *testing.T) {
+  13 +	asked := 0
+  14 +	d := New(func(product, currency string) (int, error) {
+  15 +		asked++
+  16 +		return 1240, nil
+  17 +	})
+  18 +	for range 3 {
+  19 +		if got, err := d.Price("lamp", "EUR"); err != nil || got != 1240 {
+  20 +			t.Errorf("Price = %d, %v, want 1240", got, err)
+  21 +		}
+  22 +	}
+  23 +	if asked != 1 || d.Count() != 1 {
+  24 +		t.Errorf("asked %d times and know %d prices, want 1 and 1", asked, d.Count())
+  25 +	}
+  26 +	d.Forget("la")
+  27 +	if d.Count() != 0 {
+  28 +		t.Errorf("know %d prices after Forget, want 0", d.Count())
+  29 +	}
+  30 +}

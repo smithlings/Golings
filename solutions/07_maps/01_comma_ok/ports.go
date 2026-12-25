@@ -1,9 +1,13 @@
+// A map finds a value by its key. In a map[string]int the keys are strings and the
+// values are ints:
+//
+//	age := ages["ada"]
+//	age, ok := ages["ada"] // ok is false when "ada" is not in the map
+//
 // Reading a missing key from a map does not fail: it returns the value
 // type's zero value. For map[string]int that is 0, which looks like data,
-// and a key that is present can hold 0 as well. Indexing a map can give a
-// second result, a bool, that says which of the two happened; it is
-// conventionally called ok, and Effective Go calls this the "comma ok"
-// idiom.
+// and a key that is present can hold 0 as well. The second result says which of
+// the two happened. Effective Go calls this the "comma ok" idiom.
 //
 // Ask yourself: Can you tell a service that is not registered from one that
 // is registered with port 0?

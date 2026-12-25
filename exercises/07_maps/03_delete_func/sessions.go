@@ -2,7 +2,11 @@
 
 // delete(m, key) removes a key (doing nothing if it is absent) and len(m)
 // counts the keys. Deleting entries while ranging over the same map is
-// allowed in Go.
+// allowed in Go:
+//
+//	for key, value := range m { ... }
+//
+// now.Sub(seen) is the time.Duration between two times. The operator - does not work on them.
 //
 // "Remove everything matching a rule" is common enough that the standard
 // library has a helper for it, for slices and for maps.

@@ -36,7 +36,7 @@ jobs:
       - name: gofmt
         run: test -z "$(gofmt -l .)"
       - name: vet
-        run: go vet ./cmd/... ./solutions/...
+        run: go vet ./cmd/... ./internal/... ./solutions/...
       - name: runner tests
         run: go test ./cmd/... ./internal/...
       - name: solutions pass
@@ -51,3 +51,33 @@ jobs:
         run: go run ./cmd/golings verify hints
       - name: solution headers match the exercises
         run: go run ./cmd/golings verify headers
+      - name: triage, review and first-move keys are proven
+        run: go run ./cmd/golings verify judgement
+      - name: every stage says what it wants and has a reference
+        run: go run ./cmd/golings verify stages
+      - name: the tests reject every stored wrong solution
+        run: go run ./cmd/golings verify wrong
+      - name: the tests accept every stored sound design
+        run: go run ./cmd/golings verify sound
+      - name: every exercise named in a text exists
+        run: go run ./cmd/golings verify paths
+      - name: the extra pack postgres compiles
+        run: go -C extras/postgres vet ./solutions/... ./internal/...
+      # These modes only read files. The tests of the pack need its server, and
+      # setup asks questions, so they run on a computer with a person.
+      - name: the texts of the extra pack postgres
+        run: |
+          for mode in done hints headers paths; do
+            go run ./cmd/golings verify "$mode" postgres
+          done
+      # These packs have no service, so everything about them can run here.
+      - name: the extra packs tracing and deploy
+        run: |
+          for pack in tracing deploy; do
+            go -C "extras/$pack" mod download
+            go -C "extras/$pack" vet ./solutions/... ./internal/...
+            go -C "extras/$pack" run ./internal/try
+            for mode in solutions shipped wrong sound done hints headers paths; do
+              go run ./cmd/golings verify "$mode" "$pack"
+            done
+          done

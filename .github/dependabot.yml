@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: gomod
-    directory: /
+    directories: [/, /extras/postgres, /extras/tracing]
     schedule:
       interval: daily
   - package-ecosystem: github-actions

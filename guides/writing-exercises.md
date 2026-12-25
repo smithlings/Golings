@@ -95,6 +95,8 @@ solutions/<name>/testdata/wrong/<short-name>/   only the files that differ from 
 - One that does not build is reported as BUILD, because the tests never ran.
   Where the lesson is that the compiler refuses the code, start the line with
   `// Wrong, must not compile: <what>`.
+- Where a system cannot show the mistake, a line below the first says why:
+  `// Not on darwin: <why>`. There it may pass. The name is the one of `GOOS`.
 - Keep one per mistake a learner could plausibly make, not one per test row.
 
 ## Sound designs

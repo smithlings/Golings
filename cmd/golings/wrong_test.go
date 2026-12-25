@@ -139,3 +139,16 @@ func TestRewriteImports(t *testing.T) {
 		t.Errorf("rewriteImports:\n%s\nwant\n%s", got, want)
 	}
 }
+
+func TestNotShown(t *testing.T) {
+	dir := t.TempDir()
+	text := "// Wrong: a.\r\n// Not on darwin: no events\r\n\r\npackage y\r\n\r\n// Not on windows: too late\r\n"
+	if err := os.WriteFile(filepath.Join(dir, "y.go"), []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for goos, want := range map[string]string{"darwin": "no events", "windows": "", "linux": ""} {
+		if got := notShown(dir, goos); got != want {
+			t.Errorf("notShown on %s = %q, want %q", goos, got, want)
+		}
+	}
+}

@@ -1,4 +1,6 @@
 // Wrong: has the whole photo in memory and writes it with os.WriteFile. Until that is done, others see a part of it.
+// Not on darwin: only Linux reports every write in a folder, and this one is over in a moment
+// Not on windows: only Linux reports every write in a folder, and this one is over in a moment
 
 package photos
 

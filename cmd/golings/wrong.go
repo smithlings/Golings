@@ -59,6 +59,10 @@ func verifyWrong(ctx context.Context, only string) error {
 			fmt.Printf("skipped  %s: a stage of this exercise is not tested on %s\n", label, runtime.GOOS)
 			continue
 		}
+		if why := notShown(dir, runtime.GOOS); r.passed && why != "" {
+			fmt.Printf("skipped  %s: %s\n", label, why)
+			continue
+		}
 		status, problem := judgeWrong(r, noCompile)
 		if problem == "" {
 			fmt.Printf("ok       %s: %s\n", label, failureReason(r.output))
@@ -78,6 +82,23 @@ func verifyWrong(ctx context.Context, only string) error {
 		return fmt.Errorf("%d wrong solutions are not caught for the right reason", bad)
 	}
 	return nil
+}
+
+// notShown returns why the tests cannot show on goos what is wrong in dir, from
+// a line such as "// Not on darwin: <why>" right below the first one.
+func notShown(dir, goos string) string {
+	files, _ := filepath.Glob(filepath.Join(dir, "*.go"))
+	for _, file := range files {
+		for line := range strings.Lines(readText(file)) {
+			if !strings.HasPrefix(line, "//") {
+				break
+			}
+			if why, ok := strings.CutPrefix(line, "// Not on "+goos+": "); ok {
+				return strings.TrimSpace(why)
+			}
+		}
+	}
+	return ""
 }
 
 // judgeWrong returns a status and a problem, or two empty strings when the

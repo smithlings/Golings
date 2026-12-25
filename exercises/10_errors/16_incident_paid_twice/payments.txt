@@ -1,0 +1,44 @@
+Collected on Tuesday, 24 November.
+
+What the bank took from the two customers:
+
+  day  time      card  number  cents
+  Thu  19:02:11  4417   20418   5800
+  Thu  19:02:16  4417   20419   5800
+  Fri  20:13:40  0932   20533   4200
+  Fri  20:15:02  0932   20536   4200
+
+What stands in our orders:
+
+  number  seats                 cents
+   20419  row 7, seats 11 + 12   5800
+   20536  row 2, seat 4          4200
+
+Our log for these two cards. "pay pressed" is written each time the page calls Checkout:
+
+  Thu 19:02:11 INFO  pay pressed card=4417
+  Thu 19:02:15 WARN  no answer from the bank card=4417
+  Thu 19:02:16 INFO  paid card=4417
+  Fri 20:13:40 INFO  pay pressed card=0932
+  Fri 20:13:44 WARN  no answer from the bank card=0932
+  Fri 20:13:48 WARN  no answer from the bank card=0932
+  Fri 20:13:52 WARN  no answer from the bank card=0932
+  Fri 20:13:52 ERROR shown to the customer: "The bank does not answer. Please try again."
+  Fri 20:15:02 INFO  pay pressed card=0932
+  Fri 20:15:03 INFO  paid card=0932
+
+The new button:
+
+  Mon 09:30 released. A fast double click calls Checkout twice.
+  Fri 12:05 repaired. The button is grey after the first click, until there is a result.
+
+In a normal week the bank does not answer in time for about 40 of our 3,000 payments.
+
+From the manual of the bank:
+
+  3.1  Each payment has a number, which the shop chooses. We take the money for a number once.
+       When a paid number comes again with the same amount, we take nothing and answer
+       "paid", also if it comes with another card: the first card has paid.
+  3.2  We refuse a card only when no money was taken for the number. After that the number is
+       free again, for any card.
+  3.3  If you get no answer from us within 4 seconds, the payment may or may not have been made.

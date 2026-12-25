@@ -2,7 +2,9 @@
 
 // Validation should report every problem at once, so the user can fix them
 // in one round trip. The errors package can combine several errors into
-// one value that errors.Is and errors.As still look inside.
+// one value that errors.Is and errors.As still look inside:
+//
+//	err := errors.Join(errA, errB)
 //
 // Done when: Validate reports every rule an Order fails, each one findable with
 // errors.Is (ErrMissingID, ErrBadQty, ErrBadEmail), reports none of the

@@ -3,6 +3,7 @@ package config
 import (
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -56,5 +57,19 @@ func TestInvalidValuesAllReported(t *testing.T) {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("error %q does not mention %s: every invalid field should be reported", err, want)
 		}
+	}
+}
+
+func TestUnreadableFile(t *testing.T) {
+	dir := t.TempDir() // exists, but a directory cannot be read as a file
+	got, err := Load(dir)
+	if err == nil {
+		t.Fatalf("Load(a directory) = %+v, nil; want an error: only a missing file means Default", got)
+	}
+	if !strings.HasPrefix(err.Error(), "load config "+dir+": ") {
+		t.Errorf("error = %q, want it to start with %q", err, "load config "+dir+": ")
+	}
+	if _, ok := errors.AsType[*fs.PathError](err); !ok {
+		t.Errorf("error = %v, want it to wrap the *fs.PathError from reading", err)
 	}
 }

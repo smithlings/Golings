@@ -12,8 +12,8 @@
 //		return 0, err
 //	}
 //
-// Throwing an error away with _ makes the function lie: it reports success
-// with a zero value that looks like a real answer.
+// Throwing an error away with _ makes the function report success, with a
+// zero value that looks like a real answer.
 //
 // Done when: ReadLimit returns the number and nil for a valid file, and 0
 // with the error for a missing file or contents that are not a number.

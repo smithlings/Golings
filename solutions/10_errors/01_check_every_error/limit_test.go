@@ -1,8 +1,11 @@
 package checkerrors
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 )
 
@@ -19,10 +22,12 @@ func TestReadLimit(t *testing.T) {
 	if n, err := ReadLimit(write(t, "100\n")); err != nil || n != 100 {
 		t.Errorf("ReadLimit(\"100\\n\") = %d, %v; want 100, nil", n, err)
 	}
-	if _, err := ReadLimit(filepath.Join(t.TempDir(), "missing")); err == nil {
-		t.Error("ReadLimit on a missing file returned nil, want the error from os.ReadFile")
+	if n, err := ReadLimit(filepath.Join(t.TempDir(), "missing")); n != 0 || !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("ReadLimit on a missing file = %d, %v; want 0 and the error from os.ReadFile", n, err)
 	}
-	if _, err := ReadLimit(write(t, "unlimited")); err == nil {
-		t.Error(`ReadLimit("unlimited") returned nil, want the error from strconv.Atoi`)
+	for content, want := range map[string]error{"unlimited": strconv.ErrSyntax, "99999999999999999999": strconv.ErrRange} {
+		if n, err := ReadLimit(write(t, content)); n != 0 || !errors.Is(err, want) {
+			t.Errorf("ReadLimit(%q) = %d, %v; want 0 and the error from strconv.Atoi", content, n, err)
+		}
 	}
 }

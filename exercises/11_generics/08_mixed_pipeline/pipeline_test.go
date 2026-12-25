@@ -45,3 +45,25 @@ func TestFilterStopsEarly(t *testing.T) {
 		t.Errorf("first two paid orders = %v, want [o-1 o-3]", first)
 	}
 }
+
+func TestFilterIsLazy(t *testing.T) {
+	pulled := 0
+	source := func(yield func(Order) bool) {
+		for _, o := range orders {
+			pulled++
+			if !yield(o) {
+				return
+			}
+		}
+	}
+	seq := Filter(source, paid)
+	if pulled != 0 {
+		t.Errorf("Filter pulled %d orders before anyone ranged over its result, want 0", pulled)
+	}
+	for range seq {
+		break
+	}
+	if pulled != 1 {
+		t.Errorf("a loop that stopped at the first paid order pulled %d orders, want 1", pulled)
+	}
+}

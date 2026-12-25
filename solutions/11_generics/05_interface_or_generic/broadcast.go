@@ -6,13 +6,23 @@
 //
 // A type parameter pays off when one type has to come back out (a slice of
 // T, a map of K to V) or when you need operators like < and +. When a
-// function only calls methods on its values, ask what the type parameter
-// buys.
+// function only calls methods on its values, ask whether it needs a
+// type parameter.
 //
-// Read the compiler error: one call passes two different writer types.
+// Read the compiler errors. Somebody chose one tool for each function below, and
+// both choices make trouble for the callers in the test.
 //
-// Done when: Broadcast writes the message to every writer it is given, even
-// a mix such as a *bytes.Buffer and a *strings.Builder in one call.
+// Ask yourself: What does each caller do with the value that it gets back?
+//
+// Done when:
+//
+//   - Broadcast writes the message to every writer it is given, even a mix such
+//     as a *bytes.Buffer and a *strings.Builder in one call. It stops at the
+//     first error and returns it.
+//   - Latest takes a []Release or a []Document and returns the item with the
+//     highest Version as a Release or a Document. The caller needs no type
+//     assertion. Of two equal versions, the first one wins.
+//   - For an empty slice, Latest returns the zero value and false.
 package broadcast
 
 import "io"
@@ -25,4 +35,24 @@ func Broadcast(msg string, writers ...io.Writer) error {
 		}
 	}
 	return nil
+}
+
+// Versioned is anything with a version number.
+type Versioned interface {
+	Version() int
+}
+
+// Latest returns the item with the highest version.
+func Latest[T Versioned](items []T) (T, bool) {
+	if len(items) == 0 {
+		var zero T
+		return zero, false
+	}
+	latest := items[0]
+	for _, item := range items {
+		if item.Version() > latest.Version() {
+			latest = item
+		}
+	}
+	return latest, true
 }

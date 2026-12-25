@@ -6,13 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## Which idea from an earlier chapter do you think this is?
 
-Nil versus empty slices (chapter 05). A nil slice encodes as JSON null,
-an empty one as [].
+Nil and empty slices, from 05_slices/08: JSON writes the first as null and the
+second as [].
 
 ## Where in the code?
 
-The var out []T line in Filter. When nothing matches, out stays nil.
-Map already makes its slice, which is why it behaves.
+The line var out []T in Filter. It makes a nil slice, and when nothing
+matches, nothing is ever appended, so out is still nil at the end. Map is
+correct because it starts with make. Start Filter with out := []T{} in the
+same way.
 
 ## Ready? Write yes below once your answers are final.
 yes

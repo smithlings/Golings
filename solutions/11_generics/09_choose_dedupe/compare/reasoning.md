@@ -17,6 +17,6 @@ list must keep the last repeat instead of the first, or stop after 10
 entries: {b} changes one place and both lists follow, while {a} needs the
 same edit twice, and it is easy to do it once.
 
-Neither is wrong. A type parameter removes a copy, and a copy that has to
-change on its own is cheaper than a helper that has to serve two masters.
-Ask whether the next change will treat the two lists alike.
+A type parameter removes a copy, and a copy that has to change on its own is
+cheaper than a helper that has to do two jobs. Ask whether the next change
+will treat the two lists alike.

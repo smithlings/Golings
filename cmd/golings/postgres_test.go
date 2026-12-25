@@ -86,6 +86,10 @@ func bystander(t *testing.T, name string) (process int) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(file, "600")
+	if runtime.GOOS == "linux" {
+		// In newer systems sleep is one program for many commands, which looks at this name.
+		cmd.Args[0] = "sleep"
+	}
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +105,11 @@ func bystander(t *testing.T, name string) (process int) {
 		}
 	})
 	for programOf(t.Context(), cmd.Process.Pid) != name { // until it has its name
-		time.Sleep(10 * time.Millisecond)
+		select {
+		case <-ended:
+			t.Fatalf("the stand-in for %s ended at once", name)
+		case <-time.After(10 * time.Millisecond):
+		}
 	}
 	return cmd.Process.Pid
 }
@@ -578,6 +586,57 @@ func TestContainer(t *testing.T) {
 }
 
 // A copy of the repo has the same server.json, and the name may belong to anybody.
+// throughALink makes the temporary folders of t lie behind a link, as they do on
+// a Mac, and returns the link.
+func throughALink(t *testing.T) (link string) {
+	t.Helper()
+	link = filepath.Join(t.TempDir(), "link")
+	if err := os.Symlink(t.TempDir(), link); err != nil {
+		t.Fatal(err)
+	}
+	return link
+}
+
+// The way to the repo leads through a link. The folder has one name before and after
+// it is made, or our own container counts as that of somebody else.
+func TestRepoBehindALink(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the stand-ins are shell scripts, and a link needs special rights")
+	}
+	link := throughALink(t)
+	t.Run("container", func(t *testing.T) {
+		t.Setenv("TMPDIR", link)
+		TestContainer(t)
+	})
+	t.Run("programs", func(t *testing.T) {
+		t.Setenv("TMPDIR", link)
+		TestFindPrograms(t)
+	})
+	t.Run("another repo under the same name", func(t *testing.T) {
+		bin := fakeDocker(t)
+		one, two, name := t.TempDir(), t.TempDir(), filepath.Join(t.TempDir(), "repo")
+		if err := os.Symlink(one, name); err != nil {
+			t.Fatal(err)
+		}
+		t.Chdir(name)
+		s := containerUp(t, bin)
+		if err := s.ours(t.Context()); err != nil {
+			t.Errorf("our container: %v", err)
+		}
+		// Now the name leads to a copy of the repo, with the same server.json.
+		if err := os.CopyFS(two, os.DirFS(one)); err != nil {
+			t.Fatal(err)
+		}
+		if err := errors.Join(os.Remove(name), os.Symlink(two, name)); err != nil {
+			t.Fatal(err)
+		}
+		t.Chdir(name)
+		if err := s.ours(t.Context()); err == nil || !strings.Contains(err.Error(), "left alone") {
+			t.Errorf("the container of the original counts as that of the copy: %v", err)
+		}
+	})
+}
+
 func TestContainerOfSomebodyElse(t *testing.T) {
 	for _, labels := range []string{"true postgres /another/copy", "true  ", "true mysql /x"} {
 		bin := fakeDocker(t)

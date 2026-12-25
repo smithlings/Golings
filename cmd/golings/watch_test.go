@@ -227,7 +227,7 @@ func TestWatchFrom(t *testing.T) {
 	})
 	typing(t)
 	screen, end := watchingArgs(t, t.Context(), "02_z")
-	screen("[2/2]  exercises/02_z/01_a")
+	screen("[2/2]  " + filepath.FromSlash("exercises/02_z/01_a"))
 	screen("Watching for changes")
 	write(t, "exercises/02_z/01_a", map[string]string{"y.go": solvedY})
 	got := end()

@@ -218,14 +218,26 @@ const (
 )
 
 func ownFolder() (string, error) {
-	path, err := filepath.Abs(postgresPack.state())
+	path, err := realPath(postgresPack.state())
+	return filepath.ToSlash(path), err
+}
+
+// realPath is the full path without links. The end of it need not be there yet: a
+// folder has the same name before and after it is made. On a Mac, /var is a link.
+func realPath(path string) (string, error) {
+	path, err := filepath.Abs(path)
 	if err != nil {
 		return "", err
 	}
-	if real, err := filepath.EvalSymlinks(path); err == nil {
-		path = real
+	real, err := filepath.EvalSymlinks(path)
+	if !errors.Is(err, fs.ErrNotExist) || isLink(path) || filepath.Dir(path) == path {
+		return real, err
 	}
-	return filepath.ToSlash(path), nil
+	parent, err := realPath(filepath.Dir(path))
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(parent, filepath.Base(path)), nil
 }
 
 var errNoContainer = errors.New("it is not running")

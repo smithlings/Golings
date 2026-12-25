@@ -98,7 +98,7 @@ func TestModulesThatAreNotThere(t *testing.T) {
 	}
 	var said bytes.Buffer
 	w := newWalk(strings.NewReader("no\n"), &said)
-	if err := demo.setup(t.Context(), w); err != errStopped || w.did || !strings.Contains(said.String(), "go -C extras/demo mod download") {
+	if err := demo.setup(t.Context(), w); err != errStopped || w.did || !strings.Contains(said.String(), "go -C "+filepath.FromSlash("extras/demo")+" mod download") {
 		t.Errorf("setup, with the answer no: %v\n%s", err, &said)
 	}
 	if _, err := os.Stat(demo.onFile()); err == nil {

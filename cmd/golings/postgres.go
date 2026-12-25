@@ -193,9 +193,12 @@ func findPrograms(ctx context.Context, major int) (best programs, ok bool, unfit
 		found, _ := filepath.Glob(pattern)
 		dirs = append(dirs, found...)
 	}
-	for _, dir := range dirs {
+	for i, dir := range dirs {
 		if _, err := os.Stat(exe(dir, "pg_ctl")); err != nil {
 			continue
+		}
+		if slices.ContainsFunc(dirs[:i], func(d string) bool { return sameFolder(d, dir) }) {
+			continue // another name of a folder that was looked at
 		}
 		out, err := command(ctx, exe(dir, "postgres"), "--version") // postgres (PostgreSQL) 17.11 (Debian ...)
 		words := strings.Fields(out)

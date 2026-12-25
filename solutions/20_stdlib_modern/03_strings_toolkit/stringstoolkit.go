@@ -11,7 +11,7 @@
 //
 // Done when: Words splits on any run of spaces and tabs with no empty words,
 // and ParseHeader returns the trimmed name and value, keeps any ':' in the
-// value (a URL), and reports ok false for a line without ':'.
+// value (a URL), and returns "", "", false for a line without ':'.
 package stringstoolkit
 
 import "strings"

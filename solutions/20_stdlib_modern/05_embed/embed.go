@@ -5,10 +5,8 @@
 // Since Go 1.16 the embed package lets a build compile files into the
 // binary, so nothing is read from disk at run time. A single file fits a
 // string or []byte; an embed.FS holds many files. A template that never
-// changes can be parsed once, at package level.
-//
-// Ask yourself: What breaks if the program reads the file at run time from
-// another directory?
+// changes can be parsed once, at package level. {{.Name}} in a template
+// is the field Name of the value it renders; go doc text/template has the rest.
 //
 // Done when: Welcome renders templates/welcome.txt for a Student even when
 // the program runs from a different directory.

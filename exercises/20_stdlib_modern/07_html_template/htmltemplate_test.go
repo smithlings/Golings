@@ -27,3 +27,18 @@ func TestRenderEscapes(t *testing.T) {
 		t.Errorf("want the body escaped as text (&lt;script&gt;), got:\n%s", b.String())
 	}
 }
+
+func TestRenderEscapesAuthor(t *testing.T) {
+	for author, raw := range map[string]string{
+		`x" onmouseover="steal()`: `" onmouseover="`,
+		`<img src=x>`:             `<img`,
+	} {
+		var b strings.Builder
+		if err := Render(&b, Comment{Author: author, Body: "Nice post!"}); err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(b.String(), raw) {
+			t.Errorf("the author %q was written as raw HTML:\n%s\nwant it escaped", author, b.String())
+		}
+	}
+}

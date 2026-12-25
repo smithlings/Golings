@@ -6,11 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## Which idea from an earlier chapter do you think this is?
 
-Reading a map without the comma ok form, so a missing key looks like a real value (07_maps, comma ok).
+The comma ok form, from 07_maps/01: a missing key looks like a real value
+unless you ask.
 
 ## Where in the code?
 
-levels[strings.ToLower(name)] in NewLogger. An unknown name gives the zero Level, which is Info, so the typo is accepted.
+The line level := levels[strings.ToLower(name)] in NewLogger. For a name that
+is not in the map it gives the zero Level, and that is Info. So "verbose"
+gives a logger for Info and no error. Write level, ok := and return an error
+when ok is false.
 
 ## Ready? Write yes below once your answers are final.
 yes

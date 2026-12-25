@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -78,25 +79,27 @@ func TestReadFileWithALongLine(t *testing.T) {
 	}
 }
 
-// Linux shows which files a program has open. On other systems this test is skipped.
+// A new file gets the lowest number that is free, so files that stay open push it up.
+// Windows gives no such numbers. There t.TempDir fails when it cannot delete an open file.
 func TestFileIsClosed(t *testing.T) {
 	for name, content := range map[string]string{"a good file": may, "a file with a bad line": "Bo Lund | Oslo\n"} {
 		path := write(t, content)
+		before := nextNumber(t, path)
 		for range 20 {
 			ReadFile(path)
 		}
-		files, err := os.ReadDir("/proc/self/fd")
-		if err != nil {
-			t.Skip(err)
-		}
-		open := 0
-		for _, f := range files {
-			if to, _ := os.Readlink("/proc/self/fd/" + f.Name()); to == path {
-				open++
-			}
-		}
-		if open > 0 {
+		if open := nextNumber(t, path) - before; open > 0 && runtime.GOOS != "windows" {
 			t.Errorf("%s was read 20 times, and it is still open %d times", name, open)
 		}
 	}
+}
+
+func nextNumber(t *testing.T, path string) int {
+	t.Helper()
+	f, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	return int(f.Fd())
 }

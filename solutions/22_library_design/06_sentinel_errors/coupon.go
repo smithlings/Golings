@@ -5,9 +5,6 @@
 // a sentinel, keep returning it: callers that check for it break silently
 // if you stop.
 //
-// Ask yourself: What breaks silently if you stop returning a sentinel you
-// already published?
-//
 // Done when: Redeem gives each valid code its percent, a caller's errors.Is
 // matches every error it returns to ErrUnknown or ErrExpired, and every
 // error still names the coupon code.

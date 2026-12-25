@@ -1,16 +1,17 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Run the tests and read the panic message
+## Ask what NewMeter gives you
 
-The panic comes from the first write to a Meter you never set up. Ask what a
-`var m Meter` holds in its map field.
+NewMeter sets two fields. For a caller who writes `var m Meter`, both are zero.
+Run the tests and see what each of the two zeros does in Add.
 
 ## A nil map can be read but not written
 
-Reading a missing key from a nil map works, so Count is fine. Add is the
-method that has to deal with the map not existing yet.
+Reading a missing key from a nil map works, and so does len. Only the line that
+writes needs a map. Let Add create it there when it is nil. Nobody has to call
+make first.
 
-## Make the map where it is first needed
+## Zero can stand for the default
 
-Let Add check whether the map is nil and create it then. With that in place
-nobody needs NewMeter, and the last test wants it gone.
+Add can use 100 when MaxRoutes is 0. Then look at the order of its checks: when
+the Meter is full, which routes should still reach the map?

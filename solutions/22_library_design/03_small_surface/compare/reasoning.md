@@ -21,6 +21,6 @@ with Make untouched. {b} writes each letter as soon as it reads it, so it
 would have to hold every word back until the word ends, a rewrite of the
 loop.
 
-Neither is wrong. A chain of small steps is easy to extend between steps.
-A single pass is easy to extend inside the loop. Ask which of the two the
-next change is likely to touch.
+A chain of small steps is easy to extend between steps. A single pass is easy
+to extend inside the loop. Ask which of the two the next change is likely to
+touch.

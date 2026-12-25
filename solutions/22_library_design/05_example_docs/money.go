@@ -3,15 +3,18 @@
 // which they work out from the function's name: Example, then the type,
 // an underscore and the method. go test runs it and compares what it
 // prints with its // Output: comment. Without that comment it is compiled
-// but never run, so nothing stops it from lying.
+// but never run, so nobody notices when it is wrong.
 //
 // This file is finished. The work is in example_test.go.
 //
-// Ask yourself: What does an Example prove that a comment cannot?
+// Done when:
 //
-// Done when: go test runs ExampleParse, the example for Parse, and checks
-// what it prints, and the String method of Money has its own example, run by
-// go test, that shows a negative amount.
+//   - go test runs ExampleParse, the example for Parse, and checks what it
+//     prints.
+//   - The String method of Money has its own example, run by go test, that
+//     shows a negative amount.
+//   - Each example fails when the code it documents breaks. check_test.go
+//     tries that with a broken copy.
 package money
 
 import (

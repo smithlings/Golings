@@ -17,7 +17,7 @@ var hints = map[string]string{
 // slug library in testdata/slug.
 func build(t *testing.T, caller string) string {
 	t.Helper()
-	out, err := gotool.Try("testdata/"+caller, []string{"GOPROXY=off"}, "run", ".")
+	out, err := gotool.Try("testdata/"+caller, nil, "run", ".")
 	if err != nil {
 		t.Fatalf("the %s module does not build against slug:\n%s\n%s", caller, out, hints[caller])
 	}

@@ -14,5 +14,5 @@ and a limit.
 ## Restore Make and add MakeMax beside it
 
 Edit testdata/slug/slug.go only. Make goes back to taking just a title, and
-a new MakeMax takes the title and the limit. Make can simply call MakeMax
+a new MakeMax takes the title and the limit. Make can call MakeMax
 with a limit that means no limit.

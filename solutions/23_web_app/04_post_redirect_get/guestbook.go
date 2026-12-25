@@ -51,6 +51,7 @@ func (g *Guestbook) render(w http.ResponseWriter, status int, errMsg string) {
 
 func (g *Guestbook) Routes() http.Handler {
 	mux := http.NewServeMux()
+	// {$} is the end of the path. Without it, GET / would match every path.
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		g.render(w, http.StatusOK, "")
 	})

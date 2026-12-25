@@ -14,12 +14,17 @@
 // has two halves: the server forgets the session, and the browser is told
 // to drop the cookie.
 //
-// Done when: on an App from NewApp, GET /me with a cookie the client made up
-// gets 401; a wrong password gets 401; each login gets its own long random
-// session ID that does not contain the user name, in a cookie that is
-// HttpOnly, Secure, SameSite=Lax and Path=/; and logout sends that cookie
-// back with MaxAge < 0, after which the old cookie gets 401, for that user
-// only.
+// This is stage 1 of 2. The runner shows stage 2 when you get there.
+//
+// Done when:
+//
+//   - The tests use the Routes of an App from NewApp.
+//   - GET /me with a cookie the client made up gets 401.
+//   - A wrong password gets 401.
+//   - Each login gets its own long random session ID that does not contain the
+//     user name, in a cookie that is HttpOnly, Secure, SameSite=Lax and Path=/.
+//   - Logout sends that cookie back with MaxAge < 0. After that the old cookie
+//     gets 401, for that user only.
 package sessioncookie
 
 import (

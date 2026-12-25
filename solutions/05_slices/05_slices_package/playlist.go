@@ -5,6 +5,7 @@
 //	slices.Index(s, v)         // position, or -1
 //	s = slices.Insert(s, i, v) // v now at position i
 //	s = slices.Delete(s, i, j) // removes s[i:j]
+//	t := slices.Clone(s)       // a copy with an array of its own
 //
 // Insert and Delete return the new slice: always assign the result.
 //

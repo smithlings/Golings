@@ -18,7 +18,8 @@ package tags
 
 import "strings"
 
-// Tags splits a comma-separated tag list, skipping blanks.
+// Tags splits a comma-separated tag list, skipping blanks. SplitSeq gives the loop one part
+// after the other, and TrimSpace takes the spaces off both ends.
 func Tags(raw string) []string {
 	tags := []string{}
 	for tag := range strings.SplitSeq(raw, ",") {

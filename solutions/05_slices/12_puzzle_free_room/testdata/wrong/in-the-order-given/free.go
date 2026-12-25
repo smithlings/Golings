@@ -1,0 +1,28 @@
+// Wrong: it takes the bookings as they come
+
+package freeroom
+
+import "slices"
+
+// Span is a time from From to To, in minutes since midnight.
+type Span struct {
+	From, To int
+}
+
+// Free returns when the room is free.
+func Free(open, closing, atLeast int, booked []Span) []Span {
+	sorted := slices.Clone(booked)
+
+	var free []Span
+	next := open // nobody has the room from here on, as far as we have looked
+	for _, b := range sorted {
+		if until := min(b.From, closing); until-next >= atLeast {
+			free = append(free, Span{next, until})
+		}
+		next = max(next, b.To)
+	}
+	if closing-next >= atLeast {
+		free = append(free, Span{next, closing})
+	}
+	return free
+}

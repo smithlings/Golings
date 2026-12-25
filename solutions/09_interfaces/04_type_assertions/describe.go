@@ -8,13 +8,16 @@
 //		fmt.Println(v.Seconds()) // v is a time.Duration here
 //	}
 //
+// One case can list several types. Then v could be any of them, so inside that case
+// it has the type it had before the switch.
+//
 // A type assertion asks for one type. The one-value form panics if it is
 // wrong, and the comma-ok form never panics. The type asked for can be an
 // interface too, which checks that the value has those methods.
 //
 // Done when: Describe returns the text in the test's table for each value
-// (a string, int, bool, []string, nil, and "unsupported <type>" for anything
-// else), and Flush flushes a writer that can flush and returns nil, without
+// (a string, an int or an int64, a bool, a []string, nil, and "unsupported <type>"
+// for anything else), and Flush flushes a writer that can flush and returns nil, without
 // panicking, for one that cannot.
 package describe
 
@@ -29,8 +32,8 @@ func Describe(v any) string {
 	switch v := v.(type) {
 	case string:
 		return "string " + strconv.Quote(v)
-	case int:
-		return fmt.Sprintf("int %d", v)
+	case int, int64:
+		return fmt.Sprintf("int %d", v) // v is still an any here
 	case bool:
 		return fmt.Sprintf("bool %t", v)
 	case []string:

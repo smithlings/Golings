@@ -6,13 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## Which idea from an earlier chapter do you think this is?
 
-Ranging over a string (chapter 03). Indexing a string gives bytes, not
-characters, so a multi-byte letter is cut into pieces.
+Strings are bytes, from 03_loops/03: an index into a string gives one byte,
+not one character.
 
 ## Where in the code?
 
-The for loop in String, which walks the name by byte index and converts one
-byte at a time. Ranging over the string decodes runes.
+The for loop in String. It goes through the name byte by byte, and
+string(s.Name[i]) turns a single byte into text. The É of Émile is two bytes,
+so the badge gets a wrong letter. A range loop over the name gives whole
+characters.
 
 ## Ready? Write yes below once your answers are final.
 yes

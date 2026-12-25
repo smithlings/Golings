@@ -7,12 +7,18 @@
 // and anything else with the method. The io package has the small
 // interfaces for the writing and the reading side.
 //
-// bufio.Scanner reads line by line from such a reader. Check its Err
-// method once the loop ends.
+// A bufio.Scanner reads line by line from such a reader. Check its Err
+// method once the loop ends:
+//
+//	lines := bufio.NewScanner(r)
+//	for lines.Scan() { // false after the last line, or when reading fails
+//		fmt.Println(lines.Text())
+//	}
 //
 // Done when: WriteReport writes a []Row to any destination, such as a
 // bytes.Buffer, and CountErrors counts the lines read from any source,
-// such as a strings.Reader, that contain "level=error".
+// such as a strings.Reader, that contain "level=error", and returns the error
+// when reading breaks off half way.
 package report
 
 import (

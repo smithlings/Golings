@@ -13,6 +13,7 @@ func TestDescribe(t *testing.T) {
 	}{
 		{"prod", `string "prod"`},
 		{8080, "int 8080"},
+		{int64(-9007199254740993), "int -9007199254740993"},
 		{true, "bool true"},
 		{[]string{"eu", "us"}, "list eu,us"},
 		{nil, "null"},

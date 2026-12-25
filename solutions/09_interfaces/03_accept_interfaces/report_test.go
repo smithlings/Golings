@@ -2,8 +2,11 @@ package report
 
 import (
 	"bytes"
+	"errors"
+	"io"
 	"strings"
 	"testing"
+	"testing/iotest"
 )
 
 func TestWriteReport(t *testing.T) {
@@ -22,5 +25,13 @@ func TestCountErrors(t *testing.T) {
 	n, err := CountErrors(strings.NewReader(log))
 	if err != nil || n != 2 {
 		t.Errorf("CountErrors = %d, %v; want 2, nil", n, err)
+	}
+}
+
+func TestCountErrorsReadFails(t *testing.T) {
+	errReset := errors.New("connection reset")
+	source := io.MultiReader(strings.NewReader("level=error msg=timeout\n"), iotest.ErrReader(errReset))
+	if n, err := CountErrors(source); !errors.Is(err, errReset) {
+		t.Errorf("CountErrors = %d, %v for a source that fails after one line, want the error %q", n, err, errReset)
 	}
 }

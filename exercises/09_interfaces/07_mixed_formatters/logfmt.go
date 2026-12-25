@@ -9,8 +9,8 @@
 //	json: {"time":"2026-03-04T18:30:00Z","level":"INFO","msg":"user signed in"}
 //
 // Done when: TextFormatter and JSONFormatter satisfy Formatter and produce
-// the two formats above (times in time.RFC3339, the JSON built with
-// encoding/json rather than by hand), and Write writes every Entry to w
+// the two formats above (e.Time.Format(time.RFC3339) writes the time,
+// and encoding/json builds the JSON), and Write writes every Entry to w
 // through f, one per line, stopping at the first error.
 package logfmt
 

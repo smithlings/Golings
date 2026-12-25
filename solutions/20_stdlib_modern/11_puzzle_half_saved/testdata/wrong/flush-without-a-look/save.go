@@ -1,4 +1,5 @@
 // Wrong: writes through a bufio.Writer and drops the error of Flush. On a full disk half a list then takes the place of the whole one.
+// Not on windows: it has no limit for the size of a file, which stands for the full disk
 
 package halfsaved
 

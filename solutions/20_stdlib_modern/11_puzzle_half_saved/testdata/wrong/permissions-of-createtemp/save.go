@@ -1,4 +1,5 @@
 // Wrong: os.CreateTemp makes a file that only its owner can read, and it stays like that.
+// Not on windows: it has other permissions, so the test is skipped
 
 package halfsaved
 

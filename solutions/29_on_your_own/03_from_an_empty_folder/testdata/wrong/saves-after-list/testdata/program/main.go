@@ -1,4 +1,5 @@
 // Wrong: list saves too, and fails where nobody may write.
+// Not on windows: os.Chmod cannot close a folder there
 
 // Command trip keeps the shared expenses of a journey and says who pays whom.
 package main

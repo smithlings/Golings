@@ -1,4 +1,5 @@
 // Wrong: writes over the old list, so on a full disk the old and the new one are gone.
+// Not on windows: it has no limit for the size of a file, which stands for the full disk
 
 package main
 

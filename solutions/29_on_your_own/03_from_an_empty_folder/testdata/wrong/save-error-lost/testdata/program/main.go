@@ -1,4 +1,5 @@
 // Wrong: does not look at the error of save, and reports success.
+// Not on windows: os.Chmod cannot close a folder there
 
 package main
 

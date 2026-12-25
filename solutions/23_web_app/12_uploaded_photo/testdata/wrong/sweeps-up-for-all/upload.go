@@ -1,4 +1,5 @@
 // Wrong: deletes all half photos when it refuses one, also those of others who are still sending.
+// Not on windows: it does not delete the half photos, because they are still open
 
 package photos
 

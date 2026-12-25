@@ -1,4 +1,5 @@
 // Wrong: sets the permissions after the rename. For a moment only the owner can read the file, and if the program stops there, it stays like that.
+// Not on windows: it has other permissions, so the test is skipped
 
 package halfsaved
 

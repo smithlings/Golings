@@ -1,4 +1,5 @@
 // Wrong: between the two steps there is no file at all.
+// Not on windows: its tests cannot read the file during a Save, because an open file can stop the last step
 
 package halfsaved
 

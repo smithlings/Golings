@@ -1,4 +1,5 @@
 // Wrong: the unfinished file can be read by everybody, also if the list is private.
+// Not on windows: it has other permissions, so the test is skipped
 
 package halfsaved
 

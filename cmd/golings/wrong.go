@@ -87,18 +87,24 @@ func verifyWrong(ctx context.Context, only string) error {
 // notShown returns why the tests cannot show on goos what is wrong in dir, from
 // a line such as "// Not on darwin: <why>" right below the first one.
 func notShown(dir, goos string) string {
-	files, _ := filepath.Glob(filepath.Join(dir, "*.go"))
-	for _, file := range files {
-		for line := range strings.Lines(readText(file)) {
+	found := ""
+	// checkWrongFiles has read all these files, so there is no error to look at.
+	filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		for line := range strings.Lines(readText(p)) {
 			if !strings.HasPrefix(line, "//") {
 				break
 			}
 			if why, ok := strings.CutPrefix(line, "// Not on "+goos+": "); ok {
-				return strings.TrimSpace(why)
+				found = strings.TrimSpace(why)
+				return fs.SkipAll
 			}
 		}
-	}
-	return ""
+		return nil
+	})
+	return found
 }
 
 // judgeWrong returns a status and a problem, or two empty strings when the

@@ -1,4 +1,5 @@
 // Wrong: any error from reading counts as "there is no file yet", and a good profile is lost.
+// Not on windows: os.Chmod cannot take away the right to read there
 
 package defaultprofile
 

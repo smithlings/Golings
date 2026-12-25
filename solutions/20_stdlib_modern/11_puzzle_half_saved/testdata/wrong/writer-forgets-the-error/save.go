@@ -1,4 +1,5 @@
 // Wrong: relies on write to look at the errors of its writer. If it does not, a full disk leaves half a list, and Save says that all is well.
+// Not on windows: it has no limit for the size of a file, which stands for the full disk
 
 package halfsaved
 

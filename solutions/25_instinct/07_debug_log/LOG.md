@@ -12,8 +12,8 @@ would skew high, which matches "p50 looks high".
 
 ### Test
 
-Ran TestReport and read the counts: n=20, n=5, n=4 and skipped=2 are all
-what the fixture holds.
+Ran TestReport and read the counts: n=20, n=11, n=5, n=4 and skipped=2
+are all what the fixture holds.
 
 ### Result
 
@@ -34,7 +34,7 @@ answer would be whatever request came at that position.
 
 ### Test
 
-Read Stats(): it sorts every route's durations before returning. Added a
+Read Stats(): latency.go:227 sorts every route's durations. Added a
 temporary print of s.durations in Report.
 
 ### Result
@@ -50,7 +50,8 @@ sorted slice changes nothing.
 
 ### Hypothesis
 
-Only the even counts are wrong (20 and 4; 5 is right). That points at
+Only the even counts are wrong (20 and 4; 5 and 11 are
+right). That points at
 the rank arithmetic, where rounding differs for even and odd n.
 
 ### Test

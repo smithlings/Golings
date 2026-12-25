@@ -6,13 +6,16 @@ your first answers, so you can compare them with what the tests show.
 
 ## What does Label(8080) return as shipped?
 
-Not "port 8080". string(rune(8080)) is the character with code point
-8080 (U+1F90, a Greek letter), so the result is "port " followed by that
-one character. Use strconv.Itoa for digits.
+"port " followed by one Greek letter, ᾐ. string(rune(8080)) does not write the
+digits of the number. It gives the character that has the number 8080 in
+Unicode. strconv.Itoa gives the digits.
 
-## What does Average(1, 2) return as shipped?
+## What does ToWire(70000) return as shipped?
 
-1. (1 + 2) / 2 is integer division and gives 1 before float64 sees it.
+4464 and no error. A uint16 has 16 bits, so it can count from 0 to 65535 and
+then starts again at 0. 70000 is 65536 + 4464, and only the 4464 is left. The
+conversion itself never reports that, so the caller gets a wrong port that
+looks like a real one.
 
 ## Ready? Write yes below once your answers are final.
 yes

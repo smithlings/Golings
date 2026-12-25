@@ -6,8 +6,9 @@ your first answers, so you can compare them with what the tests show.
 
 ## Which of GET, HEAD, OPTIONS and TRACE does IsSafeMethod report as safe as shipped?
 
-Only TRACE. The other three cases match, run their empty bodies and leave
-the switch, so the function falls to return false.
+Only TRACE. A case in Go does not run on into the next one. GET, HEAD and
+OPTIONS match a case with nothing in it, so the switch ends there and the
+function goes on to return false.
 
 ## Ready? Write yes below once your answers are final.
 yes

@@ -1,7 +1,40 @@
-# Tools you will meet next
+# The ecosystem
 
-The exercises in this chapter use libraries you import. This list is for
-tools and libraries with no exercise.
+The exercises in this chapter use libraries you import. 01 to 05 show one library
+each. 10 to 12 belong together: they are about rules that other programs can read.
+
+## Rules that leave the program
+
+- **JSON Schema** is a JSON format that says what other JSON has to look like:
+  `{ "type": "integer", "minimum": 5 }`. Nearly every language has a library that
+  checks with it.
+- **OpenAPI** is a JSON format that describes a whole HTTP API: paths, methods,
+  bodies and answers. Since version 3.1, the bodies and answers in it are JSON
+  Schema. Tools make pages for people, clients and test requests from it.
+- **Schema first**: people write the description before the code, and the code is
+  generated from it or checks with it. It fits when several teams or languages have
+  to agree first. The `.proto` files in 27_beyond_rest work like this.
+- **Code first**: the description comes out of the code. It fits when one team owns
+  the server, and the others only read what it can do.
+
+Exercises 10 and 11 are code first. The schema comes from a struct, and the document
+from the list of routes. Exercise 12 starts from the document, as schema first does.
+
+You do not always need this. If one team owns both ends and both are in Go, they can
+share a package with the structs. For a few routes that hardly change, a typed
+document is enough, and a generator is one more thing to look after. When the rules
+change often, a typed document is a second copy that somebody will forget.
+
+| Library or tool | What it is for |
+| --- | --- |
+| [jsonschema-go](https://github.com/google/jsonschema-go) | Makes a JSON Schema from a struct, and checks JSON with a schema. Used in 10 to 12. It has not reached version 1, so its functions may still change. |
+| [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen) | Writes Go types, clients and servers from an OpenAPI document, the finished form of exercise 12. It reads OpenAPI 3.1 since v2.8.0. |
+| [kin-openapi](https://github.com/getkin/kin-openapi) | Reads OpenAPI documents, and checks requests with them. |
+| [huma](https://github.com/danielgtaylor/huma) | A framework that is code first: you write handlers with structs, and it checks the input and serves the document. |
+
+## Tools you will meet next
+
+This list is for tools and libraries with no exercise.
 
 | Tool | What it is for |
 | --- | --- |

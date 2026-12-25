@@ -1,0 +1,78 @@
+=== fee.go
+   1  // Package parking works out what a car pays at the exit of a car park.
+   2  package parking
+   3
+   4 +import "strconv"
+   5 +
+   6  // Fee returns the price in cents for a car that was inside for some minutes.
+   7 +// It came at hour, from 6 to 23.
+   8  //
+   9  //	up to 15 minutes     free
+  10  //	up to 60 minutes     200
+  11  //	up to 180 minutes    450
+  12  //	longer              1200
+     -func Fee(minutes int) int {
+     -	if minutes <= 15 {
+  13 +//	evening             at most 300, for cars that come at 18:00 or later
+  14 +//
+  15 +// card is the number that the machine reads from a discount card, such as
+  16 +// "50" for 50 per cent off. It is empty for a customer without a card.
+  17 +func Fee(minutes, hour int, card string) int {
+  18 +	fee := 1200
+  19 +	switch {
+  20 +	case minutes <= 15:
+  21  		return 0
+     -	} else if minutes <= 60 {
+     -		return 200
+     -	} else if minutes <= 180 {
+     -		return 450
+  22 +	case hour >= 18:
+  23 +		fee = 300
+  24 +	case minutes <= 60:
+  25 +		fee = 200
+  26 +	case minutes <= 180:
+  27 +		fee = 450
+  28  	}
+     -	return 1200
+  29 +
+  30 +	percent := 0
+  31 +	if card != "" {
+  32 +		percent, err := strconv.Atoi(card)
+  33 +		if err != nil || percent < 0 || percent > 100 {
+  34 +			return fee // not one of our cards
+  35 +		}
+  36 +	}
+  37 +	return fee - fee/100*percent
+  38  }
+
+=== fee_test.go
+   1  package parking
+   2
+   3  import "testing"
+   4
+   5  func TestFee(t *testing.T) {
+     -	check := func(minutes, want int) {
+     -		if got := Fee(minutes); got != want {
+     -			t.Errorf("Fee(%d) = %d, want %d", minutes, got, want)
+   6 +	check := func(minutes, hour int, card string, want int) {
+   7 +		if got := Fee(minutes, hour, card); got != want {
+   8 +			t.Errorf("Fee(%d, %d, %q) = %d, want %d", minutes, hour, card, got, want)
+   9  		}
+  10  	}
+     -	check(15, 0)
+     -	check(16, 200)
+     -	check(60, 200)
+     -	check(61, 450)
+     -	check(180, 450)
+     -	check(181, 1200)
+  11 +	check(15, 10, "", 0)
+  12 +	check(16, 10, "", 200)
+  13 +	check(60, 10, "", 200)
+  14 +	check(61, 10, "", 450)
+  15 +	check(180, 10, "", 450)
+  16 +	check(181, 10, "", 1200)
+  17 +
+  18 +	check(200, 17, "", 1200)
+  19 +	check(200, 18, "", 300)
+  20 +	check(200, 10, "library", 1200)
+  21  }

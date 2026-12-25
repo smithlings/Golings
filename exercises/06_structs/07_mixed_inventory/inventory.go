@@ -2,7 +2,8 @@
 
 // Mixed: structs, pointer receivers, slices and errors.
 //
-// An Inventory holds items in a slice, at most one Item per SKU.
+// An Inventory holds items in a slice, at most one Item per SKU, which
+// is the code of a product.
 //
 //	Add(sku, qty)    an error unless qty > 0. An existing SKU grows by
 //	                 qty, and a new SKU is appended.
@@ -16,10 +17,13 @@
 //
 // TODO: implement the three methods.
 //
-// Done when: Add, Remove and Items on an Inventory behave as above: the
-// Item list is sorted, drops items at 0, and returns a copy; Add and Remove
-// with a quantity that is not positive, and Remove of a missing or short
-// SKU, return an error and change nothing.
+// Done when:
+//
+//   - Items on an Inventory returns a sorted list of Item values, without
+//     items at 0. The list is a copy.
+//   - Add and Remove return an error for a quantity that is not positive.
+//   - Remove returns an error for a missing SKU, or one with too little stock.
+//   - A call that returns an error changes nothing.
 package inventory
 
 type Item struct {

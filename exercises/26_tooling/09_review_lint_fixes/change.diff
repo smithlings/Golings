@@ -1,0 +1,85 @@
+=== studio.go
+   1  // Package studio looks after the pots of a pottery class, from the kiln to the customer.
+   2  package studio
+   3
+   4  import (
+   5  	"errors"
+   6  	"fmt"
+   7  	"image"
+   8  	_ "image/jpeg" // what phones send
+   9  	"io"
+  10  	"strings"
+     -
+     -	_ "image/png"
+  11  )
+  12
+  13  // PhotoSize returns the width and height of a photo of a pot. image.DecodeConfig knows
+  14  // the formats whose packages are part of the program.
+  15  func PhotoSize(photo io.Reader) (width, height int, err error) {
+  16  	cfg, _, err := image.DecodeConfig(photo)
+  17  	if err != nil {
+  18  		return 0, 0, fmt.Errorf("read photo: %w", err)
+  19  	}
+  20  	return cfg.Width, cfg.Height, nil
+  21  }
+  22
+  23  // Pot has been in the kiln. It comes out at 200 degrees and cools for a day.
+  24  type Pot struct {
+  25  	Name       string
+  26  	Paid, Cool bool
+  27  }
+  28
+  29  var ErrNotReady = errors.New("this pot cannot go yet")
+  30
+  31  // HandOut returns an error if the customer cannot take the pot home.
+  32  func HandOut(p Pot) error {
+     -	if !(p.Paid && p.Cool) {
+  33 +	if !p.Paid && !p.Cool {
+  34  		return fmt.Errorf("%s: %w", p.Name, ErrNotReady)
+  35  	}
+  36  	return nil
+  37  }
+  38
+  39  var ErrNoFile = errors.New("no such file")
+  40
+  41  // Store keeps files on a computer in another town. What is written goes there in
+  42  // pieces. Close sends the last piece, and says whether the file has arrived.
+  43  type Store interface {
+  44  	Create(name string) (io.WriteCloser, error)
+  45  	Open(name string) (io.ReadCloser, error) // ErrNoFile if there is none
+  46  }
+  47
+  48  // SaveNames writes the names of the pots that are still in the studio.
+  49  func SaveNames(store Store, names []string) error {
+  50  	w, err := store.Create("pots.txt")
+  51  	if err != nil {
+  52  		return fmt.Errorf("save names: %w", err)
+  53  	}
+     -	defer w.Close()
+  54 +	defer func() { _ = w.Close() }()
+  55  	for _, name := range names {
+  56  		if _, err := fmt.Fprintln(w, name); err != nil {
+  57  			return fmt.Errorf("save names: %w", err)
+  58  		}
+  59  	}
+  60  	return nil
+  61  }
+  62
+  63  // LoadNames returns the names that SaveNames wrote, and none if it never ran.
+  64  func LoadNames(store Store) ([]string, error) {
+  65  	r, err := store.Open("pots.txt")
+     -	if err == ErrNoFile {
+  66 +	if errors.Is(err, ErrNoFile) {
+  67  		return nil, nil
+  68  	}
+  69  	if err != nil {
+  70  		return nil, fmt.Errorf("load names: %w", err)
+  71  	}
+     -	defer r.Close()
+  72 +	defer func() { _ = r.Close() }()
+  73  	data, err := io.ReadAll(r)
+  74  	if err != nil {
+  75  		return nil, fmt.Errorf("load names: %w", err)
+  76  	}
+  77  	return strings.FieldsFunc(string(data), func(r rune) bool { return r == '\n' }), nil
+  78  }

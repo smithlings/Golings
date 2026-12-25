@@ -14,11 +14,14 @@
 // That method needs a context that is still alive, and the one that
 // triggered the shutdown is already cancelled.
 //
-// Ask yourself: Why can't the shutdown use the context that triggered it?
+// Done when:
 //
-// Done when: Run serves on ln until ctx is done, then lets requests in flight
-// finish (waiting up to 10 seconds) and returns nil after a clean shutdown,
-// or Serve's error if serving failed. NewServer stays as it is.
+//   - Run serves on ln until ctx is done.
+//   - Then it stops accepting requests and waits up to 10 seconds for the
+//     running ones.
+//   - It returns nil if they all finished, or the shutdown error if not.
+//   - If Serve fails first, Run returns that error at once.
+//   - NewServer is unchanged.
 package serve
 
 import (

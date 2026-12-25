@@ -1,0 +1,6 @@
+go.mod           module example.org/bakery
+main.go
+mail/
+  mail.go
+orders/
+  orders.go

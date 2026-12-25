@@ -6,13 +6,16 @@ your first answers, so you can compare them with what the tests show.
 
 ## What do the three hooks from ShutdownHooks([api worker cron]) say?
 
-"stopping cron" all three times. They all capture current, which is
-declared once outside the loop and holds the last service at the end.
+All three say "stopping cron". The variable current is declared once, before
+the loop, and all three functions use that same variable. They read it only
+when they are called. By then the loop is over and current holds the last
+service.
 
-## Does TestAddresses pass as shipped?
+## Does Addresses return pointers to 80 and 443 as shipped?
 
-Yes. Since Go 1.22 each iteration has its own port, so &port is a
-different address each time. Only ShutdownHooks is broken.
+Yes. Since Go 1.22, port is a new variable in each round of the loop, so every
+&port is a different address. That does not help ShutdownHooks, because its
+variable current is declared outside the loop.
 
 ## Ready? Write yes below once your answers are final.
 yes

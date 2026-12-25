@@ -2,7 +2,7 @@
 
 // Last week a refactor broke the free-shipping rule for remote regions and
 // every test still passed. The tests never ran that branch, so they could
-// not notice. Before trusting a test file, ask which lines it actually
+// not notice. Before trusting a test file, ask which lines it
 // runs. The go tool can count them and mark each line run or not run; the
 // chapter README shows how, and how to open the result as a coloured page.
 // In -func output each function gets a percentage; in the HTML page, red

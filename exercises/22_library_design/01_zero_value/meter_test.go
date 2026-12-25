@@ -10,6 +10,7 @@ package zerovalue
 // you disagree with it, is part of the lesson.
 
 import (
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -18,7 +19,6 @@ import (
 
 // noPanic turns a panic in the test into a failure that explains it.
 func noPanic(t *testing.T, what string) {
-	t.Helper()
 	if r := recover(); r != nil {
 		t.Errorf("%s panicked: %v. A zero Meter holds a nil map: reading it is fine, writing to it panics", what, r)
 	}
@@ -54,6 +54,35 @@ func TestEmbeddedMeter(t *testing.T) {
 	}
 }
 
+// fill adds one request to each of n routes, /1 to /n.
+func fill(m *Meter, n int) {
+	for i := range n {
+		m.Add(fmt.Sprintf("/%d", i+1))
+	}
+}
+
+func TestZeroMaxRoutes(t *testing.T) {
+	defer noPanic(t, "Add on a zero Meter")
+	var m Meter
+	fill(&m, 103)
+	if first, last, other := m.Count("/1"), m.Count("/100"), m.Count("other"); first != 1 || last != 1 || other != 3 {
+		t.Errorf("after one request to each of 103 routes, a zero Meter has %d for the first, %d for route 100 and %d for other, want 1, 1 and 3: a MaxRoutes of 0 means 100", first, last, other)
+	}
+}
+
+func TestMaxRoutes(t *testing.T) {
+	defer noPanic(t, "Add on a Meter with only MaxRoutes set")
+	m := Meter{MaxRoutes: 2}
+	fill(&m, 3)
+	if got := m.Count("other"); got != 1 {
+		t.Errorf("3 routes in a Meter with MaxRoutes 2: %d requests under other, want 1", got)
+	}
+	m.Add("/1")
+	if got := m.Count("/1"); got != 2 {
+		t.Errorf("a second request to /1, which the full Meter already has: Count = %d, want 2", got)
+	}
+}
+
 func TestNoConstructor(t *testing.T) {
 	f, err := parser.ParseFile(token.NewFileSet(), "meter.go", nil, 0)
 	if err != nil {
@@ -63,5 +92,15 @@ func TestNoConstructor(t *testing.T) {
 		if fn, ok := d.(*ast.FuncDecl); ok && fn.Name.Name == "NewMeter" {
 			t.Errorf("meter.go still has NewMeter: once the zero value works, a constructor is one more name to learn and nothing more")
 		}
+	}
+}
+
+func TestRouteNamedOther(t *testing.T) {
+	defer noPanic(t, "Add on a Meter with only MaxRoutes set")
+	m := Meter{MaxRoutes: 1}
+	m.Add("other")
+	m.Add("/1")
+	if other, first := m.Count("other"), m.Count("/1"); other != 1 || first != 1 {
+		t.Errorf("after Add(other) and Add(/1) with MaxRoutes 1: %d for other and %d for /1, want 1 and 1: other takes no place, and no request may get lost", other, first)
 	}
 }

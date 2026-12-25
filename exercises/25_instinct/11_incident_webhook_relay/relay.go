@@ -12,11 +12,15 @@
 // a teammate's service: what does each goroutine wait for, and who is
 // left waiting when Publish returns? Fill in PREDICT.md first.
 //
-// Done when: Publish, on a Relay holding Subscribers and a Secret, posts
-// the Event to every subscriber, signed in SignatureHeader, returns once each one has
-// answered or ctx is done, and returns an error that joins one error per
-// failed subscriber, each starting with its URL. No goroutine Publish
-// started is still running shortly after it returns.
+// Done when:
+//
+//   - Publish, on a Relay holding Subscribers and a Secret, posts the Event to
+//     every subscriber, signed in SignatureHeader.
+//   - It returns once each one has answered or ctx is done.
+//   - Its error joins one error per failed subscriber, each starting with its
+//     URL.
+//   - No goroutine that Publish started is still running shortly after it
+//     returns.
 package relay
 
 import (

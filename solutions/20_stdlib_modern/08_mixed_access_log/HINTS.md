@@ -1,17 +1,19 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## One stub, one loop
-Summarize returns not implemented. The shape is a loop over lines with a
-count kept per line.
+## One failing test at a time
 
-## Read lines, parse fields, tally
-Use bufio.Scanner and number the lines from 1. Skip lines with no fields,
-split the rest with strings.Fields, and parse the status with strconv and the
-duration with time.ParseDuration. Anything that does not parse must return an
-error wrapping ErrMalformed with the line number.
+Each test points at a different part of the loop. Compare the log entries
+first: what does a time.Duration look like as a JSON number?
 
-## Slow ones get logged, then check the scanner
-Count requests and errors (status 500 and over), and keep the largest
-duration. For each request slower than slow call logger.Warn with the path
-and the duration in whole milliseconds. After the loop, return the scanner's
-error if there is one.
+## Follow three special lines through the loop
+
+Take a blank line, and watch n. Take a request of exactly one second. Take a
+duration that does not parse, and look at which error is wrapped. The status
+a few lines above does the same job.
+
+## Why did the loop end?
+
+Scan returns false at the end of the input, and also when reading fails. Only
+one method of the Scanner can tell you which it was, and it has to be asked
+after the loop. When reading fails in the middle of a line, the half line does
+not parse either, so ask the same question before you call a line malformed.

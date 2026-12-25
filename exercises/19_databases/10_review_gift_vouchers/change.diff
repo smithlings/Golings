@@ -1,0 +1,168 @@
+=== vouchers.go
+   1  // Package vouchers keeps the gift vouchers of a chain of bookshops. The till
+   2  // program of each shop opens one Store in the morning and passes the same
+   3  // context to every call until the evening. All tills share one database.
+   4  package vouchers
+   5
+   6  import (
+   7  	"context"
+   8  	"database/sql"
+   9 +	"errors"
+  10  	"fmt"
+  11  )
+  12
+  13 +// ErrTooLittle means that a voucher does not hold the amount.
+  14 +var ErrTooLittle = errors.New("not enough left on the voucher")
+  15 +
+  16 +const receiptLines = 5
+  17 +
+  18 +// Use is one payment with a voucher.
+  19 +type Use struct {
+  20 +	Day   string
+  21 +	Cents int64
+  22 +}
+  23 +
+  24  // Store reads and writes vouchers. Amounts are in cents.
+  25  type Store struct{ db *sql.DB }
+  26
+  27  // New creates the tables that are missing. A till may use four connections.
+  28  func New(ctx context.Context, db *sql.DB) (*Store, error) {
+  29  	db.SetMaxOpenConns(4)
+  30  	_, err := db.ExecContext(ctx, `
+     -		CREATE TABLE IF NOT EXISTS vouchers (code TEXT PRIMARY KEY, balance INTEGER NOT NULL);`)
+  31 +		CREATE TABLE IF NOT EXISTS vouchers (code TEXT PRIMARY KEY, balance INTEGER NOT NULL);
+  32 +		CREATE TABLE IF NOT EXISTS uses (id INTEGER PRIMARY KEY, code TEXT NOT NULL,
+  33 +			day TEXT NOT NULL DEFAULT CURRENT_DATE, cents INTEGER NOT NULL);`)
+  34  	if err != nil {
+  35  		return nil, fmt.Errorf("create tables: %w", err)
+  36  	}
+  37  	return &Store{db: db}, nil
+  38  }
+  39
+  40  // Sell adds a new voucher. This is the only way to put money on one: from then
+  41  // on the balance can only go down.
+  42  func (s *Store) Sell(ctx context.Context, code string, cents int64) error {
+  43  	_, err := s.db.ExecContext(ctx, "INSERT INTO vouchers (code, balance) VALUES (?, ?)", code, cents)
+  44  	if err != nil {
+  45  		return fmt.Errorf("sell voucher %s: %w", code, err)
+  46  	}
+  47  	return nil
+  48  }
+  49
+  50  // Balance returns what is left on a voucher.
+  51  func (s *Store) Balance(ctx context.Context, code string) (int64, error) {
+  52  	var cents int64
+  53  	err := s.db.QueryRowContext(ctx, "SELECT balance FROM vouchers WHERE code = ?", code).Scan(&cents)
+  54  	if err != nil {
+  55  		return 0, fmt.Errorf("balance of voucher %s: %w", code, err)
+  56  	}
+  57  	return cents, nil
+  58  }
+  59 +
+  60 +// Redeem pays with a voucher. cents is the amount as typed at the till.
+  61 +func (s *Store) Redeem(ctx context.Context, code string, cents int64) error {
+  62 +	balance, err := s.Balance(ctx, code)
+  63 +	if err != nil {
+  64 +		return err
+  65 +	}
+  66 +	if cents > balance {
+  67 +		return ErrTooLittle
+  68 +	}
+  69 +	tx, err := s.db.BeginTx(ctx, nil)
+  70 +	if err != nil {
+  71 +		return fmt.Errorf("redeem voucher %s: %w", code, err)
+  72 +	}
+  73 +	defer tx.Rollback()
+  74 +	_, err = tx.ExecContext(ctx, "UPDATE vouchers SET balance = ? WHERE code = ?", balance-cents, code)
+  75 +	if err != nil {
+  76 +		return fmt.Errorf("redeem voucher %s: %w", code, err)
+  77 +	}
+  78 +	_, err = tx.ExecContext(ctx, "INSERT INTO uses (code, cents) VALUES (?, ?)", code, cents)
+  79 +	if err != nil {
+  80 +		return fmt.Errorf("record use of voucher %s: %w", code, err)
+  81 +	}
+  82 +	return tx.Commit()
+  83 +}
+  84 +
+  85 +// LastUses returns the latest payments, newest first, as many as fit a receipt.
+  86 +func (s *Store) LastUses(ctx context.Context, code string) ([]Use, error) {
+  87 +	rows, err := s.db.QueryContext(ctx, "SELECT day, cents FROM uses WHERE code = ? ORDER BY id DESC", code)
+  88 +	if err != nil {
+  89 +		return nil, fmt.Errorf("uses of voucher %s: %w", code, err)
+  90 +	}
+  91 +	var uses []Use
+  92 +	for rows.Next() {
+  93 +		var u Use
+  94 +		if err := rows.Scan(&u.Day, &u.Cents); err != nil {
+  95 +			return nil, fmt.Errorf("uses of voucher %s: %w", code, err)
+  96 +		}
+  97 +		uses = append(uses, u)
+  98 +		if len(uses) == receiptLines {
+  99 +			return uses, nil
+ 100 +		}
+ 101 +	}
+ 102 +	rows.Close()
+ 103 +	return uses, rows.Err()
+ 104 +}
+
+=== vouchers_test.go
+   1  package vouchers
+   2
+   3  import (
+   4  	"database/sql"
+   5 +	"errors"
+   6  	"path/filepath"
+   7  	"testing"
+   8
+   9  	_ "modernc.org/sqlite"
+  10  )
+  11
+  12  // newStore returns a store with one voucher of 50.00.
+  13  func newStore(t *testing.T) *Store {
+  14  	t.Helper()
+  15  	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "shop.db"))
+  16  	if err != nil {
+  17  		t.Fatal(err)
+  18  	}
+  19  	t.Cleanup(func() { db.Close() })
+  20  	s, err := New(t.Context(), db)
+  21  	if err != nil {
+  22  		t.Fatal(err)
+  23  	}
+  24  	if err := s.Sell(t.Context(), "book-1", 5000); err != nil {
+  25  		t.Fatal(err)
+  26  	}
+  27  	return s
+  28  }
+  29
+  30  func TestSell(t *testing.T) {
+  31  	if got, err := newStore(t).Balance(t.Context(), "book-1"); got != 5000 || err != nil {
+  32  		t.Errorf("Balance = %d, %v", got, err)
+  33  	}
+  34  }
+  35 +
+  36 +func TestRedeem(t *testing.T) {
+  37 +	s := newStore(t)
+  38 +	if err := s.Redeem(t.Context(), "book-1", 1250); err != nil {
+  39 +		t.Fatal(err)
+  40 +	}
+  41 +	if err := s.Redeem(t.Context(), "book-1", 3800); !errors.Is(err, ErrTooLittle) {
+  42 +		t.Errorf("got %v, want ErrTooLittle", err)
+  43 +	}
+  44 +	if got, err := s.Balance(t.Context(), "book-1"); got != 3750 || err != nil {
+  45 +		t.Errorf("Balance = %d, %v, want 3750", got, err)
+  46 +	}
+  47 +}
+  48 +
+  49 +func TestLastUses(t *testing.T) {
+  50 +	s := newStore(t)
+  51 +	for _, cents := range []int64{1000, 250} {
+  52 +		if err := s.Redeem(t.Context(), "book-1", cents); err != nil {
+  53 +			t.Fatal(err)
+  54 +		}
+  55 +	}
+  56 +	got, err := s.LastUses(t.Context(), "book-1")
+  57 +	if err != nil || len(got) != 2 || got[0].Cents != 250 || got[1].Cents != 1000 {
+  58 +		t.Errorf("LastUses = %v, %v, want 250 and then 1000", got, err)
+  59 +	}
+  60 +}

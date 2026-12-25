@@ -12,11 +12,16 @@
 // Ask yourself: Which work must finish before any save, and which can run at
 // the same time?
 //
-// Done when: Import returns a Student per name, trimmed, in input order, each
-// with a fresh version 7 UUID, saved concurrently with at most 4 saves at
-// once; a blank name saves nothing and returns an error wrapping
-// ErrInvalidName that gives its 0-based index ("name 2: ..."); and a
-// failed save returns that save's error.
+// Done when:
+//
+//   - Import returns a Student per name, in input order. The name is trimmed,
+//     and the ID is a fresh version 7 UUID.
+//   - Saves run at the same time, at most 4 at once.
+//   - If a name is blank, Import saves nothing. Its error wraps ErrInvalidName
+//     and gives the index, counted from 0: "name 2: ...".
+//   - If a save fails, Import cancels the context of the saves still running
+//     and returns the error of the save that failed.
+//   - Cancelling ctx reaches the saves too.
 package importer
 
 import (

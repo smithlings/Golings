@@ -6,14 +6,16 @@ your first answers, so you can compare them with what the tests show.
 
 ## NotifyAll is called with three users and a send that takes 20ms. How many emails have been sent when NotifyAll returns?
 
-Almost certainly none. go send(user) only schedules the goroutines; the
-loop finishes in microseconds and NotifyAll returns long before any 20ms
-send completes. Nothing guarantees even one has started.
+Normally none. A go statement only starts the goroutine and does not wait for
+it. The loop is over after a few microseconds, and a send takes 20ms. The
+exact moment depends on the machine and the scheduler, and it is possible that
+not even one send has started.
 
 ## Is the program wrong if a quick test happens to see all three sent?
 
-Yes. With no wait, the result depends on scheduling. A passing run proves
-nothing; the race detector and slower sends expose it.
+Yes. Nothing in the code makes NotifyAll wait, so the test was only lucky with
+the timing. On a slower or busier machine the same test fails. Code is correct
+only if it works for every possible timing.
 
 ## Ready? Write yes below once your answers are final.
 yes

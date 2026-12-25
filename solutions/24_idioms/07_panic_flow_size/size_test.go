@@ -21,22 +21,28 @@ func TestParseSize(t *testing.T) {
 		in      string
 		want    int64
 		wantErr bool
+		tooBig  bool // the number fits into an int64, the number of bytes does not
 	}{
-		{"10KB", 10 << 10, false},
-		{"2GB", 2 << 30, false},
-		{"0MB", 0, false},
-		{"7B", 7, false},
-		{"512", 512, false},
-		{"1", 1, false},
-		{"", 0, true},
-		{"KB", 0, true},
-		{"10TB", 0, true},
-		{"10kb", 0, true},
-		{"99999999999999999999B", 0, true},
+		{"10KB", 10 << 10, false, false},
+		{"2GB", 2 << 30, false, false},
+		{"0MB", 0, false, false},
+		{"7B", 7, false, false},
+		{"512", 512, false, false},
+		{"1", 1, false, false},
+		{"", 0, true, false},
+		{"KB", 0, true, false},
+		{"10TB", 0, true, false},
+		{"10kb", 0, true, false},
+		{"99999999999999999999B", 0, true, false},
+		{"8589934591GB", 8589934591 << 30, false, false}, // the most that fits
+		{"8589934592GB", 0, true, true},
+		{"17179869185GB", 0, true, true}, // would wrap around to 1GB
 	}
 	for _, tc := range tests {
 		got, err := ParseSize(tc.in)
 		switch {
+		case tc.tooBig && err == nil:
+			t.Errorf("ParseSize(%q) = %d, nil error, want an error. The number fits into an int64, but the number times the unit does not", tc.in, got)
 		case tc.wantErr && err == nil:
 			t.Errorf("ParseSize(%q) = %d, nil error, want an error. The recover that turns your planned panic into an error also catches panics you did not plan, such as an index out of range, and hides them", tc.in, got)
 		case !tc.wantErr && err != nil:

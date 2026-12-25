@@ -1,16 +1,19 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## The compiler says < is not allowed
+## What does each body do with a value of T?
 
-`any` admits types that have no order, so comparing two values of T is
-an error. Look at what the constraint promises.
+Go through the three bodies and look only at the values of type T. Which
+ones are compared, and with which operator? Which are only passed on?
 
-## A constraint for ordered types
+## Two sides of a constraint
 
-The cmp package has one that covers integers, floats and strings. Swap it
-in for `any` on T.
+There are two kinds of errors here. "Cannot compare" inside a function
+means that its constraint allows too little there. "Does not satisfy" in
+the test file means that the constraint shuts out a type that the test
+uses.
 
-## The built-ins may do the whole job
+## The weakest one that compiles
 
-min and max work on any ordered type. Clamping is a max against the low
-end and a min against the high end, so the body can be one line.
+For each function, start with any and take the next one in the table only
+if the body needs it. cmp.Ordered comes from the package cmp, which you
+have to import.

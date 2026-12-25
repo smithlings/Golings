@@ -11,11 +11,13 @@
 // rows.Next returns false both at the end and on an error. Only rows.Err
 // tells the two apart.
 //
-// Ask yourself: What holds the connection while the rows are open?
+// Done when:
 //
-// Done when: TitlesWithinBudget returns the titles that fit the budget, in id
-// order, and no connection is still in use after it returns, even when it
-// stops early.
+//   - TitlesWithinBudget returns the titles that fit the budget, in id order.
+//   - No connection is still in use after it returns, even when it stops
+//     early.
+//   - An error while reading the rows is returned, not taken for the end of
+//     the list.
 package rowsclose
 
 import (

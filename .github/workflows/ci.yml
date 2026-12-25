@@ -30,24 +30,71 @@ jobs:
         # go test -race needs cgo. windows-latest ships mingw gcc on PATH;
         # this fails early and clearly if that ever stops being true.
         run: gcc --version
-      - uses: actions/setup-go@v7
+      - id: go
+        uses: actions/setup-go@v7
         with:
           go-version: "1.27.5"
       - name: gofmt
         run: test -z "$(gofmt -l .)"
       - name: vet
-        run: go vet ./cmd/... ./solutions/...
+        run: go vet ./cmd/... ./internal/... ./solutions/...
       - name: runner tests
         run: go test ./cmd/... ./internal/...
+      # Every step from here runs even when an earlier one failed, so one run shows
+      # every problem.
       - name: solutions pass
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify solutions
       - name: exercises fail as shipped
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify shipped
       - name: done-when lines name what the tests use
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify done
       - name: both designs in every compare/ pass, before and after the change
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify compare
       - name: every exercise has hints
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify hints
       - name: solution headers match the exercises
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
         run: go run ./cmd/golings verify headers
+      - name: triage, review and first-move keys are proven
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go run ./cmd/golings verify judgement
+      - name: every stage says what it wants and has a reference
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go run ./cmd/golings verify stages
+      - name: the tests reject every stored wrong solution
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go run ./cmd/golings verify wrong
+      - name: the tests accept every stored sound design
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go run ./cmd/golings verify sound
+      - name: every exercise named in a text exists
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go run ./cmd/golings verify paths
+      - name: the extra pack postgres compiles
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: go -C extras/postgres vet ./solutions/... ./internal/...
+      # These modes only read files. The tests of the pack need its server, and
+      # setup asks questions, so they run on a computer with a person.
+      - name: the texts of the extra pack postgres
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: |
+          for mode in done hints headers paths; do
+            go run ./cmd/golings verify "$mode" postgres
+          done
+      # These packs have no service, so everything about them can run here.
+      - name: the extra packs tracing and deploy
+        if: ${{ !cancelled() && steps.go.outcome == 'success' }}
+        run: |
+          for pack in tracing deploy; do
+            go -C "extras/$pack" mod download
+            go -C "extras/$pack" vet ./solutions/... ./internal/...
+            go -C "extras/$pack" run ./internal/try
+            for mode in solutions shipped wrong sound done hints headers paths; do
+              go run ./cmd/golings verify "$mode" "$pack"
+            done
+          done

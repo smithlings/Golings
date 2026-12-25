@@ -18,6 +18,5 @@ must skip the ones with more than two stops and rooms must break ties by
 name: each function is then its own small story, and the shared helper
 would grow a parameter for every difference.
 
-Neither is wrong. A type parameter pays off when the next change applies to
-all the types at once. Ask whether the next change will treat the three
-lists alike.
+A type parameter pays off when the next change applies to all the types at
+once. Ask whether the next change will treat the three lists alike.

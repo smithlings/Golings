@@ -16,10 +16,16 @@ type Stats struct {
 	Files   int // files with at least one added or removed line
 }
 
-// Lines returns the number of lines added and removed to turn a into b,
-// using a longest common subsequence of lines. The inputs are small source
-// files, so the quadratic table is fine.
-func Lines(a, b string) (added, removed int) {
+// Line is one line of a change: kept (' '), added ('+') or removed ('-').
+type Line struct {
+	Op   byte
+	Text string
+}
+
+// All returns every line of a and b in order, using a longest common
+// subsequence of lines. The inputs are small source files, so the quadratic
+// table is fine. In each changed block the removed lines come first.
+func All(a, b string) []Line {
 	x, y := split(a), split(b)
 	// lcs[i][j] is the LCS length of x[i:] and y[j:].
 	lcs := make([][]int, len(x)+1)
@@ -35,39 +41,45 @@ func Lines(a, b string) (added, removed int) {
 			}
 		}
 	}
-	common := lcs[0][0]
-	return len(y) - common, len(x) - common
+	var out, added []Line
+	i, j := 0, 0
+	for i < len(x) || j < len(y) {
+		switch {
+		case i < len(x) && j < len(y) && x[i] == y[j]:
+			out = append(append(out, added...), Line{' ', x[i]})
+			added = nil
+			i, j = i+1, j+1
+		case i < len(x) && (j == len(y) || lcs[i+1][j] >= lcs[i][j+1]):
+			out = append(out, Line{'-', x[i]})
+			i++
+		default:
+			added = append(added, Line{'+', y[j]})
+			j++
+		}
+	}
+	return append(out, added...)
+}
+
+// Lines returns the number of lines added and removed to turn a into b.
+func Lines(a, b string) (added, removed int) {
+	for _, l := range All(a, b) {
+		switch l.Op {
+		case '+':
+			added++
+		case '-':
+			removed++
+		}
+	}
+	return added, removed
 }
 
 // Diff returns the lines removed from a, prefixed "- ", and the lines added
 // in b, prefixed "+ ", in the order they appear.
 func Diff(a, b string) []string {
-	x, y := split(a), split(b)
-	lcs := make([][]int, len(x)+1)
-	for i := range lcs {
-		lcs[i] = make([]int, len(y)+1)
-	}
-	for i := len(x) - 1; i >= 0; i-- {
-		for j := len(y) - 1; j >= 0; j-- {
-			if x[i] == y[j] {
-				lcs[i][j] = lcs[i+1][j+1] + 1
-			} else {
-				lcs[i][j] = max(lcs[i+1][j], lcs[i][j+1])
-			}
-		}
-	}
 	var out []string
-	i, j := 0, 0
-	for i < len(x) || j < len(y) {
-		switch {
-		case i < len(x) && j < len(y) && x[i] == y[j]:
-			i, j = i+1, j+1
-		case j < len(y) && (i == len(x) || lcs[i][j+1] >= lcs[i+1][j]):
-			out = append(out, "+ "+y[j])
-			j++
-		default:
-			out = append(out, "- "+x[i])
-			i++
+	for _, l := range All(a, b) {
+		if l.Op != ' ' {
+			out = append(out, string(l.Op)+" "+l.Text)
 		}
 	}
 	return out

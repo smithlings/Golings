@@ -16,7 +16,8 @@
 //     account instead. (Fields are reached the same way through a
 //     pointer: a.Balance.)
 //  2. Reset is meant to zero the caller's counter, but it only changes
-//     its own copy of the pointer. Make it zero the caller's counter.
+//     its own copy of the pointer: new(int) is a pointer to a new 0. Make it zero the
+//     caller's counter.
 //
 // Done when: Deposit(&acct, 500) adds 500 to the Account's Balance, and
 // Reset(&failures) sets failures to 0.

@@ -3,12 +3,13 @@
 // `for v := range ch` receives until the channel is closed. If nobody
 // closes it, the loop waits forever. close(ch) says "no more values".
 //
+// A receive from a closed, empty channel does not wait. It gives the zero value at
+// once. With v, ok := <-ch, ok is then false.
+//
 // The sender closes the channel. Only the sender knows when it is finished,
 // and sending on a closed channel panics. If you return a receive-only
 // channel (<-chan T), the compiler enforces this, because the caller can
 // neither close it nor send on it.
-//
-// Ask yourself: Why should the sender, not the receiver, close the channel?
 //
 // Done when: CountErrors returns, and reports how many lines of the log Lines
 // sent contain an error.

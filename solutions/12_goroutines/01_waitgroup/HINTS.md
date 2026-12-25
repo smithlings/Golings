@@ -3,7 +3,8 @@ Hints for this exercise, from far to near. Take one at a time.
 ## NotifyAll has no way to know the sends are done
 
 Look at what happens at the end of the function. It starts the
-goroutines and then returns without any link back to them.
+goroutines and then returns without any link back to them. A sync.WaitGroup
+is such a link.
 
 ## A WaitGroup counts goroutines
 

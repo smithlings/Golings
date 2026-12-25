@@ -11,11 +11,15 @@
 // Ask yourself: Which status code should a bad URL get, and what should the
 // body say?
 //
-// Done when: through NewServer's Routes, POST /links with
-// {"url": "https://..."} stores the link and answers 201 with the Link as
-// JSON and a Location of "/" + code; a body that is not JSON or not an absolute http(s) URL gets 400
-// with a JSON {"error": "..."} body; GET /{code} answers 302 to the stored
-// URL, or 404 for an unknown code; concurrent creates get distinct codes.
+// Done when:
+//
+//   - The tests use the Routes of a server from NewServer.
+//   - POST /links with {"url": "https://..."} stores the link and answers 201,
+//     with the Link as JSON and a Location of "/" + code.
+//   - A body that is not JSON, or not an absolute http(s) URL, gets 400 with a
+//     JSON {"error": "..."} body.
+//   - GET /{code} answers 302 to the stored URL, or 404 for an unknown code.
+//   - Creates that run at the same time get distinct codes.
 package links
 
 import (

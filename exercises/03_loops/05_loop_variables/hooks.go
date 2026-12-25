@@ -1,8 +1,9 @@
 // I AM NOT DONE
 
 // Since Go 1.22 each iteration of a for loop gets its own copy of the
-// loop variables. A closure or a pointer taken inside the loop sees that
-// iteration's value, so the old `i := i` line is no longer needed:
+// loop variables. &port is a pointer to port, and a closure is a function that uses
+// variables from around it. Both see the value of the iteration in which they were
+// made, so the old `i := i` line is no longer needed:
 //
 //	var fns []func() int
 //	for i := 0; i < 3; i++ {

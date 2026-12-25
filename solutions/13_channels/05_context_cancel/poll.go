@@ -20,8 +20,9 @@
 // Ask yourself: Which blocking call in this loop would ignore cancellation
 // without the select?
 //
-// Done when: Poll returns nil as soon as ready reports true, checking once per
-// interval, and stops checking and returns ctx.Err() once ctx is done.
+// Done when: Poll calls ready at once and then once per interval, and returns
+// nil when ready reports true. Once ctx is done, also in the middle of an
+// interval, it stops checking and returns ctx.Err().
 package contextcancel
 
 import (

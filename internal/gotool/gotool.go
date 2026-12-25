@@ -4,6 +4,7 @@
 package gotool
 
 import (
+	"bytes"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -14,24 +15,57 @@ import (
 )
 
 // Try runs `go args...` in dir with extra environment variables and returns
-// the combined output.
+// the combined output. It never goes online: a wrong import path has to fail
+// here and at once, not on somebody's server.
 func Try(dir string, env []string, args ...string) (string, error) {
-	cmd := exec.Command("go", args...)
-	cmd.Dir = dir
-	cmd.Env = append(os.Environ(), "GOWORK=off", "GOFLAGS=-mod=mod", "CGO_ENABLED=0")
-	cmd.Env = append(cmd.Env, env...)
-	out, err := cmd.CombinedOutput()
+	out, err := command(dir, env, args).CombinedOutput()
 	return string(out), err
 }
 
-// Run runs `go args...` in dir and stops the test with the output if it fails.
+func command(dir string, env, args []string) *exec.Cmd {
+	cmd := exec.Command("go", args...)
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "GOWORK=off", "GOPROXY=off", "GOFLAGS="+modFlag(dir), "CGO_ENABLED=0")
+	cmd.Env = append(cmd.Env, env...)
+	return cmd
+}
+
+// modFlag lets the go command complete the go.mod and go.sum of a nested
+// module, but not those of this repo: with -mod=mod even go doc adds lines to
+// the learner's go.sum.
+func modFlag(dir string) string {
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return "-mod=readonly"
+	}
+	for {
+		if _, err := os.Stat(filepath.Join(abs, "go.mod")); err == nil {
+			break
+		}
+		parent := filepath.Dir(abs)
+		if parent == abs {
+			return "-mod=mod"
+		}
+		abs = parent
+	}
+	if _, err := os.Stat(filepath.Join(abs, "internal", "gotool", "gotool.go")); err == nil {
+		return "-mod=readonly"
+	}
+	return "-mod=mod"
+}
+
+// Run runs `go args...` in dir and returns its standard output. If it fails, Run
+// stops the test with all that it printed. Notes on standard error are left out:
+// go doc writes some for each module that was never downloaded.
 func Run(t testing.TB, dir string, args ...string) string {
 	t.Helper()
-	out, err := Try(dir, nil, args...)
-	if err != nil {
-		t.Fatalf("go %s in %s failed:\n%s", strings.Join(args, " "), dir, out)
+	var out, notes bytes.Buffer
+	cmd := command(dir, nil, args)
+	cmd.Stdout, cmd.Stderr = &out, &notes
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("go %s in %s failed:\n%s%s", strings.Join(args, " "), dir, &out, &notes)
 	}
-	return out
+	return out.String()
 }
 
 // Packages lists the packages of the module in dir, relative to the module
@@ -47,6 +81,9 @@ func Packages(t testing.TB, dir string) map[string]string {
 	pkgs := make(map[string]string)
 	for line := range strings.Lines(strings.TrimSpace(out)) {
 		path, name, _ := strings.Cut(strings.TrimSpace(line), " ")
+		if !filepath.IsAbs(path) {
+			continue // a note such as "go: finding module for package ..."
+		}
 		rel, err := filepath.Rel(abs, path)
 		if err != nil {
 			t.Fatal(err)
@@ -75,7 +112,7 @@ func ImportFrom(t testing.TB, dir, importPath string) (string, error) {
 			t.Fatal(err)
 		}
 	}
-	return Try(outsider, []string{"GOPROXY=off"}, "build", "./...")
+	return Try(outsider, nil, "build", "./...")
 }
 
 // CheckLayout reports every way the module in dir breaks the layout rules
@@ -113,9 +150,8 @@ func CheckLayout(t testing.TB, dir string) {
 }
 
 // Release is the Go release this repo's answers were computed on. It must
-// match the toolchain line in go.mod. Some exercises have answers that a new
-// release can change (how many standard packages declare a function, which
-// function a profile shows as hot), so they refuse to run on any other one.
+// match the toolchain line in go.mod. 26_tooling/03_slow_report refuses to run on
+// any other one, because a new release can change which function is hot.
 const Release = "go1.27.5"
 
 // RequireRelease stops the test unless it runs on Release. An older Go
@@ -124,7 +160,7 @@ const Release = "go1.27.5"
 func RequireRelease(t testing.TB) {
 	t.Helper()
 	if got := releaseOf(runtime.Version()); got != Release {
-		t.Fatalf("this exercise's answer was worked out on %s and you are running %s. Run it with GOTOOLCHAIN=%s, or unset GOTOOLCHAIN so go.mod picks it",
+		t.Fatalf("this exercise's answer was worked out on %s and you are running %s. Run it with GOTOOLCHAIN=%s",
 			Release, got, Release)
 	}
 }

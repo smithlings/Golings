@@ -15,7 +15,8 @@
 //
 // Done when: Due returns 737 cents (670 plus 10% tax) through the invoice
 // package, and invoice exports only what billing.go uses: taxRate stays
-// private.
+// private. The code in billing.go is right as it is, so change only
+// invoice/invoice.go.
 package billing
 
 import "github.com/smithlings/golings/exercises/15_packages_modules/01_exported/invoice"

@@ -18,7 +18,8 @@
 //
 // TODO:
 //  1. FirstFree should return the first free seat scanning row by row.
-//     It returns the last row's instead.
+//     It returns the last row's instead. A return would work here too. Use a label
+//     this time, for practice.
 //  2. CountBeforeEnd should count lines up to (not including) "END",
 //     skipping blank lines. The break inside the switch does not stop the
 //     loop.

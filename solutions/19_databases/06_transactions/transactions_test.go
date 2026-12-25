@@ -74,3 +74,26 @@ func TestTransferFrozen(t *testing.T) {
 		}
 	}
 }
+
+func TestTransferRefused(t *testing.T) {
+	for _, tc := range []struct {
+		from, to string
+		credits  int
+	}{
+		{"ada", "nobody", 10},
+		{"nobody", "ada", 10},
+		{"ada", "linus", 0},
+		{"ada", "linus", -5},
+	} {
+		db := newDB(t)
+		if err := Transfer(t.Context(), db, tc.from, tc.to, tc.credits); err == nil {
+			t.Errorf("Transfer of %d from %s to %s returned no error", tc.credits, tc.from, tc.to)
+		}
+		if ada, linus := balances(t, db); ada != 50 || linus != 10 {
+			t.Errorf("after a refused transfer of %d from %s to %s, balances = ada %d, linus %d; want 50 and 10 unchanged", tc.credits, tc.from, tc.to, ada, linus)
+		}
+		if inUse := db.Stats().InUse; inUse != 0 {
+			t.Errorf("%d connection(s) still in use after a refused transfer", inUse)
+		}
+	}
+}

@@ -12,5 +12,6 @@ writes to the caller's data. Returning it does not make a new one.
 
 ## Work on a copy
 
-Make a copy of defaults first, apply the overrides to that copy, and
-return it. maps.Clone makes the copy and maps.Copy writes the overrides into it.
+Start from a new map that belongs to the function, write the defaults into it
+and then the overrides, and return it. maps.Copy does each step. maps.Clone
+looks shorter, but the clone of a nil map is nil, and nil cannot be written to.

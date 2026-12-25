@@ -9,12 +9,12 @@
 // Most callers of New pass only a rate. Every one of them is forced to
 // pick a burst too.
 //
-// Ask yourself: What would a new setting change in the constructor's signature
-// under each design?
+// Done when:
 //
-// Done when: a Limiter from New(5) allows 5 calls at once and 5 more a
-// second later, and New(10, WithBurst(2)) allows 2 at once and 1 more after
-// 100ms.
+//   - A Limiter from New(5) allows 5 calls at once, and 5 more a second later.
+//   - New(10, WithBurst(2)) allows 2 at once, and 1 more after 100ms.
+//   - New(5, WithBurst(20)) allows 20 at once: a new Limiter starts full.
+//   - An option is something that changes a Limiter, not a number.
 package ratelimit
 
 import "time"

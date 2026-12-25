@@ -7,15 +7,16 @@ can compare them with what the tests show.
 
 ## What status does an expired code such as SPRING25 get, and why?
 
-500. The message says "coupon expired", but %v formats ErrExpired into
-text and keeps no link to it, so errors.Is(err, ErrExpired) is false and
-the handler falls through to the default case.
+500. The text of the error contains "coupon expired", but %v copies only the
+text and does not wrap ErrExpired. So errors.Is(err, ErrExpired) is false. The
+function status in the test finds no match and uses its default case. %w would
+wrap the error.
 
 ## Redeem("SUMMER50") returns an error whose text is exactly ErrUnknown's. What status does it get?
 
-500 as well. errors.Is compares values, not messages. errors.New returns a
-new pointer each call, so a second errors.New("unknown coupon") never
-equals ErrUnknown. It also lacks the code, which the test asks for.
+Also 500. errors.Is compares error values, not their texts. Every call of
+errors.New makes a new value, so a second one with the same text is not equal
+to ErrUnknown. Return ErrUnknown itself, wrapped with %w and the code.
 
 ## Ready? Write yes below once your answers are final.
 yes

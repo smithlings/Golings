@@ -9,7 +9,8 @@
 // lists them. Before writing a loop over a slice, check that list.
 //
 // Done when: Normalize meets its doc comment for every case in the test
-// table, and tags.go has no loop that counts an index from 0 to len by hand.
+// table, and tags.go has no loop that counts an index from 0 to len by hand
+// and no hand-written sort.
 package tags
 
 import (

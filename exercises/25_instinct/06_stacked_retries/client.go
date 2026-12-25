@@ -1,18 +1,21 @@
 // I AM NOT DONE
 
-// A retry loop is a promise about load and delay: at most N requests and
-// at most so much waiting. Inside one layer the promise holds, and that
-// layer's tests prove it. Put a caller that also retries on top, and every
-// outer attempt runs the whole inner loop: requests multiply and waits add
-// up, while each layer's tests still pass because each is tested alone.
-// When a backend is down, that multiplied load arrives just when it can
-// least take it. Who may repeat a call, and how long to wait between
-// tries, is something one layer should know, on purpose.
+// A retry loop has a limit: at most N requests and at most so much waiting.
+// Inside one layer the limit holds, and that layer's tests prove it. Put a
+// caller that also retries on top, and every outer attempt runs the whole
+// inner loop: requests multiply and waits add up, while each layer's tests
+// still pass because each is tested alone. When a backend is down, that
+// multiplied load arrives just when it can least take it. Who may repeat a
+// call, and how long to wait between tries, is something one layer should
+// know.
 //
-// Done when: with a Cart over a Client over the backend, as the shop wires
-// them, a dead backend sees at most 3 requests per SKU and Total returns an
-// error wrapping the backend's error, while a backend that fails twice and
-// then answers still gets a price. Each part's own tests keep passing.
+// Done when:
+//
+//   - The tests put a Cart over a Client over the backend, as the shop does.
+//   - A dead backend sees at most 3 requests per SKU, and Total returns an
+//     error wrapping the backend's error.
+//   - A backend that fails twice and then answers still gives a price.
+//   - Each part's own tests keep passing.
 package stackedretries
 
 import (

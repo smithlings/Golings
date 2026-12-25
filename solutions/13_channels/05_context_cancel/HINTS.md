@@ -7,8 +7,9 @@ interrupted. A cancelled caller still waits for the next ready call.
 
 ## Wait on a channel instead of sleeping
 
-A ticker gives a channel that fires once per interval. Select on it
-together with ctx.Done(), so the wait ends early when the context is done.
+time.NewTicker(d) returns a ticker, and its field C is a channel that receives
+once per interval. Select on it together with ctx.Done(), so the wait ends early
+when the context is done.
 
 ## Create the ticker once, outside the loop
 

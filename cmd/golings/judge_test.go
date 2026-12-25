@@ -76,3 +76,38 @@ func TestJudgeFlow(t *testing.T) {
 		t.Error("done() = true before the last answer")
 	}
 }
+
+func TestShowVersions(t *testing.T) {
+	a := map[string]string{"hall.go": "hall\n", "kit.go": "kit a\n", "store.go": "store\n"}
+	b := map[string]string{"extra.go": "extra\n", "hall.go": "hall\n", "kit.go": "kit b\n", "store.go": "store\n"}
+	mine := map[string]string{"hall.go": "hall\n", "kit.go": "kit a\n", "store.go": "changed\n"}
+	want := "\n=== The same in A and B\n\n--- hall.go (the same as yours in exercises/x)\n\n--- store.go\nstore\n" +
+		"\n=== A\n\n--- kit.go\nkit a\n" +
+		"\n=== B\n\n--- extra.go (only in B)\nextra\n\n--- kit.go\nkit b\n"
+	if got := showVersions(a, b, mine, "exercises/x"); got != want {
+		t.Errorf("got:\n%s\nwant:\n%s", got, want)
+	}
+	if got := showVersions(b, a, mine, "exercises/x"); !strings.Contains(got, "--- extra.go (only in A)\n") {
+		t.Errorf("a file that only A has:\n%s", got)
+	}
+	one, two := map[string]string{"a.go": "1\n"}, map[string]string{"a.go": "2\n"}
+	if got := showVersions(one, two, one, "exercises/x"); got != "\n=== A\n\n--- a.go\n1\n\n=== B\n\n--- a.go\n2\n" {
+		t.Errorf("nothing shared:\n%s", got)
+	}
+}
+
+// A key that the parsers skip in part has to fail the check, with its line.
+func TestVerifyJudgementReadsTheWholeKey(t *testing.T) {
+	const key = "solutions/01_x/01_y/KEY.md"
+	soundModule(t, map[string]string{
+		"exercises/01_x/01_y/REVIEW.md": "# R\n",
+		key:                             "# Key\n\n## {a.go|x}\nkind: extra\ncue: c\n\n## a.go:1\nkind: problem\nalso: 24}, {a.go:2}\ncue: c\n",
+	})
+	v := &judgeCheck{ctx: t.Context(), used: map[string][]string{}, name: "01_x/01_y"}
+	v.exercise(filepath.FromSlash("exercises/01_x/01_y"), "REVIEW.md")
+	for _, want := range []string{`KEY.md:3: the heading "{a.go|x}"`, `KEY.md:9: also has "24}"`, `KEY.md:9: also has "{a.go:2}"`} {
+		if !strings.Contains(strings.Join(v.problems, "\n"), want) {
+			t.Errorf("no %s in %q", want, v.problems)
+		}
+	}
+}

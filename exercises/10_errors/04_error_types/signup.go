@@ -5,7 +5,12 @@
 //
 // Callers often get such an error wrapped in others, so a plain type
 // assertion on it may not be enough. The errors package can search the
-// whole chain.
+// whole chain for a type, which stands in square brackets:
+//
+//	pathErr, ok := errors.AsType[*fs.PathError](err)
+//
+// Older code declares the variable first: var pathErr *fs.PathError, and then
+// ok := errors.As(err, &pathErr).
 //
 // Done when: BadField returns the field of a *FieldError found anywhere in
 // the error chain Validate returns, and "" for an unrelated error.

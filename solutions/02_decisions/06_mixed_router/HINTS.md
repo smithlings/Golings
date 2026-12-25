@@ -15,3 +15,5 @@ strings.CutPrefix, and that also tells you whether the prefix was there.
 What is left after the prefix has to be a number between 1 and 100. Convert
 it, and require that there was no error and that it is in range. Anything
 else, including every other path, falls through to 404.
+
+strconv.Atoi also accepts a sign, as in "+5". strconv.ParseUint does not.

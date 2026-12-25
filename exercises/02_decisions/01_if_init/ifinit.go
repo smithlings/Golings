@@ -5,10 +5,19 @@
 // else branches, which keeps short-lived values like err out of the
 // rest of the function:
 //
-//	if v, ok := cache[key]; ok {
-//		return v
+//	if n := len(name); n == 0 {
+//		return "no name"
+//	} else if n > 20 {
+//		return "too long"
+//	} else {
+//		return "fine"
 //	}
-//	// v and ok do not exist here
+//	// n does not exist here
+//
+// else stands on the same line as the closing brace before it.
+//
+// && means "and": if age > 17 && member { ... } runs only when both are true. You know ||,
+// which means "or", from 01_basics/06.
 //
 // TODO:
 //  1. Run the exercise: the compiler says n is undefined. Read why.

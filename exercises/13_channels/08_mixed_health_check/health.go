@@ -7,7 +7,7 @@
 //
 //   - At most `limit` checks run at once.
 //   - Each check gets its own context with a per-check timeout of
-//     `timeout`, derived from ctx with context.WithTimeout. Call the
+//     `timeout`, derived from ctx with context.WithTimeout(ctx, timeout). Call the
 //     returned cancel function when the check is done.
 //   - If ctx is already cancelled when a service's turn comes, do not call
 //     check for it: record ctx.Err() as its error. Waiting for a free slot

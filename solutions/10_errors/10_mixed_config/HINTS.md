@@ -15,4 +15,5 @@ with the path.
 
 Copy Default and decode into the copy, so absent keys keep their
 defaults. Then check each rule, collect an error wrapping ErrInvalid per
-failure, join them, and wrap the result like the others.
+failure and join them. If there are none, return the Config and nil. Otherwise wrap the
+result like the others: wrapping a nil error would make a real one.

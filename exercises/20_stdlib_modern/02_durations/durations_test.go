@@ -23,8 +23,12 @@ func TestParseTimeout(t *testing.T) {
 }
 
 func TestBackoff(t *testing.T) {
-	if got := Backoff(3); got != 600*time.Millisecond {
-		t.Errorf("Backoff(3) = %v, want 600ms", got)
+	for attempt, want := range map[int]time.Duration{
+		1: 200 * time.Millisecond, 3: 600 * time.Millisecond, 5: time.Second,
+	} {
+		if got := Backoff(attempt); got != want {
+			t.Errorf("Backoff(%d) = %v, want %v", attempt, got, want)
+		}
 	}
 }
 
@@ -35,5 +39,11 @@ func TestExpired(t *testing.T) {
 	}
 	if !Expired(issued, issued.Add(61*time.Minute), time.Hour) {
 		t.Errorf("a token 61 minutes old with a 1h ttl should be expired")
+	}
+	if Expired(issued, issued.Add(time.Hour), time.Hour) {
+		t.Errorf("a token exactly 1h old with a 1h ttl should not be expired yet")
+	}
+	if !Expired(issued, issued.Add(time.Hour+500*time.Millisecond), time.Hour) {
+		t.Errorf("a token 1h and 500ms old with a 1h ttl should be expired")
 	}
 }

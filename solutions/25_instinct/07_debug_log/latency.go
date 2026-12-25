@@ -1,17 +1,23 @@
 // The morning latency report is wrong: on-call says p95 for some routes
-// is always the slowest request, and p50 looks high. Find out why. In a
-// file this long, guessing and editing at random burns an hour. Write
+// is always the slowest request, and p50 looks high. (95 of 100 requests
+// take no longer than p95, and half no longer than p50.) Find out why. In a
+// file this long, guessing and editing at random costs an hour. Write
 // down what you think, how you will test it, and what happened, before
 // you change the next thing. The log shows you which ideas you already
 // ruled out, and makes a handover readable.
 //
-// Done when: Report, given a NewCollector for a Window that has read the
-// log, prints the right count, error rate, p50 and p95 for every route, and
-// LOG.md has at least 3 entries, one per attempt, each with Hypothesis,
-// Test, Result and Dead ends filled in. Small attempts count: "the parser
-// drops lines" is one. The test checks only the log's shape: it cannot
-// tell an honest entry from filler, so the log is worth what you put in it.
-// Then compare your log with the one in solutions/.
+// Done when:
+//
+//   - Report, given a NewCollector for a Window that has read the log, prints
+//     the right count, error rate, p50 and p95 for every route.
+//   - LOG.md has at least 3 entries, one per attempt, each with Hypothesis,
+//     Test, Result and Dead ends filled in. Small attempts count, and so do
+//     ideas that turned out wrong.
+//   - Test or Result of each entry names something that you saw: a number from
+//     the report or from the test log, with its unit, or a line of latency.go,
+//     written as file:line. The test looks only for that. It cannot judge
+//     whether an entry is any good.
+//   - Then compare your log with the one in solutions/.
 package debuglog
 
 import (

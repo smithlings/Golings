@@ -21,7 +21,7 @@ func TestParse(t *testing.T) {
 		{
 			"answered, multi-line, CRLF",
 			"intro\r\n## Q1\r\n  200  \r\n\r\nbecause\r\n## Q2\r\nx\r\n",
-			[]Section{{"Q1", "200  \n\nbecause"}, {"Q2", "x"}},
+			[]Section{{"Q1", "  200  \n\nbecause"}, {"Q2", "x"}},
 		},
 		{
 			"no trailing newline",
@@ -77,5 +77,35 @@ func TestUnansweredSubmit(t *testing.T) {
 	}
 	if got := Unanswered("## Q\nan answer\n"); len(got) != 0 {
 		t.Errorf("a file without the submit question: %v open, want none", got)
+	}
+}
+
+func TestBlock(t *testing.T) {
+	for text, want := range map[string]string{
+		"\n   \n\t\n    a\n  b\n\n  \n": "    a\n  b",
+		"a\n    b":                      "a\n    b",
+		"   ":                           "",
+		"\n  \n":                        "",
+	} {
+		if got := Block(text); got != want {
+			t.Errorf("Block(%q) = %q, want %q", text, got, want)
+		}
+	}
+	if open := Unanswered("## Q\n\n    a\n\n## " + Submit + "\n\n  yes\n"); len(open) != 0 {
+		t.Errorf("an indented yes is a yes: %q", open)
+	}
+}
+
+func TestLooksLikeSubmit(t *testing.T) {
+	for question, want := range map[string]bool{
+		Submit: false,
+		"Ready? Write yes below once your answer is final.": true,
+		"ready?":                     true,
+		"What does Slip return?":     false,
+		"Is the list ready by then?": false,
+	} {
+		if got := LooksLikeSubmit(question); got != want {
+			t.Errorf("LooksLikeSubmit(%q) = %v", question, got)
+		}
 	}
 }

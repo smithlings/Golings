@@ -1,16 +1,19 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Look at the channel and how many sends there are
+## Count the sends and the receives
 
-There is one send per mirror and a single receive. Compare the channel's
-capacity with the number of senders.
+There is one send per mirror and a single receive. Follow the losers: where
+is each of them an hour later? Then follow a mirror that fails at once.
 
-## A send finishes without a receiver only if the buffer has room
+## Two different things keep a loser alive
 
-On a buffered channel, a send blocks only when the buffer is full. Give
-every sender a place to put its reply and none of them needs to be read.
+One is the send. On a buffered channel, a send blocks only when the buffer is
+full. The other is the download itself, which ends early only if the context
+it was given ends.
 
-## Size the buffer to the number of mirrors
+## One place for every reply, and one way to stop
 
-The change is in make: give the channel a capacity equal to how many
-senders there will be. The rest of Fastest stays as it is.
+Give the channel room for all the replies. Derive a context that ends when
+Fastest returns, and hand that one to fetch. Then receive until a reply is
+good, at most once per mirror, and keep the errors on the way. With no mirrors there is
+no error to keep, so make one.

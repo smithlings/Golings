@@ -6,13 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## Is Validate("ada@example.com") == nil true or false as shipped?
 
-False. err is a nil *ValidationError; returned as error it carries the
-type *ValidationError, so the interface is not nil.
+false. An interface value holds a type and a value, and it is nil only when
+both are missing. err is a nil pointer, but it has the type *ValidationError.
+Returned as an error, it carries that type along, so it is not nil.
 
 ## What would calling .Error() on that result do?
 
-Panic with a nil pointer dereference: the method runs with e == nil and
-reads e.Field.
+It panics with "invalid memory address or nil pointer dereference". The method
+itself is found and called, because the type is known. Inside it e is nil, and
+reading e.Field fails.
 
 ## Ready? Write yes below once your answers are final.
 yes

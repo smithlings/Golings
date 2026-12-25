@@ -13,12 +13,16 @@
 // Not everything unusual here is wrong. Judge each spot before you change
 // it, and leave alone what already reads well.
 //
-// Done when: Build gives every order and discount code in the test table its
-// listed Total, or an error errors.Is matches to ErrEmptyOrder,
-// ErrBadQuantity, ErrUnknownSKU or ErrUnknownCode; the Catalog from
-// ReadCatalog gives the listed SKUs and Price and rejects each bad catalog
-// the same way; ExampleInvoice_Print prints its output; and the idiom check
-// finds nothing.
+// Done when:
+//
+//   - Build gives every order and discount code in the test table its listed
+//     Total.
+//   - For a bad order, errors.Is matches its error to ErrEmptyOrder,
+//     ErrBadQuantity, ErrUnknownSKU or ErrUnknownCode.
+//   - The Catalog from ReadCatalog gives the listed SKUs and Price. A bad
+//     catalog gives an error that errors.Is matches in the same way.
+//   - ExampleInvoice_Print prints its output.
+//   - The idiom check finds nothing.
 package invoice
 
 import (

@@ -1,8 +1,8 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Three functions, three conversions
+## Four functions, four conversions
 
-Each of the three does a conversion that Go accepts but that does not mean
+Each of them does a conversion that Go accepts but that does not mean
 what the author hoped. Find which line in each does the converting.
 
 ## What the conversions really do
@@ -15,4 +15,5 @@ two ints truncates before the result becomes a float.
 
 strconv has a function that turns an int into its digits. For ParsePort,
 return what Atoi returns, error included. For Average, convert before you
-divide, not after.
+divide, not after. For ToWire, compare the int with both ends of the range
+first. After the conversion it is too late: every uint16 is in range.

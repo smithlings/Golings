@@ -1,62 +1,59 @@
 package builtins
 
-// A note on the checks in this file. They read your source code to look for
-// one way of writing it, and code rarely has only one right answer: good
-// programmers disagree about style all the time. If your version is correct
-// and a check still rejects it, the check is at fault, not you. This kind of
-// judgement is hard to grade by machine, and we are sorry for the trouble.
-// To move on, comment out your version, copy ours from solutions/ at the
-// same path, and compare the two. Seeing what we were going for, and where
-// you disagree with it, is part of the lesson.
-
 import (
-	"go/ast"
-	"go/parser"
-	"go/token"
 	"slices"
 	"testing"
 )
 
 func TestClamp(t *testing.T) {
-	cases := []struct{ v, want int }{{-5, 0}, {50, 50}, {250, 100}}
+	cases := []struct{ v, lo, hi, want int }{
+		{-5, 0, 100, 0},
+		{50, 0, 100, 50},
+		{250, 0, 100, 100},
+		{3, 10, 20, 10},
+	}
 	for _, c := range cases {
-		if got := Clamp(c.v, 0, 100); got != c.want {
-			t.Errorf("Clamp(%d, 0, 100) = %d, want %d", c.v, got, c.want)
+		if got := Clamp(c.v, c.lo, c.hi); got != c.want {
+			t.Errorf("Clamp(%d, %d, %d) = %d, want %d", c.v, c.lo, c.hi, got, c.want)
+		}
+	}
+}
+
+func TestQuietest(t *testing.T) {
+	cases := []struct {
+		counters []int
+		want     int
+	}{
+		{[]int{31, 12, 40}, 12},
+		{[]int{7}, 7},
+		{[]int{5, 0, 9}, 0},
+		{[]int{2000, 1500}, 1500},
+	}
+	for _, c := range cases {
+		counters := slices.Clone(c.counters)
+		if got := Quietest(counters); got != c.want {
+			t.Errorf("Quietest(%v) = %d, want %d", c.counters, got, c.want)
+		}
+		if !slices.Equal(counters, c.counters) {
+			t.Errorf("after Quietest(%v) the caller has %v, and nothing should have changed", c.counters, counters)
 		}
 	}
 }
 
 func TestReset(t *testing.T) {
-	counters := []int{3, 1, 4}
-	Reset(counters)
-	if !slices.Equal(counters, []int{0, 0, 0}) {
-		t.Errorf("after Reset counters = %v, want [0 0 0]: setting the parameter to nil does not reach the caller", counters)
+	cases := []struct {
+		room int
+		want []int
+	}{
+		{0, []int{0, 0, 0, 0}},
+		{2, []int{3, 1, 0, 0}},
+		{4, []int{3, 1, 4, 1}},
 	}
-}
-
-// TestClampUsesBuiltins reads builtins.go: the point of the exercise is to
-// write Clamp with min and max, so a one-word fix to the old branches does
-// not pass. If a correct version of yours is rejected, the check is at
-// fault: compare it with solutions/ and move on.
-func TestClampUsesBuiltins(t *testing.T) {
-	f, err := parser.ParseFile(token.NewFileSet(), "builtins.go", nil, 0)
-	if err != nil {
-		t.Fatal(err)
-	}
-	used := map[string]bool{}
-	for _, decl := range f.Decls {
-		if fn, ok := decl.(*ast.FuncDecl); ok && fn.Name.Name == "Clamp" {
-			ast.Inspect(fn.Body, func(n ast.Node) bool {
-				if call, ok := n.(*ast.CallExpr); ok {
-					if id, ok := call.Fun.(*ast.Ident); ok {
-						used[id.Name] = true
-					}
-				}
-				return true
-			})
+	for _, c := range cases {
+		counters := []int{3, 1, 4, 1}
+		Reset(counters, c.room)
+		if !slices.Equal(counters, c.want) {
+			t.Errorf("after Reset from room %d the caller has %v, want %v", c.room, counters, c.want)
 		}
-	}
-	if !used["min"] || !used["max"] {
-		t.Errorf("Clamp does not call both min and max. Its results may be right, but this exercise teaches the min and max built-ins, so the check wants them used")
 	}
 }

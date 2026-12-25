@@ -6,15 +6,15 @@ your first answers, so you can compare them with what the tests show.
 
 ## What does Status("GET", "5") return, and why?
 
-200. CutPrefix returns the path unchanged when the prefix is missing, and
-the ok that says so is thrown away. Atoi then reads "5" as user 5, which is
-in range.
+200, although 404 would be right. CutPrefix does not find /users/, so it
+returns "5" unchanged. It also returns false to say so, but the code throws
+that away. Atoi then reads 5, which is between 1 and 100.
 
 ## Which other request would get a status this code should not give?
 
-Any path that is a bare number from 1 to 100, such as "42". A path like
-"/users/abc" is fine by luck: the Atoi error is thrown away too, but the
-zero it leaves is out of range.
+Every path that is only a number from 1 to 100, such as "42". A path like
+"/users/abc" gets the right 404, but only by luck. The error of Atoi is thrown
+away too, and the 0 that is left happens to be outside 1 to 100.
 
 ## Ready? Write yes below once your answers are final.
 yes

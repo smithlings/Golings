@@ -2,7 +2,7 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## Run it with -race and read the report
 
-The report points at the map access in Hit and in Count. Several
+The report points at a map access in Hit, in Count or in both. Several
 goroutines touch the same map and at least one of them writes.
 
 ## One mutex, held for every access

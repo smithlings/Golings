@@ -1,6 +1,7 @@
 // Go cross-compiles from any machine: GOOS=windows GOARCH=amd64 go build
-// builds a Windows binary on Linux. Code that differs per OS lives in
-// separate files, and the go tool picks files by:
+// builds a Windows binary on Linux. GOOS names the operating system that the
+// binary is for, and GOARCH the kind of processor. Code that differs per OS
+// lives in separate files, and the go tool picks files by:
 //
 //   - a file name suffix that is a real GOOS or GOARCH, such as
 //     x_windows.go, x_linux.go or x_arm64.go
@@ -8,8 +9,6 @@
 //     //go:build linux || darwin    //go:build !windows    //go:build unix
 //
 // Try: GOOS=windows go build ./exercises/15_packages_modules/05_build_constraints
-//
-// Ask yourself: What decides which file the go tool compiles for a given GOOS?
 //
 // Done when: BinaryName returns the right file name on your OS, and
 // GOOS=linux, darwin, freebsd and windows builds of this package all

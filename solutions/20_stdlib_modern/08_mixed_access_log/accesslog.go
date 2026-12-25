@@ -1,20 +1,31 @@
-// This exercise summarises an access log. It uses strings.Fields, strconv,
-// time.ParseDuration, bufio.Scanner, wrapped errors, structs and slog.
+// Summarize works on the log of a quiet day. On a busy one the slow requests
+// have strange durations, one line number in an error was wrong, and once half a
+// log was reported as a whole one. These are separate faults.
 //
 // Each line is "METHOD PATH STATUS DURATION", for example
 //
 //	GET /courses/7 200 12ms
 //
 // bufio.Scanner reads a reader line by line. Check scanner.Err() after the
-// loop. Number lines from 1 in error messages, the way editors do.
+// loop. Number lines from 1 in error messages, the way editors do: every line
+// of the input counts, also one that is skipped.
 //
 // Ask yourself: What should happen to a line that does not parse?
 //
-// Done when: Summarize returns a Summary of the requests, the errors (status
-// 500 and above) and the slowest duration, skipping blank lines; logs each
-// request slower than slow at Warn with msg "slow request" and the
-// attributes path and duration_ms (an integer); and for a line that does
-// not parse returns an error wrapping ErrMalformed that names the line.
+// Done when:
+//
+//   - Summarize returns a Summary of the requests, the errors (status 500 and
+//     above) and the slowest duration.
+//   - It skips blank lines.
+//   - It logs each request slower than slow at Warn, with msg "slow request"
+//     and the attributes path and duration_ms (an integer). A request that took
+//     exactly slow is not logged.
+//   - For a line that does not parse, or has more or fewer than these four
+//     fields, it returns an error that wraps
+//     ErrMalformed and names the line, such as "line 3".
+//   - When reading r fails, it returns an error that wraps the one from r, also
+//     when that happens in the middle of a line. The Scanner still hands over the
+//     half line that it has.
 package accesslog
 
 import (
@@ -40,6 +51,9 @@ func Summarize(r io.Reader, logger *slog.Logger, slow time.Duration) (Summary, e
 	var s Summary
 	scanner := bufio.NewScanner(r)
 	for n := 1; scanner.Scan(); n++ {
+		if scanner.Err() != nil {
+			break // reading failed, and this is only the beginning of a line
+		}
 		fields := strings.Fields(scanner.Text())
 		if len(fields) == 0 {
 			continue

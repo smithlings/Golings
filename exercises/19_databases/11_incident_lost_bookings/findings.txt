@@ -1,0 +1,20 @@
+From the log of the nightly sync:
+
+  Mon 2026-03-02 01:00  412 members in the feed  new=[]     changed=[305]      gone=[]  errors=0
+  Tue 2026-03-03 01:00  412 members in the feed  new=[]     changed=[]         gone=[]  errors=0
+  Wed 2026-03-04 01:00  413 members in the feed  new=[431]  changed=[88 118]   gone=[]  errors=0
+  Thu 2026-03-05 01:00  413 members in the feed  new=[]     changed=[]         gone=[]  errors=0
+  Fri 2026-03-06 01:00  413 members in the feed  new=[]     changed=[97 260]   gone=[]  errors=0
+
+From the notes of the reception:
+
+  Mon  member 305: courts for 2, 9 and 16 March gone, locker gone
+  Wed  member 88: court for 11 March gone
+  Fri  member 97: courts for 6 and 13 March gone, locker gone
+  Fri  member 260: court for 7 March gone
+  All of them are still members and can sign in. Nobody has cancelled anything.
+
+Work on the database by hand this week:
+
+  Tue 2026-03-03 10:12  Jonas: old bookings cleaned up, the table was getting slow
+                        DELETE FROM bookings WHERE day < '2026-01-01';   -- 5120 rows

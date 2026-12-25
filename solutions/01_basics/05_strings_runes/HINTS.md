@@ -9,8 +9,9 @@ unicode/utf8 that counts runes.
 ## Ranging decodes for you
 
 When you range over a string, each step gives you a whole rune, not a
-byte. That helps for Initial: you only need the first step. The rune has to
-be turned back into a string.
+byte. That helps for Initial: you only need the first step, so you can return
+inside the loop. The rune has to be turned back into a string. After the loop
+comes one more return, for a string without any rune.
 
 ## Slice with the width
 

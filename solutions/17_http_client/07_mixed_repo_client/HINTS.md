@@ -5,7 +5,8 @@ Get is a stub. The header lists what the request and each status must do, so
 work through that list in order.
 
 ## The request, then the status
-Build the URL with url.JoinPath, make a GET request with ctx, set the Accept
+Build the URL with url.JoinPath, escaping owner and name first because
+JoinPath takes a slash inside them for a separator. Make a GET request with ctx, set the Accept
 header, and send it with c.HTTP.Do. Close the body right after the error
 check. Then switch on the status code.
 

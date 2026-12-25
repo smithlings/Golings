@@ -13,9 +13,14 @@
 // When shared memory goes wrong, ask who owns it and who is allowed to
 // write to it. A fix in one place should protect every caller.
 //
-// Done when: a TagCache from NewTagCache, shared by Header and Primary,
-// gives each of them the editors' tags in the editors' order whatever order
-// the calls come in, and the unit tests of both parts keep passing.
+// Done when:
+//
+//   - A TagCache from NewTagCache is shared by Header and Primary. Each gets
+//     the editors' tags in the editors' order, whatever order the calls come
+//     in.
+//   - The unit tests of both parts keep passing.
+//   - The same holds for the caller somebody writes next year, and for a load
+//     function that reuses its slice.
 package sharedcache
 
 import "sync"

@@ -4,22 +4,49 @@
 // never frees it or anything it references. In a server, each request
 // leaks a few more until the process runs out of memory.
 //
-// A send blocks until the channel can take the value: for an unbuffered
-// channel that means a receiver is waiting (01_unbuffered and
-// 04_semaphore in this chapter cover both kinds).
+// A goroutine that is still busy with work nobody wants is not a leak, but it
+// costs almost as much: it holds a connection until the slowest mirror has
+// answered. You start it, so you also decide what ends it:
 //
-// Ask yourself: Which goroutine is still running after Fastest returns, and
-// what is it waiting for?
+//	ctx, cancel := context.WithCancel(parent)
+//	cancel() // ends ctx, and every context made from it
 //
-// Done when: Fastest returns the quickest mirror's reply, and no goroutine it
-// started is still blocked after it returns.
+// Ask yourself: Which goroutines are still running after Fastest returns, and
+// what is each of them waiting for?
+//
+// Done when:
+//
+//   - Fastest returns the first file that a mirror delivers. A mirror that
+//     fails first does not win.
+//   - If every mirror fails, the error wraps the error of each one. With no
+//     mirrors at all, Fastest returns an error.
+//   - When Fastest returns, the ctx of every fetch that is still running is
+//     cancelled.
+//   - No goroutine that Fastest started stays blocked after that.
+//   - When the caller cancels ctx, Fastest returns an error and does not hang.
 package goroutineleak
 
-// Fastest asks every mirror for the file and returns the first reply.
-func Fastest(mirrors []string, fetch func(mirror string) string) string {
-	replies := make(chan string)
-	for _, mirror := range mirrors {
-		go func() { replies <- fetch(mirror) }()
+import (
+	"context"
+	"fmt"
+)
+
+// Fastest asks every mirror for the file and returns the first good reply.
+func Fastest(ctx context.Context, mirrors []string, fetch func(ctx context.Context, mirror string) (string, error)) (string, error) {
+	type reply struct {
+		file string
+		err  error
 	}
-	return <-replies
+	replies := make(chan reply)
+	for _, mirror := range mirrors {
+		go func() {
+			file, err := fetch(ctx, mirror)
+			if err != nil {
+				err = fmt.Errorf("mirror %s: %w", mirror, err)
+			}
+			replies <- reply{file, err}
+		}()
+	}
+	r := <-replies
+	return r.file, r.err
 }

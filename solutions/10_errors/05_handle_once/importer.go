@@ -12,10 +12,13 @@
 //		return err
 //	}
 //
-// Done when: a bad row makes an Importer's Import return an error that
-// starts with "line 2: sku B-2: " and still wraps the strconv cause, Import
-// and parseRow log nothing, and Run logs the failure exactly once, with the
-// full context, and returns exit code 1.
+// Done when:
+//
+//   - For a bad row, Import on an Importer returns an error that starts with
+//     "line 2: sku B-2: " and still wraps the strconv cause.
+//   - Import and parseRow log nothing.
+//   - Run logs the failure exactly once, with the full context, and returns
+//     exit code 1.
 package importer
 
 import (

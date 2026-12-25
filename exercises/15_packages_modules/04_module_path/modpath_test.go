@@ -10,8 +10,12 @@ import (
 const greeter = "testdata/greeter"
 
 func TestModulePath(t *testing.T) {
-	if got := strings.TrimSpace(gotool.Run(t, greeter, "list", "-m")); got != "github.com/acme/greeter" {
-		t.Errorf("module path is %q, want github.com/acme/greeter: it is where the code is published", got)
+	switch got := strings.TrimSpace(gotool.Run(t, greeter, "list", "-m")); got {
+	case "github.com/acme/greeter/v2":
+	case "github.com/acme/greeter":
+		t.Errorf("module path is %q, which is right up to v1. The next release is v2.0.0, and go get would refuse it under this path", got)
+	default:
+		t.Errorf("module path is %q, want the place where the code is published, github.com/acme/greeter, with what the next release adds to it", got)
 	}
 }
 

@@ -7,8 +7,9 @@
 //
 // Ask yourself: What does append read and write that every goroutine shares?
 //
-// Done when: Sizes still fetches the sizes concurrently, without a race, and
-// sizes[i] is the size of files[i].
+// Done when: Sizes still measures several files at the same time, without a
+// race, and sizes[i] is the size of files[i]. A limit on how many run at once
+// is allowed, but not needed.
 package resultsbyindex
 
 import "sync"

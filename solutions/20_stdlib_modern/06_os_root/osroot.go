@@ -13,7 +13,7 @@
 // refuse?
 //
 // Done when: ReadUpload reads files inside dir and returns an error for any
-// name that leads outside it, whether by ".." or an absolute path.
+// name that leads outside it, whether by "..", an absolute path or a symlink.
 package osroot
 
 import "os"

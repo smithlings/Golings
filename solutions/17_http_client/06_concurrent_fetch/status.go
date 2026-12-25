@@ -6,11 +6,8 @@
 // different memory, so they need no lock and the results keep their
 // order. Chapter 12 showed how to wait until all of them have returned.
 //
-// Ask yourself: How long does the batch take if one call is much slower than
-// the rest?
-//
 // Done when: CheckAll returns one Result per URL, in input order, with each
-// status code, and five calls of 300ms take well under a second in total.
+// status code, and five calls of 300ms take 300ms in total.
 package status
 
 import (

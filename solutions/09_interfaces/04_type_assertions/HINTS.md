@@ -13,5 +13,6 @@ when it is wrong. Flush assumes every writer can flush.
 ## Use a type switch and the comma-ok form
 
 In Describe, switch on the value's type with a case for each listed type,
-nil, and a default that prints the type with %T. In Flush, assert with
+nil, and a default that prints the type with %T. A case with two types leaves you
+an any: strconv.Itoa refuses it, and the functions in fmt take it. In Flush, assert with
 comma-ok and return nil when it fails.

@@ -13,10 +13,14 @@
 // Ask yourself: Which differences should be ignored, and which should still
 // fail the test?
 //
-// Done when: using github.com/google/go-cmp/cmp, Same treats two Profile values as equal when they differ only
-// in UpdatedAt or in nil versus empty Tags or Settings, and not otherwise;
-// and Diff returns "" for profiles Same accepts, or a -want +got report
-// showing the differing values.
+// Done when:
+//
+//   - Same and Diff use github.com/google/go-cmp/cmp.
+//   - Same treats two Profile values as equal when they differ only in
+//     UpdatedAt, or in nil versus empty Tags or Settings.
+//   - Any other difference makes them unequal.
+//   - Diff returns "" for profiles that Same accepts, and otherwise a -want
+//     +got report with the values that differ.
 package gocmp
 
 import (

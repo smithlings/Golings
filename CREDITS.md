@@ -26,7 +26,7 @@ newer way.
 | 6 Arrays and Slices | 05_slices |
 | 7 Structs | 06_structs |
 | 8 Maps | 07_maps |
-| 9 JSON | 08_json, 27_latest_stdlib/03_json_v2 |
+| 9 JSON | 08_json, 28_latest_stdlib/03_json_v2 |
 | 10 Interfaces | 09_interfaces |
 | 11 Goroutines | 12_goroutines |
 | 12 Channels | 13_channels |
@@ -59,7 +59,7 @@ so 21_ecosystem uses libraries in wide use today.
   layout guide behind 16_project_layout
 - The release notes for every version from [Go 1.18](https://go.dev/doc/go1.18)
   to [Go 1.27](https://go.dev/doc/go1.27), and `api/go1.27.txt` from the Go
-  distribution for 27_latest_stdlib
+  distribution for 28_latest_stdlib
 - The package documentation on [pkg.go.dev](https://pkg.go.dev) for every
   standard package the exercises use
 - Go blog posts:
@@ -103,6 +103,30 @@ so 21_ecosystem uses libraries in wide use today.
   [Go Proverbs](https://go-proverbs.github.io/) ("The bigger the interface,
   the weaker the abstraction") for 24_idioms/09_consumer_interface.
 
+- 12_goroutines, 13_channels and guides/how-go-runs-your-code.md, read on 24 December 2026:
+  [The Go Memory Model](https://go.dev/ref/mem) (version of June 6, 2022), the
+  [Data Race Detector](https://go.dev/doc/articles/race_detector) and
+  [Introducing the Go Race Detector](https://go.dev/blog/race-detector), the
+  [Go FAQ](https://go.dev/doc/faq), the
+  [Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide),
+  [Pipelines and cancellation](https://go.dev/blog/pipelines), the documentation of `runtime`,
+  `sync` and `sync/atomic`, and `runtime/proc.go`, `runtime/stack.go` and `runtime/HACKING.md` in
+  the source of Go 1.27.5. What changed in the scheduler and the garbage collector is from the
+  release notes of Go 1.14, 1.19 and 1.25 to 1.27.
+- 18_http_server: [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), on methods that may be
+  repeated, and the draft
+  [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/),
+  which answers a key that comes back with another body with 422, for 16_staged_parcel_labels.
+- 19_databases: the SQLite pages on its [SQL](https://www.sqlite.org/lang.html),
+  [result codes](https://www.sqlite.org/rescode.html), [WAL mode](https://www.sqlite.org/wal.html)
+  and [foreign keys](https://www.sqlite.org/foreignkeys.html), and the one on
+  [ALTER TABLE](https://www.sqlite.org/lang_altertable.html)
+  for 16_staged_migrations and 17_rename_without_a_break; Danilo Sato,
+  [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), 2014, for the
+  order of the steps in the second one.
+- 21_ecosystem: [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) for
+  10_schema_from_struct, and the [OpenAPI Specification 3.1.0](https://spec.openapis.org/oas/v3.1.0.html)
+  for 11_openapi_from_routes and 12_staged_types_from_openapi.
 - 22_library_design: [Keeping your modules compatible](https://go.dev/blog/module-compatibility);
   Rob Pike, [Self-referential functions and the design of options](https://commandcenter.blogspot.com/2014/01/self-referential-functions-and-design.html), 2014;
   [Testable examples in Go](https://go.dev/blog/examples);
@@ -113,9 +137,14 @@ so 21_ecosystem uses libraries in wide use today.
   [net/http CrossOriginProtection](https://pkg.go.dev/net/http#CrossOriginProtection)
   documentation; Filippo Valsorda, [CSRF](https://words.filippo.io/csrf/);
   the [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html);
-  Alex Edwards, *Let's Go*, for layouts, form re-rendering, PRG and sessions.
+  Alex Edwards, *Let's Go*, for layouts, form re-rendering, PRG and sessions;
+  the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+  for 12_uploaded_photo, and the
+  [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+  for the row on passwords in the chapter README.
 - 24_idioms: [Package names](https://go.dev/blog/package-names), and the
-  standard library source in `$(go env GOROOT)/src` for 08_search_std_must.
+  [compiler's escape analysis notes](https://go.dev/doc/gc-guide#Eliminating_heap_allocations)
+  in the Go garbage collector guide for 08_allocation_budget.
 - 25_instinct: [Go Fuzzing](https://go.dev/doc/security/fuzz/) and the
   [Data Race Detector](https://go.dev/doc/articles/race_detector);
   [The Go Memory Model](https://go.dev/ref/mem) for 10_mixed_race_stats;
@@ -126,12 +155,48 @@ so 21_ecosystem uses libraries in wide use today.
   [Profiling Go programs](https://go.dev/blog/pprof),
   [gofmt](https://pkg.go.dev/cmd/gofmt), [go/ast](https://pkg.go.dev/go/ast),
   the [go/types tutorial](https://github.com/golang/example/tree/master/gotypes),
-  and [git bisect](https://git-scm.com/docs/git-bisect).
+  and [git bisect](https://git-scm.com/docs/git-bisect); the
+  [git reference](https://git-scm.com/docs) and [Pro Git](https://git-scm.com/book/en/v2)
+  for 13_split_the_change and 14_keep_both_sides.
+- 27_beyond_rest: the gRPC guides on [status codes](https://grpc.io/docs/guides/status-codes/)
+  and [deadlines](https://grpc.io/docs/guides/deadlines/), and
+  [The state of gRPC in the browser](https://grpc.io/blog/state-of-grpc-web/);
+  the [proto3 language guide](https://protobuf.dev/programming-guides/proto3/), on what may
+  change in a contract; the [GraphQL specification](https://spec.graphql.org/September2025/)
+  and the draft of [GraphQL over HTTP](https://graphql.github.io/graphql-over-http/draft/);
+  [DataLoader](https://github.com/graphql/dataloader), for the batch in 07_batch_per_request;
+  the [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+  section of the HTML standard.
+- 29_on_your_own: the systemd manual on
+  [services](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) and on
+  [their environment](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html),
+  and the Docker documentation of the [Dockerfile](https://docs.docker.com/reference/dockerfile/)
+  and of [docker stop](https://docs.docker.com/reference/cli/docker/container/stop/), for the two
+  files in the chapter README.
+- The extra pack deploy: the Kubernetes documentation on
+  [probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/) and
+  [the termination of pods](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/); the Docker documentation on
+  [secrets in Compose](https://docs.docker.com/compose/how-tos/use-secrets/),
+  [ENTRYPOINT](https://docs.docker.com/reference/dockerfile/#entrypoint) and
+  [docker stop](https://docs.docker.com/reference/cli/docker/container/stop/); and
+  [distroless](https://github.com/GoogleContainerTools/distroless).
+- The extra pack tracing: the OpenTelemetry documentation on
+  [instrumentation in Go](https://opentelemetry.io/docs/languages/go/instrumentation/) and
+  [sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/); its semantic conventions 1.46.0 on
+  [recording errors](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/general/recording-errors.md) and on
+  [names of HTTP spans](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md);
+  the W3C recommendation [Trace Context](https://www.w3.org/TR/trace-context/).
+- The extra pack postgres: the PostgreSQL documentation on
+  [transaction isolation](https://www.postgresql.org/docs/17/transaction-iso.html),
+  [explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html),
+  [CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html),
+  [ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html) and
+  [using EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html).
 
 ## How the exercises are built
 
-Three choices in how the exercises work come from these papers: each header
-gives a worked example before the problem, each chapter ends with a mixed
+Three choices in how the exercises work come from these papers: many headers
+give an example before the problem, nearly every chapter has a mixed
 exercise, and the runner does not move on until the current exercise
 passes.
 
@@ -159,7 +224,14 @@ The exercises import these modules. Each is under its own licence, listed here.
 | [golang.org/x/sync](https://pkg.go.dev/golang.org/x/sync) | 21_ecosystem (errgroup) | BSD-3-Clause |
 | [golang.org/x/time](https://pkg.go.dev/golang.org/x/time) | 21_ecosystem (rate) | BSD-3-Clause |
 | [github.com/spf13/cobra](https://github.com/spf13/cobra) | 21_ecosystem | Apache-2.0 |
+| [github.com/google/jsonschema-go](https://github.com/google/jsonschema-go) | 21_ecosystem | MIT |
 | [modernc.org/sqlite](https://gitlab.com/cznic/sqlite) | 19_databases | BSD-3-Clause |
+| [google.golang.org/grpc](https://github.com/grpc/grpc-go) | 27_beyond_rest | Apache-2.0 |
+| [google.golang.org/protobuf](https://github.com/protocolbuffers/protobuf-go) | 27_beyond_rest | BSD-3-Clause |
+| [github.com/graph-gophers/graphql-go](https://github.com/graph-gophers/graphql-go) | 27_beyond_rest | BSD-2-Clause |
+| [github.com/vektah/gqlparser](https://github.com/vektah/gqlparser) | 27_beyond_rest | MIT |
+| [go.opentelemetry.io/otel](https://github.com/open-telemetry/opentelemetry-go), with its trace and sdk modules | the extra pack tracing, in its own go.mod | Apache-2.0 |
+| [github.com/jackc/pgx](https://github.com/jackc/pgx) | the extra pack postgres, in its own go.mod | MIT |
 
 The tools listed in `exercises/21_ecosystem/README.md` are mentioned, not
 used.

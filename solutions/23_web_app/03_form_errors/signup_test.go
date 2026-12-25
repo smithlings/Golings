@@ -42,7 +42,7 @@ func TestSignupInvalid(t *testing.T) {
 	for _, tc := range tests {
 		rec := post(tc.target, tc.form)
 		if rec.Code != http.StatusUnprocessableEntity {
-			t.Errorf("%s: status %d, want 422 Unprocessable Entity, with the form rendered again from the typed values and the errors from Validate", tc.name, rec.Code)
+			t.Errorf("%s: status %d, want 422 Unprocessable Entity, with the form rendered again from the typed values and the errors from Validate. If you do set 422, check that it is sent before any of the page", tc.name, rec.Code)
 		}
 		for _, want := range tc.wantParts {
 			if !strings.Contains(rec.Body.String(), want) {

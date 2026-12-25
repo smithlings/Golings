@@ -4,8 +4,6 @@
 // Add ReceiptCSV(items []Item) string: a header row "item,qty,amount", one
 // row per item with the same amounts as Receipt, and a last row
 // "total,,<amount>". Names in this shop never contain commas.
-//
-// Reference: one new function, because its stage 1 already formatted amounts in one helper it could reuse.
 
 package stagedreceipt
 

@@ -38,7 +38,8 @@ func TestNormalize(t *testing.T) {
 	}
 }
 
-// TestIdioms reads tags.go and reports loops that count an index by hand.
+// TestIdioms reads tags.go and reports loops that count an index by hand and
+// sorts that swap elements by hand.
 func TestIdioms(t *testing.T) {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, "tags.go", nil, 0)
@@ -49,6 +50,9 @@ func TestIdioms(t *testing.T) {
 		if loop, ok := n.(*ast.ForStmt); ok && plainIndexLoop(loop) {
 			t.Errorf("line %d: this loop counts 0 to len one step at a time by hand, so its start, bound and step are each a place for an off-by-one",
 				fset.Position(loop.Pos()).Line)
+		}
+		if a, ok := n.(*ast.AssignStmt); ok && swapsElements(a) {
+			t.Errorf("line %d: swapping elements here means sorting by hand, and the slices package has a sort", fset.Position(a.Pos()).Line)
 		}
 		return true
 	})
@@ -82,4 +86,17 @@ func plainIndexLoop(loop *ast.ForStmt) bool {
 	}
 	post, ok := loop.Post.(*ast.IncDecStmt)
 	return ok && post.Tok == token.INC
+}
+
+// swapsElements reports whether a has the shape x[i], x[j] = x[j], x[i].
+func swapsElements(a *ast.AssignStmt) bool {
+	if len(a.Lhs) != 2 || len(a.Rhs) != 2 {
+		return false
+	}
+	for _, e := range []ast.Expr{a.Lhs[0], a.Lhs[1], a.Rhs[0], a.Rhs[1]} {
+		if _, ok := e.(*ast.IndexExpr); !ok {
+			return false
+		}
+	}
+	return true
 }

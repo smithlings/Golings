@@ -2,17 +2,18 @@ Hints for this exercise, from far to near. Take one at a time.
 
 ## Look at the types of the view that Render builds
 
-The template is fine. Render converts the user's strings into other types
-before the template sees them, and the test's hostile profile gets through
-because of that.
+The template escapes what it is given. Render converts the strings of the user
+into other types first, and those types tell html/template to skip its checks.
 
-## Some types tell html/template to skip its checks
+## The website is the easy one
 
-template.URL and template.HTML are promises that a value is already safe.
-Those promises are only sound for text you wrote yourself, never for what a
-user typed.
+Hand the template a plain string for the website, and it checks the scheme for
+you. For the bio, a plain string is safe too, but the <br> is escaped with the
+rest. Which part of the bio did you write, and which part did the user write?
 
-## Hand the template plain strings
+## Two ways to keep them apart
 
-Pass the Profile itself, or strings, so the template escapes each value for
-where it lands. The field names the template uses stay the same.
+Give the template the lines of the bio, and let the template write the <br>
+between them. Or escape the text first with template.HTMLEscapeString, then put
+in the <br>, and only then call it template.HTML. In the other order you would
+trust the text of the user again.

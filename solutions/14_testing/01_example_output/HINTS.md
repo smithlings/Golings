@@ -14,5 +14,5 @@ reading its code: under 1024 it is bytes, then it divides by 1024 per unit.
 ## Run it and copy what you worked out
 
 Write the four expected lines in the same order as the calls. If one is
-off, the failure message shows the text Format actually printed, which you
+off, the failure message shows the text Format printed, which you
 can compare with your arithmetic.

@@ -1,11 +1,6 @@
-// Package donewhen checks that an exercise's "Done when:" line names
-// everything its tests check.
-//
-// The check is a floor, not a proof. If a test calls an exported name from
-// the exercise package, that name must appear in the "Done when:" text.
-// Otherwise a learner can meet every stated goal and still fail. The check
-// cannot tell whether the line describes the right behaviour. That still
-// needs someone to read it next to the test.
+// Package donewhen checks that the "Done when:" text of an exercise has every
+// exported name that its tests use. It cannot tell whether the text describes the
+// right behaviour. Names from generated files, such as a .pb.go file, are left out.
 package donewhen
 
 import (
@@ -54,6 +49,9 @@ func Check(dir string) (Report, error) {
 				return true
 			})
 			continue
+		}
+		if ast.IsGenerated(f) {
+			continue // the learner does not write these names
 		}
 		for _, d := range f.Decls {
 			for _, name := range declNames(d) {

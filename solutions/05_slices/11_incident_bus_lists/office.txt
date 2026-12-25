@@ -1,0 +1,44 @@
+Collected on Saturday, 9 May.
+
+The trip: 121 people had booked by Friday at 18:00. A bus has 50 seats, and we keep 5 of them free, so
+45 people are on bus 1, 45 on bus 2 and 31 on bus 3.
+
+What the program has written down:
+
+  Fri 17:51  booking 97   Lind      Harbour
+  Fri 17:52  booking 98   Lind      Harbour
+  Fri 17:55  booking 98   cancelled by the office, the same person twice
+  Fri 17:58  booking 97   cancelled, Mr Lind is not sure that he can come
+  Fri 18:00  121 bookings, 3 buses
+  Fri 18:04  the lists were checked by two of us, no name is on them twice
+  Fri 20:10  Lind joins bus 1
+  Sat 06:30  the lists were printed
+  Sat 06:40  the bookings were sent to the hotel
+
+The end of the list of bus 1, as the driver has it:
+
+  Bus 1, 46 people, 4 seats free
+   44  Haddad     Old Town
+   45  Kim        Station
+   46  Lind       Harbour
+
+The beginning of the list of bus 2:
+
+  Bus 2, 45 people, 5 seats free
+    1  Lind       Harbour
+    2  Osei       Station
+    3  Petrov     Station
+
+Three lines from the bookings, on Friday at 18:00:
+
+   45  Kim        Station
+   46  Novak      Old Town
+   47  Osei       Station
+
+The same three lines, as the hotel got them on Saturday:
+
+   45  Kim        Station
+   46  Lind       Harbour
+   47  Osei       Station
+
+Bus 3 has 31 people, and all of them were there.

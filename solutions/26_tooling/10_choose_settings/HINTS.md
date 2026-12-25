@@ -5,14 +5,14 @@ Hints for this exercise, from far to near. Take one at a time.
 It prints a file, a line and a column, and what the check found. The test
 says the same: read this report before you read the code.
 
-## The check is about a format string
+## An error nobody receives
 
-Every verb in a format string expects one kind of argument. Vet's message
-names the verb and the type it got instead. Look at what the garbled error
-shows in place of the value.
+Building an error does not report it. Some functions exist only for the value
+they return, and calling one without using that value does nothing. Follow
+positive with a value above max and note what the caller gets.
 
-## Use the verb that fits a string
+## Do with this error what the function does with the other one
 
-In the first error of positive, raw is a string and the verb is %d, which is
-for integers. Use %q, as the second error in the same function does, so the
-value is quoted.
+The error for a value above max is built and thrown away, and the function
+carries on to return the number. The check a few lines up has the shape that
+is missing here.

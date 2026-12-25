@@ -7,8 +7,8 @@ many callers at once that counter is itself raced on.
 
 ## Wrap the loader so the first call runs it
 
-sync has a helper that returns a function. The first call runs the wrapped
-function, and every other caller, concurrent or later, gets the same
+sync.OnceValue takes a function and returns a function. The first call runs
+the wrapped one, and every other caller, concurrent or later, gets the same
 stored result.
 
 ## Config becomes that wrapper

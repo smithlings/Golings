@@ -13,6 +13,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -32,6 +33,12 @@ func TestLoadFromAnyReader(t *testing.T) {
 	}
 	if c, ok := list.Price("TEE-XL"); !ok || c != 2400 {
 		t.Errorf(`Price("TEE-XL") = %d, %v, want 2400, true`, c, ok)
+	}
+}
+
+func TestLoadReturnsConcreteType(t *testing.T) {
+	if result := reflect.TypeOf(Load).Out(0); result.Kind() == reflect.Interface {
+		t.Errorf("Load returns %v, an interface, want the type it builds: callers see only the methods an interface lists, exported or not", result)
 	}
 }
 

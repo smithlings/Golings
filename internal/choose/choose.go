@@ -1,13 +1,7 @@
-// Package choose reads CHOOSE.md and keeps the record of a judging
-// exercise: one where, after the tests pass, the learner sees two designs
-// that both pass, says which one they would rather change for a coming
-// requirement, and only then sees the requirement and both changes.
-//
-// CHOOSE.md uses the PREDICT.md format: "## " headings, each answered by
-// the text under it. The first answer must name A or B. Every heading
-// before Reflect must be answered before the reveal. Reflect is the
-// question asked after the reveal; the runner adds it to CHOOSE.md if the
-// file does not have it.
+// Package choose reads CHOOSE.md, which has the format of PREDICT.md, and keeps the
+// record of a judging exercise. The first answer must name A or B. Every heading
+// before Reflect must be answered before the reveal. The runner adds Reflect
+// afterwards.
 package choose
 
 import (

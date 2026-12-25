@@ -7,15 +7,22 @@
 // status code tells clients what happened: 422 Unprocessable Entity means
 // the request was well formed but its content was rejected.
 //
+// In a template, {{with .X}}...{{end}} draws what is inside only if X is not
+// empty, and {{range .X}}...{{end}} draws it once for each element of X. Inside
+// both, {{.}} is the value itself: X, or the element.
+//
 // A request can carry fields in two places: the query string of the URL
 // and the body of a POST. http.Request has helpers for both, and some of
 // them merge the two. A form field that should only come from the form
 // must be read from the body alone, or a crafted link can fill it in.
 //
-// Done when: served by Routes, a valid signup gets 200 and a welcome; a
-// signup with bad fields gets 422 and the form again, with the typed values
-// and one message per bad field; and a field sent only in the query string
-// counts as missing.
+// Done when:
+//
+//   - The tests use the handler from Routes.
+//   - A valid signup gets 200 and a welcome.
+//   - A signup with bad fields gets 422 and the form again, with the typed
+//     values and one message per bad field.
+//   - A field sent only in the query string counts as missing.
 package formerrors
 
 import (

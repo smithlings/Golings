@@ -16,4 +16,5 @@ called when the check finishes.
 Use a buffered channel as a semaphore. For each service, select between
 sending into it and ctx.Done(). If ctx is done, record ctx.Err() and skip
 the service. After getting a slot, also check ctx.Err() before starting,
-and hand the slot back if it is set. Finish with a WaitGroup.
+and hand the slot back if it is set: when a slot is free and ctx is done, both cases
+are ready, and select picks one of them at random. Finish with a WaitGroup.

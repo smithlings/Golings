@@ -1,6 +1,7 @@
 package batches
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -28,7 +29,11 @@ func TestBatchesUneven(t *testing.T) {
 }
 
 func TestBatchesBadSize(t *testing.T) {
-	if _, err := Batches([]int{1}, 0); err == nil {
-		t.Errorf("Batches with size 0 should return an error")
+	for _, size := range []int{0, -1} {
+		t.Run(fmt.Sprintf("size %d", size), func(t *testing.T) {
+			if got, err := Batches([]int{1}, size); err == nil {
+				t.Errorf("Batches([1], %d) = %q, nil; want an error", size, got)
+			}
+		})
 	}
 }

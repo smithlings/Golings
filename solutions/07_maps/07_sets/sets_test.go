@@ -15,8 +15,12 @@ func TestSet(t *testing.T) {
 	if !granted.Has("write") || granted.Has("admin") {
 		t.Errorf("Has: want true for write, false for admin")
 	}
-	got := granted.Missing([]string{"write", "delete", "admin", "read"})
+	asked := []string{"write", "delete", "admin", "read"}
+	got := granted.Missing(asked)
 	if want := []string{"admin", "delete"}; !slices.Equal(got, want) {
 		t.Errorf("Missing = %v, want %v", got, want)
+	}
+	if want := []string{"write", "delete", "admin", "read"}; !slices.Equal(asked, want) {
+		t.Errorf("Missing changed the slice it was given to %v, want it left as %v", asked, want)
 	}
 }

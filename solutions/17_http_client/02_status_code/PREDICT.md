@@ -6,9 +6,10 @@ your first answers, so you can compare them with what the tests show.
 
 ## The server answers 503 with the body "maintenance". What do Quote's two results hold?
 
-"maintenance" and a nil error. client.Get only fails when no response
-arrives; a 503 is a valid response, so the error page comes back as the
-quote.
+"maintenance" and a nil error. client.Get returns an error only when it gets
+no answer at all. A 503 is an answer, so for client.Get everything went well.
+Quote does not look at resp.StatusCode and returns the error page as if it
+were the quote.
 
 ## Ready? Write yes below once your answers are final.
 yes

@@ -35,3 +35,13 @@ func TestReadUploadTraversal(t *testing.T) {
 		}
 	}
 }
+
+func TestReadUploadSymlink(t *testing.T) {
+	uploads := setup(t)
+	if err := os.Symlink("../secret.txt", filepath.Join(uploads, "link.txt")); err != nil {
+		t.Skipf("cannot make a symlink here: %v", err)
+	}
+	if got, err := ReadUpload(uploads, "link.txt"); err == nil {
+		t.Errorf("ReadUpload(link.txt) followed a symlink to ../secret.txt and read %q; want an error", got)
+	}
+}

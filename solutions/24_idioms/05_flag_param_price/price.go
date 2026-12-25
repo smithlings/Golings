@@ -9,8 +9,9 @@
 // A zero struct is the default, so callers name only what they change.
 //
 // Done when: ReceiptLine and ReportCell match their doc comments for every
-// amount in the test table, negative ones included, and no function in price.go takes a bool
-// parameter.
+// amount in the test table, negative ones included, and no function in
+// price.go takes a bool parameter, or one of a type declared as bool, which
+// still accepts a bare true.
 package price
 
 import (

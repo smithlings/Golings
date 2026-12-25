@@ -6,23 +6,22 @@ answer.
 
 ## Run without -race, does TestMonitor pass or fail? Every time?
 
-It passes, nearly every time. The reporter reads a few ints and a short
-slice while the next round writes them; a torn or stale value would need
-the two to meet on the same host at the same moment, and even then the
-last report is written after the last round, so it is right. A monitor
-that is correct only most of the time, and never in a test, is why CI
-runs -race.
+It nearly always passes, but not every time. The reporter is normally done
+with a host before the next round changes its numbers. If the reporter is held
+up for two rounds, the first report already shows hosts as DOWN, and the test
+fails. We saw that in fewer than 1 of 100 runs on one machine and in about 5
+of 100 with more processors in use.
 
 ## The race detector names two lines. In which files will they be, and is either of them the bug?
 
-One write in stats.go, inside Aggregator.Record, which holds the lock,
-and one read in report.go, in Status, Render or Uptime, which has no lock
-to take. Neither is the bug. Record is right to write under its lock and
-the reporter is right to read the snapshot it was given. The bug is
-Snapshot: maps.Clone copies the map, but its values are pointers, so the
-"copy" hands the reporter the very HostStats that Record keeps changing.
-Snapshot has to copy each HostStats, and the Latencies slice inside it,
-so the reporter owns what it reads.
+The write is in stats.go, in Record. The read is in the reporter's work: in
+Status or Render in report.go, or in Uptime in stats.go. Neither line is the
+bug, because Record holds the lock and the reporter reads only its own
+snapshot.
+
+The bug is in Snapshot. maps.Clone copies the map, but its values are
+pointers, so the reporter reads the same HostStats that Record changes.
+Snapshot has to copy each HostStats and the Latencies slice in it.
 
 ## Ready? Write yes below once your answers are final.
 yes

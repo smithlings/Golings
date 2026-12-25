@@ -10,7 +10,8 @@
 // return far from the signature hides what is returned.
 //
 // TODO:
-//  1. Run the exercise and read the "shadowed" errors.
+//  1. Run the exercise and read the errors. "not in scope at return" means
+//     that the result is shadowed.
 //  2. Fix ParseDimensions so the parsed values reach the caller. Keep the
 //     named results.
 //

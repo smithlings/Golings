@@ -1,0 +1,22 @@
+// The contract that the tills in 40 shops were built with, two years ago.
+syntax = "proto3";
+
+package bakery.old;
+
+option go_package = "example.com/bakery/old";
+
+service Bakery {
+  rpc Order(OrderRequest) returns (OrderReply);
+}
+
+message OrderRequest {
+  string bread = 1;
+  int32 count = 2;
+}
+
+message OrderReply {
+  string bread = 1;
+  int32 count = 2;
+  string price = 3; // such as "10.20"
+  string note = 4;  // printed on the receipt
+}

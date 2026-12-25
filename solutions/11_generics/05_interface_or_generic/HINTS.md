@@ -1,16 +1,19 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Look at the call that fails to compile
+## Look at the calls that do not compile
 
-One call passes a *bytes.Buffer and a *strings.Builder together. Ask what
-type W would have to be for both to fit.
+One call passes a *bytes.Buffer and a *strings.Builder together. What would
+type W have to be for both to fit? The other passes a []Release. That is not a
+[]Versioned, even though every Release is a Versioned.
 
-## One type parameter means one type per call
+## Ask what comes back out
 
-W is fixed once per call, so all the writers must share it. An interface
-lets each value have its own type as long as it has the method.
+Broadcast only calls Write, and nothing of type W leaves the function. The
+caller of Latest wants a Release back, with its Tag, and not just something
+with a Version method.
 
-## Broadcast only calls Write
+## The two functions swap their tools
 
-It never needs the type back out, so a type parameter buys nothing here.
-Take a slice of the interface instead and drop the brackets.
+Broadcast takes a slice of the interface and loses its brackets. Latest gets a
+type parameter with Versioned as its constraint, and returns a T. For an empty
+slice, var zero T gives you the zero value of any type.

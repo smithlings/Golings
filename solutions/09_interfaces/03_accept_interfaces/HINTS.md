@@ -7,8 +7,8 @@ ask for a file and a path. Compare what they take with what the test gives.
 
 ## Ask only for what the function uses
 
-WriteReport only writes and CountErrors only reads, so the standard io
-interfaces describe them. Anything with the right method can then be
+WriteReport only writes and CountErrors only reads, so io.Writer and
+io.Reader describe them. Anything with the right method can then be
 passed in.
 
 ## Change both signatures, then the reading code

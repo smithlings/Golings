@@ -6,15 +6,15 @@ keeps your first answers, so you can compare them with what the tests show.
 
 ## How many methods must a test fake for billing implement as shipped, and how many does billing call?
 
-Eight, because billing takes store.Store and a fake has to satisfy all of
-it. Billing calls two: ListInvoices and GetCustomer. The other six exist
-only to panic.
+Eight, and billing calls two of them: ListInvoices and GetCustomer. Its
+functions ask for a store.Store, so a fake needs every method of that
+interface. In the shipped fake the other six only panic.
 
 ## If store adds a ninth method to Store, which packages must change?
 
-Store and every package with a fake or mock of Store, including billing's
-tests, though billing's code never calls the new method. With the
-interface in billing, only store changes.
+store and billing. In store, pgStore and MockStore need the new method. In
+billing, only the fake in the test needs it, although billing never calls the
+method. When billing has its own small interface, only store changes.
 
 ## Ready? Write yes below once your answers are final.
 yes

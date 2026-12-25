@@ -12,7 +12,8 @@
 // and does each need the same escaping?
 //
 // Done when: Render writes a Comment as the article HTML, with any markup in
-// the body escaped as text (&lt;script&gt;), never as raw HTML.
+// the body escaped as text (&lt;script&gt;), never as raw HTML, and an author
+// name that cannot add an attribute or an element either.
 package htmltemplate
 
 import (

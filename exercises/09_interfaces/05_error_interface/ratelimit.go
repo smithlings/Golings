@@ -1,6 +1,6 @@
 // I AM NOT DONE
 
-// error is not special: it is a built-in interface with one method.
+// error is a built-in interface with one method.
 //
 //	type error interface { Error() string }
 //

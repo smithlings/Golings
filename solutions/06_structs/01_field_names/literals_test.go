@@ -15,6 +15,20 @@ func TestDefault(t *testing.T) {
 	}
 }
 
+func TestLogLine(t *testing.T) {
+	for _, tt := range []struct {
+		server Server
+		want   string
+	}{
+		{Server{Name: "dev", Host: "localhost", Port: 8080}, "start {Name:dev Host:localhost Port:8080 TLS:false}"},
+		{Server{Host: "shop.example", Port: 443, TLS: true}, "start {Name: Host:shop.example Port:443 TLS:true}"},
+	} {
+		if got := LogLine(tt.server); got != tt.want {
+			t.Errorf("LogLine returned\n\t%s\nwant\n\t%s", got, tt.want)
+		}
+	}
+}
+
 // A note on the check below. It reads your source code to look for one way
 // of writing it, and code rarely has only one right answer: good
 // programmers disagree about style all the time. If your version is correct

@@ -15,7 +15,8 @@
 // Such a type needs its own comparison, field by field.
 //
 // Done when: Route.Equal is true for routes with the same From, To and
-// Stops, and false when the Stops differ.
+// Stops, and false when the Stops differ, also when only their order does.
+// Nil Stops and empty Stops are equal: neither route stops on the way.
 package route
 
 type Route struct {

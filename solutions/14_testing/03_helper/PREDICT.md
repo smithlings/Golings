@@ -6,9 +6,10 @@ your first answers, so you can compare them with what the tests show.
 
 ## With -tags mutant, two of the three assertTemp calls fail. Which file and line does each failure point at?
 
-Both point at temperature_test.go:8, the t.Errorf line inside assertTemp,
-not at the assertTemp calls in TestParseCelsius. Without t.Helper the
-reported line is where t.Errorf is called.
+Both point at temperature_test.go:8, the t.Errorf line inside assertTemp. A
+failure is reported at the line that calls t.Errorf, so you cannot see which
+of the three checks failed. With t.Helper() in assertTemp, Go reports the line
+that called the helper instead.
 
 ## Ready? Write yes below once your answers are final.
 yes

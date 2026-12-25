@@ -11,12 +11,13 @@
 // meant for values fixed at compile time.
 //
 // Done when: ParseSize gives every input in the test table its size, or an
-// error for bad input, and size.go uses neither panic nor recover.
+// error for bad input, which includes a size too big for an int64, and size.go uses neither panic nor recover.
 package size
 
 import (
 	"errors"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -45,6 +46,9 @@ func parse(s string) (int64, error) {
 	unit, ok := units[s[i:]]
 	if !ok {
 		return 0, fmt.Errorf("unknown unit %q", s[i:])
+	}
+	if num > math.MaxInt64/unit {
+		return 0, errors.New("too big")
 	}
 	return num * unit, nil
 }

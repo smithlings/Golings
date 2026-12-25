@@ -6,6 +6,9 @@ Read them, then answer below. Start the first answer with A or B. There is
 no right answer and no score: what you wrote first is kept, and the runner
 shows it next to what happened.
 
+errors.Is also looks at the errors inside an error. A method Unwrap gives them: Unwrap() error for
+one, Unwrap() []error for several.
+
 ## Next month the signup page needs each mistake as data, the field and its reason, to paint it next to the field. Which do you change, A or B?
 
 ## Why? One sentence.

@@ -6,16 +6,18 @@ your first answers, so you can compare them with what the tests show.
 
 ## What does Render(w, "home") put inside <main>, and why?
 
-Whichever page was parsed last, which may well be "About this app".
-base.Parse adds the page's templates to base and returns base, so both map
-entries point to the same set, and the second {{define "content"}} replaces
-the first.
+The content of the page that was parsed last. That is often "About this app",
+even though you asked for home. base.Parse adds the page to base itself and
+returns base, so both entries of the map are the same template. The second
+"content" replaces the first.
 
 ## Run the tests a few times. Does the failure always name the same page?
 
-No. The loop ranges over a map, so the parse order changes from run to run
-and so does the page that wins. A bug that moves around like this usually
-means shared state.
+No, although it may look like it. A range loop over a map has no fixed order,
+so either page can be parsed last. The two do not have the same chance: here
+"about" came last in about 9 of 10 runs, with Go 1.27. So you may need many
+runs to see the other one. A bug that changes from run to run often comes from
+shared data.
 
 ## Ready? Write yes below once your answers are final.
 yes

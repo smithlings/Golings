@@ -1,8 +1,7 @@
 // I AM NOT DONE
 
-// This exercise is a small API client, built the way most Go SDKs are. It
-// needs structs and methods, JSON tags, a sentinel error wrapped with %w,
-// and everything from this chapter.
+// This exercise is a small API client. It needs structs and methods, JSON
+// tags, a sentinel error wrapped with %w, and everything from this chapter.
 //
 // A caller should be able to tell "that repo does not exist" apart from
 // "the API is broken", so a 404 is reported as the sentinel ErrNotFound,
@@ -11,10 +10,17 @@
 // Ask yourself: Which error should a caller check for, and why must it wrap the
 // sentinel?
 //
-// Done when: Client.Get sends GET <BaseURL>/repos/<owner>/<name> with ctx
-// and the header Accept: application/vnd.github+json, returns the decoded
-// Repo on 200, an error wrapping ErrNotFound on 404, an error naming the
-// status for anything else, and closes the response body every time.
+// Done when:
+//
+//   - Client.Get sends GET <BaseURL>/repos/<owner>/<name> with ctx and the
+//     header Accept: application/vnd.github+json. BaseURL may end in a slash.
+//   - Owner and name are one path segment each, whatever they contain. A name
+//     such as "go/issues" must not reach another endpoint. Look in net/url.
+//   - On 200 it returns the decoded Repo.
+//   - On 404 the error wraps ErrNotFound. For any other status the error names
+//     the status.
+//   - When ctx ends, the error wraps ctx.Err().
+//   - The response body is closed every time.
 package repos
 
 import (

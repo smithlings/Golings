@@ -3,11 +3,14 @@
 // can answer 404 for an unknown name and 503 for a switched-off one. Find
 // does not tell a switched-off service from a working one yet.
 //
-// Done when: Find on a registry made by NewRegistry from Service values
-// returns the service when it exists and is enabled,
-// errors.Is(err, ErrNotFound) for an unknown name, and
-// errors.Is(err, ErrDisabled) for a service that is switched off. The error
-// message names the service.
+// Done when:
+//
+//   - Find, on a registry made by NewRegistry from Service values, returns the
+//     service when it exists and is enabled.
+//   - For an unknown name, errors.Is(err, ErrNotFound) is true.
+//   - For a service that is switched off, errors.Is(err, ErrDisabled) is true.
+//   - The error message names the service, and the Service next to an error is
+//     the zero Service.
 package registry
 
 import (

@@ -13,11 +13,15 @@
 // the browser send a GET, so a GET handler that changes data is open to
 // CSRF whatever middleware sits in front of it.
 //
-// Done when: a form on another site, or an old browser sending only a
-// foreign Origin, gets 403 and deletes nothing; same-origin forms, curl and
-// the admin site can delete; a GET deletes nothing; and GET /notes gives
-// each note a <form> with method post and action /notes/NAME/delete. The tests
-// build an App and use Routes.
+// Done when:
+//
+//   - The tests build an App and use Routes.
+//   - A form on another site, or an old browser that sends only a foreign
+//     Origin, gets 403 and deletes nothing.
+//   - Same-origin forms, curl and the admin site can delete.
+//   - A GET deletes nothing.
+//   - GET /notes gives each note a <form> with method post and action
+//     /notes/NAME/delete.
 package crossorigin
 
 import (

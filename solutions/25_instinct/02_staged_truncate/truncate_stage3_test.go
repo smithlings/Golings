@@ -4,8 +4,6 @@
 // w...". When the cut falls inside a word, cut back to the end of the last
 // whole word that fits, then add "...". The result may now be shorter than
 // width. When not even the first word fits, cut mid-word as before.
-//
-// Reference: a few lines in one place, because the cut happens in one expression.
 
 package stagedtruncate
 

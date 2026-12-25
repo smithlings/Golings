@@ -13,10 +13,7 @@
 //	}
 //	for _, tc := range tests {
 //		t.Run(tc.name, func(t *testing.T) {
-//			if got := Clamp(tc.n, tc.lo, tc.hi); got != tc.want {
-//				t.Errorf("Clamp(%d, %d, %d) = %d, want %d",
-//					tc.n, tc.lo, tc.hi, got, tc.want)
-//			}
+//			// the check for one case, with tc.n, tc.lo, tc.hi and tc.want
 //		})
 //	}
 //

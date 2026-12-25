@@ -9,9 +9,6 @@
 // Here, the Course struct uses a pointer so callers can tell "no
 // description" from an empty one.
 //
-// Ask yourself: How does a pointer differ from a plain string for a missing
-// value?
-//
 // Done when: GetCourse returns a nil Description for a NULL description, and
 // a pointer to the text for a stored one, even when the text is empty.
 package nullcolumns

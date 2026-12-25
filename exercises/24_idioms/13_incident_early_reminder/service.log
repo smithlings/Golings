@@ -1,0 +1,35 @@
+Collected on Monday, 30 March 2026.
+
+When the phones rang. All times in this log are UTC:
+
+  customer 1041, Hamburg, wants 09:00
+
+    Fri 2025-10-24 07:00
+    Sat 2025-10-25 07:00
+    Sun 2025-10-26 07:00
+    Sun 2025-10-26 08:00
+    Mon 2025-10-27 08:00
+    ... every day at 08:00
+    Fri 2026-03-27 08:00
+    Sat 2026-03-28 08:00
+    Sun 2026-03-29 08:00
+    Mon 2026-03-30 07:00
+
+  customer 2210, New York, wants 09:00
+
+    Fri 2026-03-06 14:00
+    Sat 2026-03-07 14:00
+    Sun 2026-03-08 14:00
+    Mon 2026-03-09 13:00
+    ... every day at 13:00
+
+What changed:
+
+  Tue 2025-09-16  The last release. New texts for the settings page.
+  Tue 2026-03-24  The service moved from a computer in our office in Hamburg to a data
+                  centre. The clock there shows UTC. Ours showed the time in Hamburg.
+
+What people say:
+
+  1041  "Yesterday at ten. And in October at eight and at nine, on a Sunday."
+  2210  has not complained.

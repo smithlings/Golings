@@ -6,8 +6,9 @@
 // timeout?
 //
 // Done when: ParseTimeout accepts "1m30s" and "250ms" and rejects a bare
-// number such as "30", Backoff(3) is 600 milliseconds, and Expired is true
-// only when more than ttl has passed since issued.
+// number other than 0, such as "30". Backoff waits 200 milliseconds per
+// attempt, so Backoff(3) is 600 milliseconds. Expired is true only when more
+// than ttl has passed since issued, by however little.
 package durations
 
 import "time"

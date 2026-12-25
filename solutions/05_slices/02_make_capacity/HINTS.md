@@ -7,10 +7,11 @@ existing elements, whatever their value.
 
 ## make with one number sets the length
 
-make([]int, n) gives a slice that already holds n zeros. Appending then
-puts the squares after them.
+make([]int, n) gives a slice that already holds n zeros. Say length and
+capacity separately: a length of zero, and a capacity of n.
 
-## Say length and capacity separately
+## An upper limit is good enough
 
-Ask for a length of zero and a capacity of n. The slice starts empty, has
-room for exactly n values, and append fills it without reallocating.
+Positive cannot know how many numbers it will keep. It does know a number
+that the result can never be longer than. Some of that room may stay unused,
+and that is cheaper than copying many times.

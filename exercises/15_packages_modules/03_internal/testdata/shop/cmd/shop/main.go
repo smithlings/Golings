@@ -1,4 +1,3 @@
-// Command shop prints the price of a basket.
 package main
 
 import (
@@ -8,5 +7,5 @@ import (
 )
 
 func main() {
-	fmt.Println(pricing.WithDiscount(4000, "SPRING10"))
+	fmt.Println(pricing.Format(pricing.WithDiscount(4000, "SPRING10")))
 }

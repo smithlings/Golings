@@ -57,7 +57,7 @@ func hint(exercise string) error {
 	if n < len(all) {
 		fmt.Println("Still stuck? Run the same command for the next hint.")
 	} else {
-		fmt.Printf("That was the last hint. The reference answer is in %s.\n", filepath.Join("solutions", exercise))
+		fmt.Printf("That was the last hint. The reference answer is in %s.\n", inRepo(filepath.Join("solutions", exercise)))
 	}
 	return nil
 }
@@ -73,5 +73,5 @@ func hintLine(exercise string) string {
 	if shown >= len(all) {
 		return ""
 	}
-	return fmt.Sprintf("Stuck? go run ./cmd/golings hint %s (%d of %d shown)", exercise, shown, len(all))
+	return fmt.Sprintf("Stuck? go run ./cmd/golings hint %s (%d of %d shown)", label(filepath.Join("exercises", exercise)), shown, len(all))
 }

@@ -25,6 +25,8 @@ import "time"
 
 // this function works out the wait before retry number attempt (counting
 // from 0): 100ms, 200ms, 400ms and so on, doubling each time.
+// There is no ceiling, and from attempt 37 on the result overflows. Use a
+// Policy where attempts can go that high.
 func Delay(attempt int) time.Duration {
 	return 100 * time.Millisecond << attempt
 }
@@ -36,5 +38,9 @@ type Policy struct {
 
 // Returns the wait before retry number attempt, never more than p.Max.
 func (p Policy) Delay(attempt int) time.Duration {
-	return min(p.Base<<attempt, p.Max)
+	// Compare before shifting: Base<<attempt overflows for a large attempt.
+	if p.Base > p.Max>>attempt {
+		return p.Max
+	}
+	return p.Base << attempt
 }

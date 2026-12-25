@@ -3,7 +3,7 @@ Hints for this exercise, from far to near. Take one at a time.
 ## Read the two callers of Format
 
 Look at ReceiptLine and ReportCell side by side with the doc comments. Ask
-which call really asks for what its comment promises, and what the bare true
+which call asks for what its comment promises, and what the bare true
 and false say to a reader.
 
 ## Name the options instead of passing booleans

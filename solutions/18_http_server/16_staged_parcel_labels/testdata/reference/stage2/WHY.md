@@ -1,0 +1,1 @@
+what stage 1 kept was a finished label. Now an entry has to be there before the label is, so it got a channel that says when it is done, and order was cut in two. The sale got a context of its own with a time limit, because the one of the request ends when the shop hangs up. And a sale can end in three ways now, so the entry keeps the status.

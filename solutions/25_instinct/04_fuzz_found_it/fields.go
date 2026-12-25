@@ -7,12 +7,11 @@
 //	go test fuzz v1
 //	string("first argument")
 //
-// A saved input is a bug report with the reproduction attached. Read it
-// before you read the code, and run it alone with -run so that the output
-// is about this one case.
+// Read the saved input before you read the code, and run it alone with -run so
+// that the output is about this one case.
 //
-// Done when: any fields, whatever characters they contain, come back from
-// Decode(Encode(fields)) unchanged, and Encode still writes the lines the
+// Done when: any fields, whatever bytes they contain, valid UTF-8 or not,
+// come back from Decode(Encode(fields)) unchanged, and Encode still writes the lines the
 // table in TestEncode expects.
 package fuzzfoundit
 
@@ -37,18 +36,19 @@ func Decode(line string) []string {
 	var fields []string
 	var cur strings.Builder
 	escaped := false
-	for _, r := range line {
+	for i := range len(line) {
+		b := line[i] // bytes, not runes: a field need not be valid UTF-8
 		switch {
 		case escaped:
-			cur.WriteRune(r)
+			cur.WriteByte(b)
 			escaped = false
-		case r == '\\':
+		case b == '\\':
 			escaped = true
-		case r == ',':
+		case b == ',':
 			fields = append(fields, cur.String())
 			cur.Reset()
 		default:
-			cur.WriteRune(r)
+			cur.WriteByte(b)
 		}
 	}
 	return append(fields, cur.String())

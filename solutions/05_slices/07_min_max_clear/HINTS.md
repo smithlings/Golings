@@ -1,18 +1,20 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Two separate bugs
+## Three different bugs
 
-Check Clamp with a value above hi, by hand. For Reset, think about what
-assigning to a parameter changes.
+Take a value above hi and follow Clamp by hand. For Quietest, ask what
+lowest is before the loop looks at the first counter. For Reset, ask who
+sees the assignment.
 
 ## What goes wrong
 
-When v is above hi, the second branch returns the wrong bound. In Reset,
-the assignment only changes the function's own copy of the slice header,
-so the caller sees nothing.
+Above hi, Clamp returns the wrong end of the range. In Quietest, no
+counter is below 0, so the start value always wins. Reset cuts off the
+end of its own copy of the header, and no element changes.
 
-## Use the built-ins
+## The built-ins
 
-Clamp is the larger of v and lo, limited to at most hi, so it fits in one
-line with min and max. For Reset, the built-in that zeroes every element
-works on the shared array.
+Clamp is the larger of v and lo, limited to at most hi. Quietest can
+start with the first counter and take the min in each round. For Reset, a
+part of a slice shares its elements with the whole, and clear works on a
+part too.

@@ -1,13 +1,16 @@
-// A job runner reads its limits from environment variables. When an
-// operator sets WORKERS=many, the error that comes back is garbled and
-// does not show the value they typed. The code compiles and the test for
-// good values passes. go vet reads format strings and checks them against
-// their arguments; the chapter README has the command.
+// A job runner reads its limits from environment variables. Each has a
+// maximum, and the code compares against it, yet an operator who set
+// WORKERS=500 got 500 workers. The code compiles, the tests for good values
+// pass, and go test has no complaint of its own: it runs only a few of go
+// vet's checks. The chapter README has the command that runs them all.
 //
-// Done when: Load returns Config with Workers and QueueDepth taken from
-// WORKERS and QUEUE_DEPTH, the defaults for missing keys, and an error that
-// quotes the bad value for anything that is not a positive integer or is
-// above its maximum, and go vet reports nothing for this package.
+// Done when:
+//
+//   - Load returns a Config with Workers and QueueDepth from WORKERS and
+//     QUEUE_DEPTH, and the defaults for missing keys.
+//   - A value that is not a positive integer, or is above its maximum, gives
+//     an error that quotes the value.
+//   - go vet reports nothing for this package.
 package settings
 
 import (

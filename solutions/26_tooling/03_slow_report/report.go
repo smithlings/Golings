@@ -2,14 +2,23 @@
 // that the shop has more customers. Guessing which function is slow is
 // cheap and often wrong; measuring is cheap too. A CPU profile samples the
 // running program and says where the time went. BenchmarkBuild in
-// report_test.go runs Build on a month of rows; the chapter README shows
-// how to profile a benchmark and read the result. In pprof's list, flat is
+// report_test.go runs Build on a month of rows. Run this inside the exercise
+// folder:
+//
+//	go test -run '^$' -bench Build -cpuprofile cpu.out
+//	go tool pprof -top cpu.out
+//
+// Profiling also leaves the compiled test there, a large file that ends in
+// .test. pprof does not need it, and you can delete it. In pprof's list, flat is
 // time spent in the function's own code and cum adds the functions it
 // calls, so a function can sit high on cum while doing little itself.
 //
+// This is stage 1 of 2: find the function. The runner shows stage 2 after it.
+//
 // Done when: cpu.out next to this file is a CPU profile of BenchmarkBuild,
 // and a file named ANSWER holds the name, and nothing else, of the function
-// in this file with the most flat time while BenchmarkBuild runs Build.
+// in this file with the most flat time while BenchmarkBuild runs Build. Keep
+// the type Row as it is: stage 2 builds its own values of it.
 package slowreport
 
 import (
@@ -65,21 +74,14 @@ func parse(lines []string) ([]Row, error) {
 // customers returns each customer once, in the order first seen.
 func customers(rows []Row) []string {
 	var out []string
+	seen := make(map[string]bool)
 	for _, r := range rows {
-		if !known(out, r.Customer) {
+		if !seen[r.Customer] {
+			seen[r.Customer] = true
 			out = append(out, r.Customer)
 		}
 	}
 	return out
-}
-
-func known(list []string, s string) bool {
-	for _, v := range list {
-		if v == s {
-			return true
-		}
-	}
-	return false
 }
 
 // SKUTotal is the revenue of one SKU.

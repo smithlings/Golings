@@ -1,15 +1,18 @@
 // I AM NOT DONE
 
-// A job runner reads its limits from environment variables. When an
-// operator sets WORKERS=many, the error that comes back is garbled and
-// does not show the value they typed. The code compiles and the test for
-// good values passes. go vet reads format strings and checks them against
-// their arguments; the chapter README has the command.
+// A job runner reads its limits from environment variables. Each has a
+// maximum, and the code compares against it, yet an operator who set
+// WORKERS=500 got 500 workers. The code compiles, the tests for good values
+// pass, and go test has no complaint of its own: it runs only a few of go
+// vet's checks. The chapter README has the command that runs them all.
 //
-// Done when: Load returns Config with Workers and QueueDepth taken from
-// WORKERS and QUEUE_DEPTH, the defaults for missing keys, and an error that
-// quotes the bad value for anything that is not a positive integer or is
-// above its maximum, and go vet reports nothing for this package.
+// Done when:
+//
+//   - Load returns a Config with Workers and QueueDepth from WORKERS and
+//     QUEUE_DEPTH, and the defaults for missing keys.
+//   - A value that is not a positive integer, or is above its maximum, gives
+//     an error that quotes the value.
+//   - go vet reports nothing for this package.
 package settings
 
 import (
@@ -32,10 +35,10 @@ func positive(env map[string]string, key string, def, max int) (int, error) {
 	}
 	n, err := strconv.Atoi(raw)
 	if err != nil || n < 1 {
-		return 0, fmt.Errorf("%s=%d: want a positive integer", key, raw)
+		return 0, fmt.Errorf("%s=%q: want a positive integer", key, raw)
 	}
 	if n > max {
-		return 0, fmt.Errorf("%s=%q: more than %d", key, raw, max)
+		fmt.Errorf("%s=%q: more than %d", key, raw, max)
 	}
 	return n, nil
 }

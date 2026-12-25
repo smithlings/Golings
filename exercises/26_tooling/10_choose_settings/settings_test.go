@@ -39,12 +39,12 @@ func TestLoadErrors(t *testing.T) {
 	for _, tt := range tests {
 		_, err := Load(map[string]string{tt.key: tt.value})
 		if err == nil {
-			t.Errorf("Load accepted %s=%s", tt.key, tt.value)
+			t.Errorf("Load accepted %s=%s, want an error. Read what go vet says about this package", tt.key, tt.value)
 			continue
 		}
 		msg := err.Error()
 		if !strings.Contains(msg, tt.key) || !strings.Contains(msg, `"`+tt.value+`"`) {
-			t.Errorf("Load(%s=%s) error = %q, want it to name the key and quote the value. Read what go vet says about this package", tt.key, tt.value, msg)
+			t.Errorf("Load(%s=%s) error = %q, want it to name the key and quote the value", tt.key, tt.value, msg)
 		}
 	}
 }

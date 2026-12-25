@@ -38,7 +38,7 @@ func TestStillWorks(t *testing.T) {
 
 func TestNoDirectoriesLeft(t *testing.T) {
 	err := filepath.WalkDir(project, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || !d.IsDir() || path == filepath.FromSlash(project) {
+		if err != nil || !d.IsDir() || path == project {
 			return err
 		}
 		if strings.HasPrefix(d.Name(), ".") {

@@ -1,3 +1,5 @@
+//go:build unix
+
 package c02
 
 import (

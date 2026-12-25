@@ -10,7 +10,8 @@ iota supplies the number for each line.
 A line with no expression repeats the one above it, with iota one higher.
 Give the first constant the type and iota, and leave the rest bare.
 
-## Why Critical is no longer 9
+## The new level moves the others
 
-Once the numbers come from iota, Critical gets 4 by being the fifth line.
-Keep the five names in the order Unknown, Debug, Info, Warn, Critical.
+With iota, a new line between Info and Warn is all that Notice needs. Warn and
+Critical move up by one. Now look for a plain number in the rest of the file. It
+meant Warn when it was written. What does it mean now?

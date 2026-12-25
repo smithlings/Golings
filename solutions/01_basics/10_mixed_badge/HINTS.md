@@ -13,5 +13,5 @@ error you get back, since "x" is not one. An empty string fails here too.
 ## Build the answer and the errors
 
 Upper-case the name and print it with the level in the required shape using
-Sprintf. Use fmt.Errorf with %q for the errors so the input appears in
-quotes.
+Sprintf. For a line without a colon, use fmt.Errorf with %q, so the input
+appears in quotes.

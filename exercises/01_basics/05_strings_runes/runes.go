@@ -7,10 +7,19 @@
 // string decodes it rune by rune. Indexing, s[i], gives you a byte.
 //
 //	for i, r := range "café" { ... } // r is 'c', 'a', 'f', 'é'
-//	utf8.RuneCountInString("café")   // 4
+//	utf8.RuneCountInString("café")   // 4, with import "unicode/utf8"
+//	"café"[:3]                       // "caf", the first 3 bytes
+//	string(r)                        // turns a rune back into text
 //
 // utf8.DecodeRuneInString(s) returns the first rune of s and its width in
 // bytes. For "é" the width is 2.
+//
+// A function with a result needs a return at its end too, also after a loop that has
+// one inside: with an empty string the loop does not run at all. Without it, Go says
+// "missing return".
+//
+// To see what a variable holds, print it: fmt.Println("s is", s), with import "fmt".
+// The runner shows that above the first --- FAIL, as long as a test fails.
 //
 // Hard challenge: what does DecodeRuneInString return for an empty string,
 // and why can InitialIdiomatic do without a separate check for ""?

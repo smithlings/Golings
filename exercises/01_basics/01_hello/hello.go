@@ -10,10 +10,18 @@
 //
 //	fmt.Sprintf("%s has %d open ports", host, n) // %d prints an integer
 //
+// fmt is a package too. A file imports each package that it uses, in quotes, below
+// its package line:
+//
+//	import "fmt"
+//
 // TODO:
 //  1. Make Greeting greet the name it is given.
 //  2. Run `go run ./cmd/golings run 01_basics/01_hello` and read the output.
 //  3. Delete the "I AM NOT DONE" line at the top.
+//
+// Stuck? `go run ./cmd/golings hint 01_basics/01_hello` shows a hint, here and in every
+// other exercise with its own name.
 //
 // Done when: Greeting("Gopher") returns "Hello, Gopher!".
 package hello

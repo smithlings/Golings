@@ -5,8 +5,14 @@
 //
 //	if len(args) > 0 && args[0] == "-v" { ... } // args[0] exists here
 //
-// Reading a field through a nil pointer panics, so a nil check placed
-// after the dereference is too late.
+// Config below is a struct, a value with named fields, and cfg.Addr is one of them. A
+// pointer, such as a *Config, says where a Config is, or it is nil and there is none.
+// Reading a field through a nil pointer stops the program with an error (Go calls it a
+// panic), so a nil check is too late after the field has been read.
+//
+// The output of a panic is long. Its first lines say what happened. Below them, look for
+// the first line with the name of your file, shortcircuit.go: the number behind it is the
+// line that failed.
 //
 // TODO:
 //  1. Run the exercise and read the panic.

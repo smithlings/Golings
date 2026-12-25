@@ -16,7 +16,7 @@
 // One case can hold several values, separated by commas.
 //
 // TODO:
-//  1. Run the exercise and work out why only TRACE counts as safe.
+//  1. Run the exercise and work out which methods count as safe, and why.
 //  2. Fix IsSafeMethod so it reports GET, HEAD, OPTIONS and TRACE as safe.
 //
 // Done when: IsSafeMethod returns true for exactly GET, HEAD, OPTIONS and

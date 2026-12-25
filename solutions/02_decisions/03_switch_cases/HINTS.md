@@ -13,5 +13,4 @@ continue into the next case the way it does in C.
 ## Join the values
 
 One case line can hold several values separated by commas, as the header
-says. Put the four
-methods in one case with the return true.
+says. Put the four methods in one case with the return true.

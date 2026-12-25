@@ -16,7 +16,10 @@ func TestStatus(t *testing.T) {
 		{"GET", "/users/101", 404},
 		{"GET", "/users/0", 404},
 		{"GET", "/users/ada", 404},
+		{"GET", "/users/+5", 404},
+		{"GET", "/users/-5", 404},
 		{"GET", "/users/", 404},
+		{"GET", "/healthz", 404},
 		{"GET", "/metrics", 404},
 	}
 	for _, c := range cases {

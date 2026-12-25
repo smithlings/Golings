@@ -1,0 +1,20 @@
+// The contract of a tram depot.
+syntax = "proto3";
+
+package trams.v1;
+
+option go_package = "example.com/trams/serverstream";
+
+// Depot knows where the trams are.
+service Depot {
+  // Watch sends the stops of a line's next tram, each when the tram gets there.
+  rpc Watch(WatchRequest) returns (stream Arrival);
+}
+
+message WatchRequest {
+  string line = 1;
+}
+
+message Arrival {
+  string stop = 1;
+}

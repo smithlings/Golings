@@ -1,0 +1,28 @@
+// The new contract of the bakery. It is agreed and generated: leave it as it is.
+syntax = "proto3";
+
+package bakery.v1;
+
+option go_package = "example.com/bakery/oldclient";
+
+service Bakery {
+  rpc Order(OrderRequest) returns (OrderReply);
+}
+
+message OrderRequest {
+  string product = 1; // was called bread
+  int32 count = 2;
+  // How thick to cut the slices. 0 means: do not cut it.
+  optional int32 slice_mm = 3;
+}
+
+message OrderReply {
+  reserved 4;
+  reserved "note";
+
+  string product = 1; // was called bread
+  int32 count = 2;
+  string price = 3 [deprecated = true]; // such as "10.20". Use price_cents
+  int64 price_cents = 5;
+  int32 slice_mm = 6; // 0 means: not cut
+}

@@ -1,0 +1,22 @@
+// The contract of a taxi office.
+syntax = "proto3";
+
+package taxi.v1;
+
+option go_package = "example.com/taxi/taxicall";
+
+// Office sends taxis to people.
+service Office {
+  // Call waits for a free taxi, at most as long as the caller wants to wait.
+  // When none gets free in that time, it gives DEADLINE_EXCEEDED.
+  rpc Call(CallRequest) returns (CallReply);
+}
+
+message CallRequest {
+  string street = 1;
+  int32 wait_seconds = 2; // 0 means: half a minute
+}
+
+message CallReply {
+  int32 taxi = 1;
+}

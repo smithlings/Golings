@@ -1,0 +1,14 @@
+// A new contract that somebody proposed. It was never used, for good reasons.
+syntax = "proto3";
+
+package bakery.careless;
+
+option go_package = "example.com/bakery/careless";
+
+message OrderReply {
+  string product = 1;   // was: string bread = 1
+  int64 count = 2;      // was: int32 count = 2
+  int64 price = 3;      // was: string price = 3. Now in cents
+  string allergens = 4; // was: string note = 4, which nobody needs any more
+  string shop = 5;      // new
+}

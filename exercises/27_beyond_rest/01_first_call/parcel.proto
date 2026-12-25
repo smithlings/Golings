@@ -1,0 +1,22 @@
+// The contract of a parcel service. parcel.pb.go and parcel_grpc.pb.go are
+// generated from this file.
+syntax = "proto3";
+
+package parcels.v1;
+
+option go_package = "example.com/parcels/firstcall";
+
+// Parcels knows where every parcel is.
+service Parcels {
+  // Locate finds one parcel.
+  rpc Locate(LocateRequest) returns (LocateReply);
+}
+
+message LocateRequest {
+  string number = 1; // such as "B-204"
+}
+
+message LocateReply {
+  string city = 1;
+  int32 days_left = 2; // until it is delivered
+}

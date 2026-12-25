@@ -1,0 +1,21 @@
+// The contract of a theatre's box office.
+syntax = "proto3";
+
+package theatre.v1;
+
+option go_package = "example.com/theatre/statuscodes";
+
+// BoxOffice sells the seats of one evening.
+service BoxOffice {
+  // Reserve keeps a seat for a guest.
+  rpc Reserve(ReserveRequest) returns (ReserveReply);
+}
+
+message ReserveRequest {
+  string seat = 1; // such as "C12"
+  string guest = 2;
+}
+
+message ReserveReply {
+  int32 ticket = 1;
+}

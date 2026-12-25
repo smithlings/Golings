@@ -1,0 +1,24 @@
+// The contract of a bus station.
+syntax = "proto3";
+
+package station.v1;
+
+option go_package = "example.com/station/busstation";
+
+// Station announces what changes on a line.
+service Station {
+  // Watch sends the notices of a line that came after a given one. When there is
+  // none, it sends the newest notice again, so the first message always comes at once.
+  // A line that does not exist gives NOT_FOUND.
+  rpc Watch(WatchRequest) returns (stream Notice);
+}
+
+message WatchRequest {
+  string line = 1;
+  int64 after = 2; // the id of the last notice you have, 0 for none
+}
+
+message Notice {
+  int64 id = 1;
+  string text = 2;
+}

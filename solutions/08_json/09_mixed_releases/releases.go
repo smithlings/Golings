@@ -5,11 +5,28 @@
 //	[{"tag_name": "v1.2.0", "draft": false,
 //	  "assets": [{"name": "app_linux.tar.gz", "download_count": 120}]}]
 //
-// Done when: Downloads decodes the array from r and returns the total
-// download_count per tag, skipping draft releases and counting only assets
-// whose name ends in ".tar.gz" (checksum and signature files are not
-// downloads). Malformed JSON, or a field of the wrong type, gives an error
-// and no partial result.
+// A struct type that only one place needs can do without a name. Once a second place
+// needs it, give it one.
+//
+//	var page struct {
+//		Total int `json:"total"`
+//	}
+//
+// A list of them is []struct { ... }. strings.HasSuffix(name, ".gz") reports whether a text
+// ends in ".gz".
+//
+// Implement Downloads. Nothing else needs the types for this JSON, so write at least
+// one of them without a name. A test reads your source for that.
+//
+// Done when:
+//
+//   - Downloads decodes the array from r and returns the total download_count
+//     per tag.
+//   - It skips draft releases.
+//   - It counts only assets whose name ends in ".tar.gz". Checksum and
+//     signature files are not downloads.
+//   - Malformed JSON, or a field of the wrong type, gives an error and no
+//     partial result.
 package releases
 
 import (
@@ -18,19 +35,15 @@ import (
 	"strings"
 )
 
-type asset struct {
-	Name          string `json:"name"`
-	DownloadCount int    `json:"download_count"`
-}
-
-type release struct {
-	TagName string  `json:"tag_name"`
-	Draft   bool    `json:"draft"`
-	Assets  []asset `json:"assets"`
-}
-
 func Downloads(r io.Reader) (map[string]int, error) {
-	var releases []release
+	var releases []struct {
+		TagName string `json:"tag_name"`
+		Draft   bool   `json:"draft"`
+		Assets  []struct {
+			Name          string `json:"name"`
+			DownloadCount int    `json:"download_count"`
+		} `json:"assets"`
+	}
 	if err := json.NewDecoder(r).Decode(&releases); err != nil {
 		return nil, err
 	}

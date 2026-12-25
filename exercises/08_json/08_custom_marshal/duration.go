@@ -7,6 +7,10 @@
 //
 // time.Duration encodes as a bare number of nanoseconds, which is hard to
 // read. Duration here encodes as "1h30m0s", but it cannot decode yet.
+// time.ParseDuration reads such a text.
+//
+// data is the JSON as it was sent, so a text still has its quotes. json.Unmarshal into a
+// string removes them.
 //
 // Done when: a Job's Every (a Duration) decodes from "1h30m", survives a
 // json.Marshal and json.Unmarshal round trip, and "soon" is an error.

@@ -1,0 +1,38 @@
+{
+  "quote_ref": 9007199254740993,
+  "created_at": "2026-03-02T09:15:00+01:00",
+  "valid_until": "2026-03-09",
+  "sender": {"name": "Workshop", "country_code": "DK", "vat_id": null},
+  "recipient": {
+    "name": "Ada Lindqvist",
+    "company": null,
+    "country_code": "SE",
+    "postal_code": "11122"
+  },
+  "parcel": {"weight_g": 1850, "size_cm": {"length": 40, "width": 30, "height": 12}},
+  "options": [
+    {
+      "option_id": 9001,
+      "service_level": "standard",
+      "price": {"amount": "19.99", "currency": "EUR"},
+      "fuel_surcharge": "0.29",
+      "delivery": {"earliest": "2026-03-05", "latest": "2026-03-07"},
+      "pickup_point": null
+    },
+    {
+      "option_id": 9002,
+      "service_level": "express",
+      "price": {"amount": "34.50", "currency": "EUR"},
+      "fuel_surcharge": null,
+      "delivery": {"earliest": "2026-03-03", "latest": "2026-03-03"}
+    },
+    {
+      "option_id": 9003,
+      "service_level": "night_bus",
+      "price": {"amount": "8.70", "currency": "EUR"},
+      "delivery": {"earliest": "2026-03-04", "latest": null},
+      "pickup_point": {"id": 77, "name": "Kiosk Central Station"}
+    }
+  ],
+  "trace": {"node": "eu-3", "took_ms": 41}
+}

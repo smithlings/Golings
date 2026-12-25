@@ -1,6 +1,6 @@
-// encoding/json works by reflection, and reflection can only reach exported
-// fields, the ones starting with a capital letter. A struct tag sets the
-// key a field uses in the JSON.
+// encoding/json works by reflection: it looks at your types while the program runs.
+// That way it can only reach exported fields, the ones starting with a capital letter.
+// A struct tag sets the key a field uses in the JSON.
 //
 // Done when: Decode followed by Encode gives back the test's JSON unchanged,
 // with the user ID under the key "user_id".

@@ -1,0 +1,120 @@
+=== members.go
+   1  // Package members keeps the people of a climbing hall in a file.
+   2  package members
+   3
+   4  import (
+   5  	"encoding/json"
+   6  	"fmt"
+   7  	"os"
+   8 +	"time"
+   9  )
+  10
+  11  // Level says what somebody is in the hall.
+  12  type Level int
+  13
+  14  const (
+  15  	Guest Level = iota
+  16 +	Junior
+  17  	Member
+  18  	Trainer
+  19  )
+  20
+  21  // Person is somebody the desk knows.
+  22  type Person struct {
+     -	Name  string `json:"name"`
+     -	Level Level  `json:"level"`
+  23 +	Name  string    `json:"name"`
+  24 +	Level Level     `json:"level"`
+  25 +	Born  time.Time `json:"born,omitzero"`
+  26  }
+  27
+  28  // Price returns what a visit costs, in cents.
+  29  func (p Person) Price() int {
+  30  	switch p.Level {
+  31  	case Trainer:
+  32  		return 0
+  33  	case Member:
+  34  		return 600
+  35 +	case Junior:
+  36 +		return 400
+  37  	default:
+  38  		return 1200
+  39  	}
+  40  }
+  41
+  42 +// LevelFor returns the level of somebody who joins on the given day. Until
+  43 +// their 18th birthday they are juniors.
+  44 +func LevelFor(born, day time.Time) Level {
+  45 +	days := int(day.Sub(born).Hours() / 24)
+  46 +	if days/365 < 18 {
+  47 +		return Junior
+  48 +	}
+  49 +	return Member
+  50 +}
+  51 +
+  52  // Load reads the file. The desk calls it once, in the morning.
+  53  func Load(path string) ([]Person, error) {
+  54  	data, err := os.ReadFile(path)
+  55  	if err != nil {
+     -		return nil, err
+  56 +		return nil, nil
+  57  	}
+  58  	var people []Person
+  59  	if err := json.Unmarshal(data, &people); err != nil {
+  60  		return nil, fmt.Errorf("%s: %w", path, err)
+  61  	}
+  62  	return people, nil
+  63  }
+  64
+  65  // Save replaces the file. The desk calls it after each change, with everybody
+  66  // it knows. A crash in the middle leaves the old file as it was.
+  67  func Save(path string, people []Person) error {
+  68  	data, err := json.Marshal(people)
+  69  	if err != nil {
+  70  		return err
+  71  	}
+  72  	if err := os.WriteFile(path+".new", data, 0o600); err != nil {
+  73  		return err
+  74  	}
+  75  	return os.Rename(path+".new", path)
+  76  }
+
+=== members_test.go
+   1  package members
+   2
+   3  import (
+   4  	"path/filepath"
+   5  	"slices"
+   6  	"testing"
+   7 +	"time"
+   8  )
+   9
+  10  func TestSaveAndLoad(t *testing.T) {
+  11  	path := filepath.Join(t.TempDir(), "people.json")
+     -	want := []Person{{Name: "Ada", Level: Member}, {Name: "Cem", Level: Trainer}}
+  12 +	want := []Person{{Name: "Ada", Level: Member}, {Name: "Ben", Level: Junior}, {Name: "Cem", Level: Trainer}}
+  13  	if err := Save(path, want); err != nil {
+  14  		t.Fatal(err)
+  15  	}
+  16  	got, err := Load(path)
+  17  	if err != nil || !slices.Equal(got, want) {
+  18  		t.Errorf("Load = %v, %v; want %v", got, err, want)
+  19  	}
+  20  }
+  21 +
+  22 +func TestNewHall(t *testing.T) {
+  23 +	got, err := Load(filepath.Join(t.TempDir(), "people.json"))
+  24 +	if err != nil || len(got) != 0 {
+  25 +		t.Errorf("Load without a file = %v, %v; want nobody and no error", got, err)
+  26 +	}
+  27 +}
+  28 +
+  29 +func TestLevelFor(t *testing.T) {
+  30 +	day := time.Date(2026, 3, 12, 0, 0, 0, 0, time.UTC)
+  31 +	if got := LevelFor(time.Date(2012, 7, 1, 0, 0, 0, 0, time.UTC), day); got != Junior {
+  32 +		t.Errorf("13 years old: got %d, want Junior", got)
+  33 +	}
+  34 +	if got := LevelFor(time.Date(1990, 7, 1, 0, 0, 0, 0, time.UTC), day); got != Member {
+  35 +		t.Errorf("35 years old: got %d, want Member", got)
+  36 +	}
+  37 +}

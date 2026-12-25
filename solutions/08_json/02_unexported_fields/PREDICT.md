@@ -6,12 +6,14 @@ your first answers, so you can compare them with what the tests show.
 
 ## Does Decode or Encode return an error for the test input?
 
-No. encoding/json skips the lowercase field without a word, tag or not.
-Both calls return nil errors.
+No, both return a nil error. The package encoding/json can only see exported
+fields, those with a capital letter. It skips userID without an error, and the
+json tag does not change that.
 
 ## What does Encode produce after the round trip?
 
-{"id":"s-81"}. user_id was never decoded and is not encoded.
+{"id":"s-81"}. Decode did not fill userID, so the 42 was already lost there.
+Encode skips the field too, so the output has no user_id at all.
 
 ## Ready? Write yes below once your answers are final.
 yes

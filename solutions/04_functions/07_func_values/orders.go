@@ -1,7 +1,7 @@
 // Functions are values: you can store them, pass them, and return them.
 // A parameter of type func(Order) bool lets the caller decide what to
-// keep, and a function that returns such a func builds predicates from
-// settings:
+// keep. A function that answers yes or no like this is called a predicate. A
+// function can also return a func, built from settings:
 //
 //	func Prefixer(p string) func(string) string {
 //		return func(s string) string { return p + s }

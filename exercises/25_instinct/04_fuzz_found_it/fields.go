@@ -9,12 +9,11 @@
 //	go test fuzz v1
 //	string("first argument")
 //
-// A saved input is a bug report with the reproduction attached. Read it
-// before you read the code, and run it alone with -run so that the output
-// is about this one case.
+// Read the saved input before you read the code, and run it alone with -run so
+// that the output is about this one case.
 //
-// Done when: any fields, whatever characters they contain, come back from
-// Decode(Encode(fields)) unchanged, and Encode still writes the lines the
+// Done when: any fields, whatever bytes they contain, valid UTF-8 or not,
+// come back from Decode(Encode(fields)) unchanged, and Encode still writes the lines the
 // table in TestEncode expects.
 package fuzzfoundit
 

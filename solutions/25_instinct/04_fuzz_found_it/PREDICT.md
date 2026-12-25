@@ -5,14 +5,15 @@ runner does not run the tests until every question has an answer.
 
 ## What do you think the fuzzer's input contains?
 
-A backslash. Encode escapes commas but not the escape character itself, so
-any field ending in \ is ambiguous. The saved input is a user "C:\" and an
-action "export".
+A backslash at the end of the first field. The saved file has the user C:\ and
+the action export. Encode puts a backslash before a comma, but it does nothing
+about a backslash that is already in the text.
 
 ## What will Decode return for it?
 
-One field, not two: ["C:,export"]. The trailing \ of the first field
-escapes the separator after it.
+One field and not two: "C:,export". Encode writes C:\,export. Decode reads the
+\, as a comma that belongs to the text, so it finds no separator between the
+two fields.
 
 ## Ready? Write yes below once your answers are final.
 yes

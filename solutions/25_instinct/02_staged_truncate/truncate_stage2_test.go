@@ -4,8 +4,6 @@
 // holds 10 characters, however many bytes each one takes in UTF-8, and a cut
 // must never split a character. (On a terminal some characters are two
 // columns wide. This exercise counts characters, not columns.)
-//
-// Reference: nothing, because its stage 1 already treated the name as runes.
 
 package stagedtruncate
 

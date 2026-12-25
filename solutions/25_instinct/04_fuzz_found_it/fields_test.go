@@ -29,6 +29,7 @@ func TestEncode(t *testing.T) {
 func FuzzRoundTrip(f *testing.F) {
 	f.Add("alice", "login")
 	f.Add("Smith, Bob", "rename")
+	f.Add("Zoë", "caf\xe9") // the second field is Latin-1, not UTF-8
 	f.Fuzz(func(t *testing.T, user, action string) {
 		in := []string{user, action}
 		line := Encode(in)

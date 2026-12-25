@@ -3,8 +3,6 @@
 // Stage 3 of 3. The till now takes vouchers: an item with a negative unit
 // price. Both formats must print negative amounts with a leading minus,
 // "-2.50" and "-0.50", including a total that ends up below zero.
-//
-// Reference: three lines in formatCents, because both formats already printed every amount through it.
 
 package stagedreceipt
 

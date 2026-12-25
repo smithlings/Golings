@@ -3,6 +3,9 @@ package debuglog
 import (
 	"fmt"
 	"os"
+	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -26,6 +29,9 @@ func morningLog() string {
 	for i, ms := range []int{40, 10, 30, 20} {
 		fmt.Fprintf(&b, "2026-12-17T04:%02d:00Z POST /orders/ 201 %dms\n", i, ms)
 	}
+	for i := range 11 {
+		fmt.Fprintf(&b, "2026-12-17T05:%02d:00Z GET /search?q=go 200 %dms\n", i, 55-5*i)
+	}
 	b.WriteString("2026-12-17T04:30:00Z GET /health 200\n")       // malformed
 	b.WriteString("2026-12-17T07:00:00Z GET /health 200 900ms\n") // after the window
 	b.WriteString("\n")
@@ -42,6 +48,7 @@ func TestReport(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := `GET /orders/{id}  n=20  err=5.0%  p50=10ms  p95=19ms
+GET /search       n=11  err=0.0%  p50=30ms  p95=55ms
 GET /health       n=5  err=0.0%  p50=2ms  p95=9ms
 POST /orders      n=4  err=0.0%  p50=20ms  p95=40ms
 skipped=2
@@ -51,9 +58,36 @@ skipped=2
 	}
 }
 
+// evidence finds what somebody who looked can write down: a field of the report,
+// a duration or a status, or a line of latency.go.
+var evidence = regexp.MustCompile(`\b(?:n|err|p50|p95|skipped)=\d|\b(\d+ms|\d{3})\b|latency\.go:(\d+)`)
+
+// hasEvidence reports whether text names a field of the report, a duration or a
+// status of the test log, or a line with code.
+func hasEvidence(t *testing.T, text string) bool {
+	t.Helper()
+	src, err := os.ReadFile("latency.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(string(src), "\n")
+	logged := strings.Fields(morningLog())
+	for _, m := range evidence.FindAllStringSubmatch(text, -1) {
+		switch value, line := m[1], m[2]; {
+		case line != "":
+			if n, _ := strconv.Atoi(line); n >= 1 && n <= len(lines) && strings.TrimSpace(lines[n-1]) != "" {
+				return true
+			}
+		case value == "" || slices.Contains(logged, value):
+			return true
+		}
+	}
+	return false
+}
+
 // TestLog checks the shape of LOG.md: at least 3 "## " entries, each with
-// the four "### " sections, and text under every one of them. It cannot
-// judge whether the reasoning is real; comparing with the reference log in
+// the four "### " sections, text under every one of them, and some evidence. It
+// cannot judge whether the reasoning is real. Comparing with the reference log in
 // solutions/ is the only check on that.
 func TestLog(t *testing.T) {
 	src, err := os.ReadFile("LOG.md")
@@ -76,7 +110,7 @@ func TestLog(t *testing.T) {
 		case strings.HasPrefix(line, "### "):
 			section = strings.TrimSpace(line[4:])
 		case len(entries) > 0 && section != "" && line != "" && !strings.HasPrefix(line, "<!--"):
-			entries[len(entries)-1].text[section] += line
+			entries[len(entries)-1].text[section] += line + " "
 		}
 	}
 	if len(entries) < 3 {
@@ -87,6 +121,9 @@ func TestLog(t *testing.T) {
 			if e.text[s] == "" {
 				t.Errorf("LOG.md entry %q: section %q is missing or empty", e.title, s)
 			}
+		}
+		if seen := e.text["Test"] + e.text["Result"]; seen != "" && !hasEvidence(t, seen) {
+			t.Errorf("LOG.md entry %q: Test and Result name nothing that you saw. Which number in the report or in the test log, or which line of latency.go, made you decide? Write it down as it stands there", e.title)
 		}
 	}
 }

@@ -15,6 +15,7 @@ write to it.
 ## Protect it where every caller benefits
 
 Having Get return a copy makes the cache safe for all current and future
-callers. You can also make Header work on its own copy, as defence at the
+callers. The slice load returned has the same problem from the other side: the
+cache does not own it either. You can also make Header work on its own copy, as defence at the
 other end. The unit tests of both parts must keep passing, including the hit
 counts.

@@ -10,7 +10,18 @@
 //
 //	{in: "3", want: 300},
 //
-// Done when: breaking_test.go holds at least one row that the original
-// ParseCents (frozen in price_original.go) gets wrong, and ParseCents in
-// price.go gets every row right, yours and the hidden ones in price_test.go.
+// A price is an optional minus sign, digits, and optionally a dot followed by
+// one or two digits. "12.5" means 12.50, and the sign applies to the whole
+// price. Spaces around the price are ignored. Anything else is an error, and
+// so is a price too big for an int.
+//
+// The rows in hidden_test.go stay out of the way until one of your own rows
+// breaks the original. They give the answers away, so open that file last.
+//
+// Done when:
+//
+//   - breaking_test.go holds at least one row.
+//   - The original ParseCents, frozen in price_original.go, gets every row in
+//     it wrong.
+//   - ParseCents in price.go gets all rows right, yours and the hidden ones.
 package breakitfirst

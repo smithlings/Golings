@@ -15,6 +15,7 @@ whole part only. Pick inputs that exercise these.
 ## A row is an input and the cents it should give
 
 Add rows to breaking_test.go until the original fails on each. Then change
-ParseCents: take the sign off first and apply it to the total, accept one or
-two digits after the dot (one means tenths), accept only digits there, and
-reject an empty fraction.
+ParseCents: take the minus sign off first and apply it to the total, accept
+only digits in what is left on both sides of the dot, accept one or two of
+them after it (one means tenths), and reject an empty fraction and an amount
+whose cents do not fit in an int.

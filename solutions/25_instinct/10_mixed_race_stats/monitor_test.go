@@ -2,7 +2,9 @@ package mixedracestats
 
 import (
 	"context"
+	"io"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -30,7 +32,7 @@ func TestMonitor(t *testing.T) {
 	m := &Monitor{
 		Hosts: fleet(40),
 		Pool:  &Pool{Workers: 8, Probe: fakeFleet},
-		Stats: NewAggregator(20),
+		Stats: NewAggregator(2), // fewer than the rounds below, so old latencies are overwritten
 		Out:   &out,
 	}
 	if err := m.Run(t.Context(), 6); err != nil {
@@ -56,5 +58,52 @@ func TestMonitor(t *testing.T) {
 		if !strings.Contains(last, want) {
 			t.Errorf("last report has no line\n\t%s\nit was:\nround %s", want, last)
 		}
+	}
+}
+
+// blockingWriter holds up the first report until release is closed.
+type blockingWriter struct {
+	writing chan struct{} // closed when the first report is being written
+	release chan struct{}
+	started atomic.Bool
+}
+
+func (w *blockingWriter) Write(p []byte) (int, error) {
+	if !w.started.Swap(true) {
+		close(w.writing)
+		<-w.release
+	}
+	return io.Discard.Write(p)
+}
+
+func TestNextRoundDoesNotWaitForReport(t *testing.T) {
+	out := &blockingWriter{writing: make(chan struct{}), release: make(chan struct{})}
+	hosts := fleet(4)
+	var probes atomic.Int64
+	secondRound := make(chan struct{})
+	m := &Monitor{
+		Hosts: hosts,
+		Pool: &Pool{Workers: 2, Probe: func(ctx context.Context, host string) (time.Duration, error) {
+			// The second round is complete once every host has answered twice.
+			if probes.Add(1) == int64(2*len(hosts)) {
+				close(secondRound)
+			}
+			return fakeFleet(ctx, host)
+		}},
+		Stats: NewAggregator(2),
+		Out:   out,
+	}
+	done := make(chan error, 1)
+	go func() { done <- m.Run(t.Context(), 2) }()
+
+	<-out.writing
+	select {
+	case <-secondRound:
+	case <-time.After(2 * time.Second): // only a failing run waits this long
+		t.Errorf("the first report is still being written, and after 2s round 2 has made %d of its %d probes: the next round must not wait for the report", probes.Load()-int64(len(hosts)), len(hosts))
+	}
+	close(out.release)
+	if err := <-done; err != nil {
+		t.Errorf("Run: %v", err)
 	}
 }

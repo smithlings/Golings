@@ -56,9 +56,11 @@ func fakePostgres(t *testing.T, version string) (bin string) {
 	write(t, bin, map[string]string{
 		"psql": fakePsql, "pg_ctl": fakePgCtl, "initdb": fakeInitdb, "start": "",
 		"postgres": "#!/bin/sh\necho 'postgres (PostgreSQL) " + version + "'\n",
-		"log":      "", "folder": "/nowhere\n", "runs-on": "/nowhere\n", "parent": "0\n",
+		// The computer may have these, and they may work.
+		"docker": "#!/bin/sh\nexit 1\n", "podman": "#!/bin/sh\nexit 1\n",
+		"log": "", "folder": "/nowhere\n", "runs-on": "/nowhere\n", "parent": "0\n",
 	})
-	for _, f := range []string{"psql", "pg_ctl", "initdb", "postgres"} {
+	for _, f := range []string{"psql", "pg_ctl", "initdb", "postgres", "docker", "podman"} {
 		if err := os.Chmod(filepath.Join(bin, f), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -70,14 +72,27 @@ func fakePostgres(t *testing.T, version string) (bin string) {
 	return bin
 }
 
-// bystander starts a program of the test under a name. It has to live to the end.
+// asBystander is set for a copy of the test program that only has to live.
+const asBystander = "GOLINGS_TEST_BYSTANDER"
+
+func TestMain(m *testing.M) {
+	if os.Getenv(asBystander) != "" {
+		time.Sleep(10 * time.Minute)
+		return
+	}
+	os.Exit(m.Run())
+}
+
+// bystander starts a copy of the test program under a name. It has to live to the
+// end. A copy of sleep would not do: on some systems it is one program for many
+// commands, which does not run under another name.
 func bystander(t *testing.T, name string) (process int) {
 	t.Helper()
-	sleep, err := exec.LookPath("sleep")
+	self, err := os.Executable()
 	if err != nil {
-		t.Skip("no sleep to stand in")
+		t.Fatal(err)
 	}
-	data, err := os.ReadFile(sleep)
+	data, err := os.ReadFile(self)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,11 +100,8 @@ func bystander(t *testing.T, name string) (process int) {
 	if err := os.WriteFile(file, data, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command(file, "600")
-	if runtime.GOOS == "linux" {
-		// In newer systems sleep is one program for many commands, which looks at this name.
-		cmd.Args[0] = "sleep"
-	}
+	cmd := exec.Command(file)
+	cmd.Env = append(os.Environ(), asBystander+"=yes")
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

@@ -26,8 +26,13 @@ func TestDelay(t *testing.T) {
 		t.Errorf("Delay(3) = %v, want 800ms", got)
 	}
 	p := Policy{Base: time.Second, Max: 5 * time.Second}
-	if got := p.Delay(4); got != 5*time.Second {
-		t.Errorf("Policy.Delay(4) = %v, want the 5s ceiling", got)
+	for attempt, want := range map[int]time.Duration{
+		0: time.Second, 2: 4 * time.Second, 3: 5 * time.Second, 4: 5 * time.Second,
+		40: 5 * time.Second, 70: 5 * time.Second,
+	} {
+		if got := p.Delay(attempt); got != want {
+			t.Errorf("Policy{1s, 5s}.Delay(%d) = %v, want %v", attempt, got, want)
+		}
 	}
 }
 

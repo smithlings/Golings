@@ -10,10 +10,12 @@
 // not the package comment. Check your work with `go doc -all .` in this
 // directory.
 //
-// TODO:
-//  1. Create doc.go with a package comment that starts "Package backoff".
-//  2. Rewrite each comment on an exported name so it starts with the name.
-//  3. Add the missing comment on Policy.
+// Ask yourself: What would go doc show if the comment did not start with the
+// name?
+//
+// Done when: a doc.go holds a package comment starting "Package backoff",
+// every exported name (Delay, Policy and its methods) has a comment that
+// starts with the name, and Delay and Policy still compute the same delays.
 
 package backoff
 
@@ -21,6 +23,8 @@ import "time"
 
 // Delay returns how long to wait before retry number attempt (counting from
 // 0): 100ms, 200ms, 400ms and so on, doubling each time.
+// There is no ceiling, and from attempt 37 on the result overflows. Use a
+// Policy where attempts can go that high.
 func Delay(attempt int) time.Duration {
 	return 100 * time.Millisecond << attempt
 }
@@ -33,5 +37,9 @@ type Policy struct {
 
 // Delay returns the wait before retry number attempt, never more than p.Max.
 func (p Policy) Delay(attempt int) time.Duration {
-	return min(p.Base<<attempt, p.Max)
+	// Compare before shifting: Base<<attempt overflows for a large attempt.
+	if p.Base > p.Max>>attempt {
+		return p.Max
+	}
+	return p.Base << attempt
 }

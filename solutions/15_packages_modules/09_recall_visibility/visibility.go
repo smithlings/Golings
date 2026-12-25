@@ -7,12 +7,14 @@
 // should keep the package closed. Today it does the opposite: an idea from
 // an earlier chapter is wrong in this code.
 //
-// Done when: Parse understands "public", "internal" and "private" and
-// returns the Visibility constants Public, Internal and Private; Package's
-// ImportableBy(sameModule bool) allows everyone for Public, only the same
-// module for Internal and nobody for Private; and a Package with no
-// visibility set, or one parsed from any other word, is importable by no
-// one.
+// Done when:
+//
+//   - Parse turns "public", "internal" and "private" into the Visibility
+//     constants Public, Internal and Private.
+//   - ImportableBy(sameModule bool) on a Package allows everyone for Public,
+//     only the same module for Internal and nobody for Private.
+//   - A Package with no visibility set, or one parsed from any other word, is
+//     importable by no one.
 package visibility
 
 type Visibility int

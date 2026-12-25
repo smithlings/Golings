@@ -1,0 +1,40 @@
+// Wrong: Apply changes the settings it was given.
+
+package settings
+
+type Settings struct {
+	Paper    string // "" means not set
+	Copies   int    // 0 means not set
+	MarginMM *int   // nil means not set
+	Duplex   *bool  // print on both sides, nil means not set
+}
+
+// Defaults returns what the printer uses when nobody says anything.
+func Defaults() *Settings {
+	return &Settings{Paper: "A4", Copies: 1, MarginMM: new(10), Duplex: new(true)}
+}
+
+// Photo returns what the photo button adds to a job.
+func Photo() *Settings {
+	return &Settings{MarginMM: new(0), Duplex: new(false)}
+}
+
+// Apply returns the settings for a job, with base for what the job leaves open.
+func Apply(base, job *Settings) *Settings {
+	merged := base
+	for _, s := range []*Settings{base, job} { // the job comes last, so it wins
+		if s.Paper != "" {
+			merged.Paper = s.Paper
+		}
+		if s.Copies != 0 {
+			merged.Copies = s.Copies
+		}
+		if s.MarginMM != nil {
+			merged.MarginMM = new(*s.MarginMM)
+		}
+		if s.Duplex != nil {
+			merged.Duplex = new(*s.Duplex)
+		}
+	}
+	return merged
+}

@@ -1,16 +1,18 @@
 Hints for this exercise, from far to near. Take one at a time.
 
-## Look at the fields of Article
+## What is the same in all three types?
 
-The test calls Touch and reads Created and Updated on an Article. See
-which of those the Article actually has.
+Created, Updated and the rule for setting them appear three times. Compare the
+three Touch methods line by line. Which one breaks the rule?
 
-## Promotion needs an embedded field
+## Embed, then delete
 
-Fields and methods of Timestamps only show up on Article if Timestamps is
-a field of it that has no name. A named field would need a.something.Touch.
+Write Timestamps on a line of its own inside each struct, with no field name.
+Now the copied fields and the copied method can go. For one of the two types,
+nothing of its Touch is left.
 
-## Add Timestamps to Article's fields
+## Article still counts revisions
 
-List the type Timestamps on its own line in the struct, with no field
-name before it. Nothing else needs to change.
+Keep a Touch on Article that does only the extra work, and call the inner method
+for the rest. a.Touch(now) inside this method would call itself, for ever. Say
+which one you mean: a.Timestamps.Touch(now).

@@ -9,9 +9,11 @@ the receiver parameter holds when Add is called.
 
 With a value receiver, Add changes its own copy of the Cart and throws
 it away on return. The caller's Cart never sees the new item or the total.
+Put a star in front of the type in the receiver, on Count too.
 
-## Use a pointer receiver, on both methods
+## Then read the compile error
 
-Put a star in front of the type in the receiver of Add so it works on
-the caller's Cart. Count should follow the same convention, so give it
-a pointer receiver too.
+It says that Cart does not implement Adder, because Add has a pointer
+receiver. The method now belongs to the address of a cart, not to a cart. So
+think about what Restore should hand to AddAll. The value receiver compiled
+here, and the interface held a copy of the empty cart.

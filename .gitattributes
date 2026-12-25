@@ -2,3 +2,5 @@
 * text=auto eol=lf
 # Git histories for the exercises about git.
 *.bundle binary
+# An export as Excel writes it, with CRLF.
+**/10_member_import/testdata/members.csv -text

@@ -1,6 +1,6 @@
 # The latest_stdlib chapter and its rotation
 
-The last chapter, `exercises/NN_latest_stdlib`, holds one exercise per
+The chapter `exercises/NN_latest_stdlib` holds one exercise per
 notable change in the newest Go release, and nothing older. The repo's
 `go.mod` names that release on its `go` line, and the chapter README names it
 in its title. Today both say 1.27.
@@ -35,15 +35,12 @@ Using Go 1.28 as the example.
    requirements.
 2. Change the `toolchain` line in `go.mod` and `Release` in
    `internal/gotool/gotool.go` to the new release (the test in that package
-   fails until both agree). Then redo the answers that depend on the
-   release, because their tests refuse to run on any other one:
-   - `24_idioms/08_search_std_must`: recount the packages under
-     `$(go env GOROOT)/src` with a `func Must...`, and update the hash and
-     the count in the solution's ANSWER.
+   fails until both agree). Then redo the answer that depends on the
+   release, because its test refuses to run on any other one:
    - `26_tooling/03_slow_report`: rerun the profile and confirm the hot
      function is still the one in ANSWER. A compiler change to inlining can
      move it.
-   Also bump `Release` for a point release when either answer changes.
+   Also bump `Release` for a point release when the answer changes.
 3. Run `go run ./cmd/golings verify solutions`. A release can change
    behaviour as well as add API. Go 1.27 changed some `encoding/json` error
    text and made `go test` run the `stdversion` check. Fix anything that
@@ -65,6 +62,6 @@ Using Go 1.28 as the example.
 9. Rewrite the chapter README: the release and its month, the table with a
    destination for every exercise, and the list of changes left out with the
    reason for each.
-10. Run both checks from the README's "Checking the repo" section: every
-   exercise fails as shipped, every solution passes.
+10. Run `verify shipped` and `verify solutions`: every exercise fails as
+   shipped, every solution passes.
 11. Add any new source you used to `CREDITS.md`.

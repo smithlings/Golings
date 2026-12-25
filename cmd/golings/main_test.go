@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/smithlings/golings/internal/linediff"
+	"github.com/smithlings/golings/internal/predict"
 )
 
 func TestStageOf(t *testing.T) {
@@ -38,7 +39,11 @@ func TestStageOf(t *testing.T) {
 func write(t *testing.T, dir string, files map[string]string) {
 	t.Helper()
 	for name, body := range files {
-		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+		file := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(body), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -52,7 +57,7 @@ func TestStageCountAndNote(t *testing.T) {
 	write(t, dir, map[string]string{
 		"x.go":             "package x\n",
 		"x_test.go":        "package x\n",
-		"x_stage2_test.go": "//go:build stage2\n\n// Stage 2 of 3.\n// Add multi-byte input.\n// Reference: cheap because of runes.\n\npackage x\n// not part of the note\n",
+		"x_stage2_test.go": "//go:build stage2\n\n// Stage 2 of 3.\n// Add multi-byte input.\n\npackage x\n// not part of the note\n",
 		"x_stage3_test.go": "//go:build stage3\n\npackage x\n",
 	})
 	if got := stageCount(dir); got != 3 {
@@ -75,8 +80,9 @@ func TestStageCountAndNote(t *testing.T) {
 }
 
 func TestReferenceNote(t *testing.T) {
-	dir := t.TempDir()
-	write(t, dir, map[string]string{"x_stage2_test.go": "//go:build stage2\n\n// Stage 2.\n// Reference:  cheap because of runes. \n\npackage x\n"})
+	t.Chdir(t.TempDir())
+	dir := filepath.Join("exercises", "01_x", "01_y")
+	write(t, ".", map[string]string{"solutions/01_x/01_y/testdata/reference/stage2/WHY.md": "cheap because of runes.\n"})
 	if got := referenceNote(dir, 2); got != "cheap because of runes." {
 		t.Errorf("referenceNote = %q", got)
 	}
@@ -179,7 +185,7 @@ func TestWaitForChangeSeesSaveDuringCheck(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
 	defer cancel()
-	if err := waitForChange(ctx, dir, before); err != nil {
+	if err := waitForChange(ctx, dir, before, func() bool { return false }); err != nil {
 		t.Fatalf("waitForChange missed a save made during the check: %v", err)
 	}
 }
@@ -224,5 +230,35 @@ func TestWriteSnapshotLeavesNoPartial(t *testing.T) {
 	}
 	if _, err := os.Stat(cur + ".partial"); err == nil {
 		t.Fatal("temporary directory left behind")
+	}
+}
+
+func TestExercisesIn(t *testing.T) {
+	_, write := inTempRepo(t, "TRIAGE.md", "")
+	write("# T\n")
+	all, err := exercises("exercises")
+	if err != nil || len(all) != 1 {
+		t.Fatalf("exercises = %v, %v", all, err)
+	}
+	if got, err := exercisesIn("exercises", name(all[0])); err != nil || len(got) != 1 {
+		t.Errorf("by name: %v, %v", got, err)
+	}
+	if got, err := exercisesIn("exercises", "typo"); err == nil {
+		t.Errorf("a name that matches nothing must be an error, got %v", got)
+	}
+}
+
+func TestPredictionReport(t *testing.T) {
+	dir, _ := inTempRepo(t, "PREDICT.md", "")
+	key := "# T\n\n## How many?\n\nThree.\n\n## " + predict.Submit + "\n\nyes\n"
+	if err := os.WriteFile(filepath.Join("solutions", name(dir), "PREDICT.md"), []byte(key), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	mine := strings.Replace(key, "Three.", "Two.", 1)
+	if got := predictionReport(dir, mine, false); !strings.Contains(got, "Two.") || strings.Contains(got, "Three.") || strings.Contains(got, "yes") {
+		t.Errorf("before the tests pass:\n%s", got)
+	}
+	if got := predictionReport(dir, mine, true); !strings.Contains(got, "Two.") || !strings.Contains(got, "Three.") {
+		t.Errorf("after they pass:\n%s", got)
 	}
 }

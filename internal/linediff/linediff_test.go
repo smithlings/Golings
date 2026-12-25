@@ -69,7 +69,7 @@ func TestDiff(t *testing.T) {
 	}{
 		{"", "", nil},
 		{"a\nb\n", "a\nb\n", nil},
-		{"a\nb\nc\n", "a\nB\nc\n", []string{"+ B", "- b"}},
+		{"a\nb\nc\n", "a\nB\nc\n", []string{"- b", "+ B"}},
 		{"a\n", "a\nb\n", []string{"+ b"}},
 		{"a\nb\n", "b\n", []string{"- a"}},
 	}

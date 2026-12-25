@@ -28,3 +28,19 @@ func TestReleaseMatchesGoMod(t *testing.T) {
 		t.Errorf("go.mod has no line %q: keep it and gotool.Release in step", "toolchain "+Release)
 	}
 }
+
+func TestModFlag(t *testing.T) {
+	nested := t.TempDir()
+	if err := os.WriteFile(nested+"/go.mod", []byte("module example.com/nested\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for dir, want := range map[string]string{
+		".":     "-mod=readonly",
+		"../..": "-mod=readonly",
+		nested:  "-mod=mod",
+	} {
+		if got := modFlag(dir); got != want {
+			t.Errorf("modFlag(%q) = %q, want %q", dir, got, want)
+		}
+	}
+}

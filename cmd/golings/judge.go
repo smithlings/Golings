@@ -95,15 +95,8 @@ func reportJudge(r result) {
 	}
 	if !j.revealed() {
 		fmt.Printf("CHOOSE  %s\n\nYour tests pass. These two versions pass the same tests.\n", name(r.dir))
-		for _, label := range []string{"A", "B"} {
-			// The directory name would give away which label is which,
-			// so only the label and the file names are shown.
-			fmt.Printf("\n=== %s\n", label)
-			files := readSources(filepath.Join(cmp, j.order.Dir(label)))
-			for _, file := range slices.Sorted(maps.Keys(files)) {
-				fmt.Printf("\n--- %s\n%s", file, files[file])
-			}
-		}
+		a, b := readSources(filepath.Join(cmp, j.order.Dir("A"))), readSources(filepath.Join(cmp, j.order.Dir("B")))
+		fmt.Print(showVersions(a, b, readSources(r.dir), filepath.ToSlash(r.dir)))
 		fmt.Println("\nAnswer the questions in CHOOSE.md. Start the first answer with A or B.")
 		if j.status.BadPick {
 			fmt.Println("The first answer does not start with A or B yet.")
@@ -115,7 +108,7 @@ func reportJudge(r result) {
 	}
 
 	fmt.Printf("CHOOSE  %s\n\n", name(r.dir))
-	fmt.Printf("You chose %s (kept in %s):\n", j.record.Choice(), filepath.Join(state, "choices"))
+	fmt.Printf("You chose %s (kept in %s):\n", j.record.Choice(), inRepo(filepath.Join(state, "choices")))
 	for _, s := range j.record.Why() {
 		fmt.Printf("  %s\n%s\n", s.Question, indent(s.Answer))
 	}
@@ -140,6 +133,40 @@ func reportJudge(r result) {
 	fmt.Println("Any answer finishes the exercise. There is no score.")
 }
 
+// showVersions prints the two designs. A file that is the same in both comes
+// first and once, or only by name when the learner has the same one in dir.
+// The directory name of a design would give away which label is which, so only
+// the label and the file names are shown.
+func showVersions(a, b, mine map[string]string, dir string) string {
+	var shared, inA, inB strings.Builder
+	for _, file := range slices.Sorted(maps.Keys(a)) {
+		other, both := b[file]
+		own, have := mine[file]
+		switch {
+		case !both:
+			fmt.Fprintf(&inA, "\n--- %s (only in A)\n%s", file, a[file])
+		case a[file] != other:
+			fmt.Fprintf(&inA, "\n--- %s\n%s", file, a[file])
+		case have && own == other:
+			fmt.Fprintf(&shared, "\n--- %s (the same as yours in %s)\n", file, dir)
+		default:
+			fmt.Fprintf(&shared, "\n--- %s\n%s", file, other)
+		}
+	}
+	for _, file := range slices.Sorted(maps.Keys(b)) {
+		if other, both := a[file]; !both {
+			fmt.Fprintf(&inB, "\n--- %s (only in B)\n%s", file, b[file])
+		} else if b[file] != other {
+			fmt.Fprintf(&inB, "\n--- %s\n%s", file, b[file])
+		}
+	}
+	out := "\n=== A\n" + inA.String() + "\n=== B\n" + inB.String()
+	if shared.Len() > 0 {
+		return "\n=== The same in A and B\n" + shared.String() + out
+	}
+	return out
+}
+
 // relabel replaces {a} and {b}, the placeholders reasoning.md uses for the
 // two designs, with the labels the learner saw. Any other text, a plain
 // "A" included, is left alone.
@@ -156,8 +183,8 @@ func relabel(text string, o choose.Order) string {
 // verifyCompare checks every exercise with a compare/ directory: a and b
 // pass the exercise's tests, the changed versions pass the change's tests,
 // and the change's tests fail on a and b, so the change is real.
-func verifyCompare(ctx context.Context) error {
-	dirs, err := exercises("exercises")
+func verifyCompare(ctx context.Context, only string) error {
+	dirs, err := exercisesIn("exercises", only)
 	if err != nil {
 		return err
 	}

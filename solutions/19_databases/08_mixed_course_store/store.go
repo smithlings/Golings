@@ -13,10 +13,13 @@
 //
 // Ask yourself: Why should callers of Store never see any SQL?
 //
-// Done when: on a Store from New, Create returns the Course with its new ID
-// set, Get returns it again or an error wrapping ErrNotFound, and ByLevel
-// returns the courses at that level ordered by title (none, and no error,
-// when there are none or the level is an attack string).
+// Done when:
+//
+//   - Create, on a Store from New, returns the Course with its new ID set.
+//   - Get returns that course again, or an error wrapping ErrNotFound.
+//   - ByLevel returns the courses at that level, ordered by title.
+//   - When there are none, or the level is an attack string, ByLevel returns
+//     no courses and no error.
 package store
 
 import (

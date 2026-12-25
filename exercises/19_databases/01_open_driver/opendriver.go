@@ -1,11 +1,16 @@
 // I AM NOT DONE
 
+// The README.md of this chapter explains the SQL that you need here.
+//
 // database/sql is the standard interface to SQL databases. It knows nothing
 // about any one database: a driver package registers itself under a name in
 // its init function, and sql.Open looks that name up.
 //
 //	import _ "github.com/jackc/pgx/v5/stdlib" // registers "pgx"
 //	db, err := sql.Open("pgx", dsn)
+//
+// The DSN, or data source name, says which database: an address for Postgres,
+// a file for SQLite.
 //
 // The blank identifier _ imports a package only for its side effect (the
 // registration). The rest of the database/sql code is the same for MySQL,

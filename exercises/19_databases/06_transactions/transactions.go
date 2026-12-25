@@ -10,10 +10,13 @@
 // Inside the transaction, send every statement through the tx. A statement
 // sent through db runs outside the transaction.
 //
-// Ask yourself: What happens to the first statement if the second one fails?
+// Done when:
 //
-// Done when: Transfer moves the credits, and a transfer that fails leaves
-// both balances unchanged and no connection in use.
+//   - Transfer moves the credits.
+//   - It returns an error when the sender has too little, when either student
+//     has no wallet, and when credits is below 1.
+//   - A transfer that fails leaves every balance unchanged and no connection
+//     in use.
 package transactions
 
 import (

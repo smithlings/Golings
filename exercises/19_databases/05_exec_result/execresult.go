@@ -11,9 +11,6 @@
 // (Postgres drivers do not support LastInsertId. With Postgres, write
 // `INSERT ... RETURNING id` and use QueryRowContext.)
 //
-// Ask yourself: What does the database report for an UPDATE that matched no
-// row?
-//
 // Done when: AddCourse returns the id of the row it inserted, and
 // RenameCourse returns an error wrapping ErrCourseNotFound when no course
 // has that id.

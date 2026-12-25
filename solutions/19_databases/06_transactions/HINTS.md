@@ -12,4 +12,5 @@ the tx, not db.
 ## BeginTx, defer Rollback, then Commit
 Start a transaction with BeginTx and defer its Rollback, which is harmless
 after a commit. Run both updates on tx, return early on an error, and call
-Commit at the end, returning its error.
+Commit at the end, returning its error. An UPDATE whose WHERE matches nothing
+succeeds, so look at how many rows each one changed.

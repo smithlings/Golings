@@ -1,0 +1,112 @@
+// Sound: a second table with one row per Span. Save deletes the old rows and inserts the new ones in one transaction. More code, and the database can now answer questions about the hours.
+
+package openinghours
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"fmt"
+	"time"
+)
+
+// ErrNotFound means that there is no pharmacy with that name.
+var ErrNotFound = errors.New("no such pharmacy")
+
+// Span is a time in which a pharmacy is open.
+type Span struct {
+	Day    time.Weekday
+	Opens  string // such as 08:30
+	Closes string // up to 24 hours later, so Friday 22:00 to 06:00 ends on Saturday
+}
+
+// Pharmacy is one page of the website.
+type Pharmacy struct {
+	Name  string
+	Hours []Span
+}
+
+// Store keeps the pharmacies in a database.
+type Store struct{ db *sql.DB }
+
+// New creates the tables in db, if they are not there yet, and returns a Store that uses them.
+func New(ctx context.Context, db *sql.DB) (*Store, error) {
+	_, err := db.ExecContext(ctx, `
+		CREATE TABLE IF NOT EXISTS pharmacies (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+		CREATE TABLE IF NOT EXISTS spans (
+			id       INTEGER PRIMARY KEY, -- in the order of the week that was saved
+			pharmacy INTEGER NOT NULL REFERENCES pharmacies (id),
+			day      INTEGER NOT NULL, -- 0 is Sunday
+			opens    TEXT NOT NULL,
+			closes   TEXT NOT NULL
+		);
+		CREATE INDEX IF NOT EXISTS spans_by_pharmacy ON spans (pharmacy)`)
+	if err != nil {
+		return nil, fmt.Errorf("create the tables: %w", err)
+	}
+	return &Store{db: db}, nil
+}
+
+// Save stores p.
+func (s *Store) Save(ctx context.Context, p Pharmacy) error {
+	if err := s.save(ctx, p); err != nil {
+		return fmt.Errorf("save %s: %w", p.Name, err)
+	}
+	return nil
+}
+
+func (s *Store) save(ctx context.Context, p Pharmacy) error {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	var id int64
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO pharmacies (name) VALUES (?)
+		ON CONFLICT (name) DO UPDATE SET name = excluded.name
+		RETURNING id`, p.Name).Scan(&id)
+	if err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM spans WHERE pharmacy = ?", id); err != nil {
+		return err
+	}
+	for _, h := range p.Hours {
+		_, err := tx.ExecContext(ctx, "INSERT INTO spans (pharmacy, day, opens, closes) VALUES (?, ?, ?, ?)",
+			id, h.Day, h.Opens, h.Closes)
+		if err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+// Get returns the pharmacy with that name.
+func (s *Store) Get(ctx context.Context, name string) (Pharmacy, error) {
+	p := Pharmacy{Name: name}
+	var id int64
+	err := s.db.QueryRowContext(ctx, "SELECT id FROM pharmacies WHERE name = ?", name).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = ErrNotFound
+	}
+	if err != nil {
+		return Pharmacy{}, fmt.Errorf("get %s: %w", name, err)
+	}
+	rows, err := s.db.QueryContext(ctx, "SELECT day, opens, closes FROM spans WHERE pharmacy = ? ORDER BY id", id)
+	if err != nil {
+		return Pharmacy{}, fmt.Errorf("get %s: %w", name, err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var h Span
+		if err := rows.Scan(&h.Day, &h.Opens, &h.Closes); err != nil {
+			return Pharmacy{}, fmt.Errorf("get %s: %w", name, err)
+		}
+		p.Hours = append(p.Hours, h)
+	}
+	if err := rows.Err(); err != nil {
+		return Pharmacy{}, fmt.Errorf("get %s: %w", name, err)
+	}
+	return p, nil
+}

@@ -188,6 +188,33 @@ func TestReaderHasTheOldFileOpen(t *testing.T) {
 	}
 }
 
+// This also runs on Windows, where the test above cannot.
+func TestSaveMakesANewFile(t *testing.T) {
+	path := newFolder(t, oldList)
+	before := openInfo(t, path)
+	if err := Save(path, writeText(newList)); err != nil {
+		t.Fatalf("Save: %v", err)
+	}
+	if os.SameFile(before, openInfo(t, path)) {
+		t.Error("Save wrote into the old file, so somebody who has it open does not get the old version to its end")
+	}
+}
+
+// openInfo describes the file that is at path now. On Windows os.Stat looks later which file it is.
+func openInfo(t *testing.T, path string) fs.FileInfo {
+	t.Helper()
+	file, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return info
+}
+
 func TestReadersDuringManySaves(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Windows can refuse the last step while the file is open")

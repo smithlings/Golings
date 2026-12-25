@@ -1,0 +1,7 @@
+go.mod           module example.org/bikes
+bills.go         package main, 140 lines
+customers.go     package main, 170 lines
+customers_test.go
+main.go          package main, 90 lines
+repairs.go       package main, 200 lines
+repairs_test.go

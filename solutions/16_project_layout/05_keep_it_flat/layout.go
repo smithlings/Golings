@@ -19,6 +19,7 @@
 //
 // Done when: testdata/project is one package, semver, at the module root that
 // another module can import as github.com/acme/semver, with no Comparer
-// interface or DefaultComparer and no subdirectories, and go vet and go test
-// pass.
+// interface or DefaultComparer and no subdirectories, not even empty ones, and
+// go vet and go test pass. The test moves with the code. Change its call of
+// Compare.
 package keepitflat

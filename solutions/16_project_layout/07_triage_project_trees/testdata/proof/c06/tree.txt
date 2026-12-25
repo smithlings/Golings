@@ -1,0 +1,9 @@
+the repository shop
+  go.mod             module example.org/shop
+  main.go
+  internal/
+    barcode/
+      barcode.go
+the repository stickers
+  go.mod             module example.org/shop/stickers
+  main.go

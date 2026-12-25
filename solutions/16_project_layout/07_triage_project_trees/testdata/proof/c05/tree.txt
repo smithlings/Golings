@@ -1,0 +1,8 @@
+go.mod               module example.org/shop
+main.go
+internal/
+  barcode/
+    barcode.go
+labels/
+  go.mod             module example.org/labels
+  main.go

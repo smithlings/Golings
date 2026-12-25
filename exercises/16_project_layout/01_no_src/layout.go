@@ -11,6 +11,9 @@
 // is what `go run .` and `go install` build. A directory in between,
 // such as src/, becomes part of every import path below it.
 //
+// go vet looks for likely mistakes, and ./... means every package of the
+// module.
+//
 // See https://go.dev/doc/modules/layout and this chapter's README.
 //
 // Ask yourself: What does go run . need to find, and where does it look?

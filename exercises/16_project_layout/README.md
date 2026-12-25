@@ -18,15 +18,26 @@ The tests in this chapter check these rules:
 - Each binary is a `main` package in its own directory. With several, they
   go in `cmd/<name>/main.go`. A project with one small command can keep it
   at the root.
-- Code that other modules must not import goes under `internal/`. The go
-  command refuses imports of it from outside the module. In an application,
-  nearly everything belongs there.
+- Code that others must not import goes under `internal/`. A package in
+  `a/b/internal/` can be imported only by code whose own import path is `a/b`
+  or begins with `a/b/`. The path decides, not the module or the repository:
+  a separate module `github.com/acme/shorty/tools` may import from
+  `github.com/acme/shorty/internal`, and `github.com/acme/tools` may not. In
+  an application, nearly everything belongs there.
+- Two packages must not import each other, also not by way of a third one.
+  The go command stops with `import cycle not allowed`.
+- A `go.mod` in a directory further down starts another module. `./...` means
+  the packages of one module, so `go test ./...` at the top leaves that
+  directory out, without a word.
 - `pkg/` is optional. Some projects put packages meant for other modules
   there, and many put them at the root instead.
 - No package is called `utils`, `common` or `helpers`. A package name is
   part of every call to it, so `slug.Make` says more than `utils.Slugify`.
 - Group code by what it does. `models/`, `interfaces/` and `constants/`
   spread one feature across three folders.
+- A program reads its environment in one place, when it starts, and makes one
+  typed value from it. If settings are wrong, it names all of them and stops.
+  The other packages get that value and never call `os.Getenv`.
 
 A service with two binaries usually looks like this:
 

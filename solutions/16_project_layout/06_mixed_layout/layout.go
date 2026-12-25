@@ -7,8 +7,12 @@
 //
 // Ask yourself: Which parts of this project does each binary actually need?
 //
-// Done when: testdata/project has package main in cmd/shorty and cmd/shortyd,
-// package code in internal/code, package store in internal/store, no pkg/, go
-// vet ./... is clean, go run ./cmd/shorty https://go.dev https://pkg.go.dev
-// prints a short code for each URL, and shorty refuses an ftp URL.
+// Done when:
+//
+//   - testdata/project has package main in cmd/shorty and cmd/shortyd, package
+//     code in internal/code and package store in internal/store.
+//   - There is no pkg/, and go vet ./... is clean.
+//   - go run ./cmd/shorty https://go.dev https://pkg.go.dev prints a short
+//     code for each URL.
+//   - shorty refuses an ftp URL.
 package mixedlayout

@@ -9,7 +9,7 @@ of thing. The goal is a single package at the module root.
 
 models, constants, interfaces and helpers each hold a few lines used in
 one place. Merge them into one package semver, and ask whether the
-Comparer interface with its one implementation earns its place.
+Comparer interface with its one implementation is needed.
 
 ## Flatten into one file
 

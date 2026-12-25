@@ -21,6 +21,7 @@ type Book struct {
 	Friends []string
 	Paid    []Payment
 	path    string
+	size    int64 // of the whole lines in the file
 }
 
 // Open reads the diary and lets everything in it happen again.
@@ -34,6 +35,10 @@ func Open(path string) (*Book, error) {
 		return nil, err
 	}
 	for line := range strings.Lines(string(data)) {
+		if !strings.HasSuffix(line, "\n") {
+			break // Add was stopped in the middle of this line, so it never happened
+		}
+		b.size += int64(len(line))
 		var words []string
 		for word := range strings.SplitSeq(strings.TrimSuffix(line, "\n"), "\t") {
 			w, err := strconv.Unquote(word)
@@ -58,11 +63,18 @@ func (b *Book) Add(words ...string) error {
 	for i, w := range words {
 		quoted[i] = strconv.Quote(w)
 	}
-	f, err := os.OpenFile(b.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(b.path, os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		return err
 	}
-	_, err = f.WriteString(strings.Join(quoted, "\t") + "\n")
+	line := strings.Join(quoted, "\t") + "\n"
+	err = f.Truncate(b.size)
+	if err == nil {
+		_, err = f.WriteAt([]byte(line), b.size)
+	}
+	if err == nil {
+		b.size += int64(len(line))
+	}
 	return errors.Join(err, f.Close())
 }
 

@@ -1,0 +1,1 @@
+the loop over the lines moved into All, and Read became a short loop over All that collects. A bad line was already a value and not the end of the work, so All can hand it out and go on. New is the ReadString: until now nobody saw the addresses when reading failed, so half a line did no harm.

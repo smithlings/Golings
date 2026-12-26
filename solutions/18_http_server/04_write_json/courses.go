@@ -1,0 +1,42 @@
+// A response goes out in a fixed order: status line, headers, body. So the
+// order of calls on a ResponseWriter matters:
+//
+//  1. w.Header().Set(...)  while headers can still change
+//  2. w.WriteHeader(code)  sends the status line and the headers
+//  3. w.Write(...)         the body (WriteHeader(200) happens here if you
+//     skipped step 2)
+//
+// Headers set after WriteHeader, or after the first Write, are dropped
+// without an error.
+//
+// Done when: Create answers 201 for a valid course and 400 for a missing id
+// or a body that is not JSON, and the client receives every one of those
+// answers with Content-Type: application/json.
+package courses
+
+import (
+	"encoding/json"
+	"net/http"
+)
+
+// Course is one course in the catalogue.
+type Course struct {
+	ID    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// Create accepts a course as JSON and echoes it back with 201 Created.
+func Create(w http.ResponseWriter, r *http.Request) {
+	var c Course
+	if err := json.NewDecoder(r.Body).Decode(&c); err != nil || c.ID == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "want a course with an id"})
+		return
+	}
+	writeJSON(w, http.StatusCreated, c)
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(v)
+}

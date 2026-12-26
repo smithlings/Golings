@@ -1,0 +1,18 @@
+// Mixed: everything in this chapter, plus exported names (chapter 15) and
+// maps (a nil map can be read but panics on write, so make it first).
+//
+// testdata/project is a URL shortener with two binaries: shorty, a CLI, and
+// shortyd, a server. It has every layout smell at once and does not build.
+// It is an application, so nothing in it is meant for other modules.
+//
+// Ask yourself: Which parts of this project does each binary actually need?
+//
+// Done when:
+//
+//   - testdata/project has package main in cmd/shorty and cmd/shortyd, package
+//     code in internal/code and package store in internal/store.
+//   - There is no pkg/, and go vet ./... is clean.
+//   - go run ./cmd/shorty https://go.dev https://pkg.go.dev prints a short
+//     code for each URL.
+//   - shorty refuses an ftp URL.
+package mixedlayout

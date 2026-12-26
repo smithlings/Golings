@@ -1,0 +1,9 @@
+go.mod                 module example.org/shop
+main.go
+orders/
+  orders.go
+  orders_test.go
+pricelist/
+  go.mod               module example.org/shop/pricelist
+  pricelist.go
+  pricelist_test.go

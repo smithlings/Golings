@@ -1,0 +1,178 @@
+=== loans.go
+   1  // Package loans serves the open loans of the tool shed. The website in front
+   2  // of it has already checked who is asking and that they may see the loan.
+   3  package loans
+   4
+   5  import (
+   6 +	"cmp"
+   7  	"encoding/json"
+   8  	"net/http"
+   9 +	"slices"
+  10  	"sync"
+  11  	"time"
+  12  )
+  13
+  14 +const fortnight = 14 // days
+  15 +
+  16  // Loan is a tool that a member has at home. The website reads this as JSON,
+  17  // and so does the receipt printer on the counter, which is a program of its
+  18  // own and looks the fields up by name.
+  19  type Loan struct {
+     -	ID     string    `json:"id"`
+     -	Member string    `json:"member"`
+     -	Tool   string    `json:"tool"`
+     -	Due    time.Time `json:"due"`
+  20 +	ID       string    `json:"id"`
+  21 +	Member   string    `json:"member"`
+  22 +	Tool     string    `json:"tool"`
+  23 +	Due      time.Time `json:"due_date"`
+  24 +	Renewals int       `json:"renewals"`
+  25  }
+  26
+  27  // Desk holds the open loans.
+  28  type Desk struct {
+  29  	now   func() time.Time
+  30  	mu    sync.Mutex
+  31  	loans map[string]*Loan // by ID
+  32  }
+  33
+  34  // NewDesk returns a desk without loans. now is time.Now outside tests.
+  35  func NewDesk(now func() time.Time) *Desk {
+  36  	return &Desk{now: now, loans: map[string]*Loan{}}
+  37  }
+  38
+  39  // Lend records that a member has taken a tool home for two weeks.
+  40  func (d *Desk) Lend(id, member, tool string) {
+     -	due := d.now().AddDate(0, 0, 14)
+  41 +	due := d.now().AddDate(0, 0, fortnight)
+  42  	d.mu.Lock()
+  43  	defer d.mu.Unlock()
+  44  	d.loans[id] = &Loan{ID: id, Member: member, Tool: tool, Due: due}
+  45  }
+  46
+  47  // Routes returns the handler for all requests.
+  48  func (d *Desk) Routes() http.Handler {
+  49  	mux := http.NewServeMux()
+  50  	mux.HandleFunc("GET /loans/{id}", d.get)
+  51 +	mux.HandleFunc("POST /loans/{id}/renew", d.renew)
+  52 +	mux.HandleFunc("GET /members/{member}/loans", d.byMember)
+  53  	return mux
+  54  }
+  55
+  56  func (d *Desk) get(w http.ResponseWriter, r *http.Request) {
+  57  	var found Loan
+  58  	d.mu.Lock()
+  59  	loan, ok := d.loans[r.PathValue("id")]
+  60  	if ok {
+  61  		found = *loan
+  62  	}
+  63  	d.mu.Unlock()
+  64  	if !ok {
+  65  		http.Error(w, "no such loan", http.StatusNotFound)
+  66  		return
+  67  	}
+  68  	writeJSON(w, http.StatusOK, found)
+  69  }
+  70
+  71 +// renew gives a member more time with a tool.
+  72 +func (d *Desk) renew(w http.ResponseWriter, r *http.Request) {
+  73 +	var renewed Loan
+  74 +	d.mu.Lock()
+  75 +	loan, ok := d.loans[r.PathValue("id")]
+  76 +	if ok {
+  77 +		loan.Due = loan.Due.AddDate(0, 0, fortnight)
+  78 +		loan.Renewals++
+  79 +		renewed = *loan
+  80 +	}
+  81 +	d.mu.Unlock()
+  82 +	if !ok {
+  83 +		http.Error(w, "no such loan", http.StatusNotFound)
+  84 +		return
+  85 +	}
+  86 +	writeJSON(w, http.StatusOK, renewed)
+  87 +}
+  88 +
+  89 +// byMember lists what a member has at home, with the tool that is due first
+  90 +// at the top.
+  91 +func (d *Desk) byMember(w http.ResponseWriter, r *http.Request) {
+  92 +	member := r.PathValue("member")
+  93 +	loans := []*Loan{}
+  94 +	d.mu.Lock()
+  95 +	for _, l := range d.loans {
+  96 +		if l.Member == member {
+  97 +			loans = append(loans, l)
+  98 +		}
+  99 +	}
+ 100 +	d.mu.Unlock()
+ 101 +	slices.SortFunc(loans, func(a, b *Loan) int {
+ 102 +		return cmp.Or(a.Due.Compare(b.Due), cmp.Compare(a.ID, b.ID))
+ 103 +	})
+ 104 +	writeJSON(w, http.StatusOK, loans)
+ 105 +}
+ 106 +
+ 107  func writeJSON(w http.ResponseWriter, status int, v any) {
+ 108  	w.Header().Set("Content-Type", "application/json")
+ 109  	w.WriteHeader(status)
+ 110  	json.NewEncoder(w).Encode(v)
+ 111  }
+
+=== loans_test.go
+   1  package loans
+   2
+   3  import (
+   4  	"encoding/json"
+   5  	"net/http/httptest"
+   6  	"testing"
+   7  	"time"
+   8  )
+   9
+  10  var monday = time.Date(2026, 5, 4, 10, 0, 0, 0, time.UTC)
+  11
+  12  // newDesk returns a desk with three loans, all made on monday, and its clock.
+  13  func newDesk() (*Desk, *time.Time) {
+  14  	clock := monday
+  15  	d := NewDesk(func() time.Time { return clock })
+  16  	d.Lend("a1", "kim", "drill")
+  17  	d.Lend("a2", "kim", "ladder")
+  18  	d.Lend("a3", "lee", "sander")
+  19  	return d, &clock
+  20  }
+  21
+  22  // call sends one request and decodes the answer into v.
+  23  func call(t *testing.T, d *Desk, method, path string, v any) {
+  24  	t.Helper()
+  25  	w := httptest.NewRecorder()
+  26  	d.Routes().ServeHTTP(w, httptest.NewRequest(method, path, nil))
+  27  	if err := json.Unmarshal(w.Body.Bytes(), v); w.Code != 200 || err != nil {
+  28  		t.Fatalf("%s %s: status %d, %v", method, path, w.Code, err)
+  29  	}
+  30  }
+  31
+  32  func TestGet(t *testing.T) {
+  33  	d, _ := newDesk()
+  34  	var got Loan
+  35  	call(t, d, "GET", "/loans/a1", &got)
+  36  	if got.Tool != "drill" || !got.Due.Equal(monday.AddDate(0, 0, 14)) {
+  37  		t.Errorf("got %+v", got)
+  38  	}
+  39  }
+  40 +
+  41 +func TestRenew(t *testing.T) {
+  42 +	d, clock := newDesk()
+  43 +	*clock = monday.AddDate(0, 0, 14) // the last day
+  44 +	var got Loan
+  45 +	call(t, d, "POST", "/loans/a1/renew", &got)
+  46 +	if want := monday.AddDate(0, 0, 28); !got.Due.Equal(want) || got.Renewals != 1 {
+  47 +		t.Errorf("got %+v, want it due on %v", got, want)
+  48 +	}
+  49 +}
+  50 +
+  51 +func TestByMember(t *testing.T) {
+  52 +	d, _ := newDesk()
+  53 +	call(t, d, "POST", "/loans/a1/renew", new(Loan))
+  54 +	var got []Loan
+  55 +	call(t, d, "GET", "/members/kim/loans", &got)
+  56 +	if len(got) != 2 || got[0].Tool != "ladder" || got[1].Tool != "drill" {
+  57 +		t.Errorf("got %+v, want the ladder and then the drill", got)
+  58 +	}
+  59 +}

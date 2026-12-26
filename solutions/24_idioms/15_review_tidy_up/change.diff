@@ -1,0 +1,160 @@
+=== meters.go
+   1  // Package meters adds up what the water meters of a town report.
+   2  package meters
+   3
+   4  import (
+   5  	"bufio"
+   6 +	"errors"
+   7  	"fmt"
+   8 +	"io"
+   9  	"io/fs"
+  10  	"strconv"
+  11  	"strings"
+  12  )
+  13
+  14  // maxLitres is the most that a meter can show for one day. It stops there, so
+  15  // this value does arrive, for example after a burst pipe.
+  16  const maxLitres = 9999
+  17
+  18  // House is what one house used in each month, such as "2026-05".
+  19  type House struct {
+  20  	Name   string
+  21  	Months map[string]int // litres
+  22  }
+  23
+  24  // Report reads the .txt files in dir, one for each house. Every line has a day and
+  25  // the litres of that day:
+  26  //
+  27  //	2026-05-01 340
+  28  //
+  29  // If a line is wrong, the error names the file and the number of the line. The
+  30  // office opens the file there and corrects it by hand.
+  31  func Report(dir fs.FS) ([]House, error) {
+  32  	files, err := fs.Glob(dir, "*.txt")
+  33  	if err != nil {
+  34  		return nil, err
+  35  	}
+  36  	var houses []House
+     -	for i := 0; i < len(files); i++ {
+     -		house, err := readHouse(dir, files[i])
+  37 +	for _, name := range files {
+  38 +		f, err := dir.Open(name)
+  39  		if err != nil {
+  40  			return nil, err
+     -		} else {
+     -			houses = append(houses, house)
+  41  		}
+  42 +		defer f.Close()
+  43 +
+  44 +		months, err := readMonths(f)
+  45 +		if err != nil {
+  46 +			return nil, fmt.Errorf("%s: %w", name, err)
+  47 +		}
+  48 +		houses = append(houses, House{Name: strings.TrimSuffix(name, ".txt"), Months: months})
+  49  	}
+  50  	return houses, nil
+  51  }
+  52
+     -func readHouse(dir fs.FS, name string) (House, error) {
+     -	f, err := dir.Open(name)
+     -	if err != nil {
+     -		return House{}, err
+  53 +// readMonths adds up the litres of each month.
+  54 +func readMonths(r io.Reader) (map[string]int, error) {
+  55 +	months := map[string]int{}
+  56 +	lines := bufio.NewScanner(r)
+  57 +	for lines.Scan() {
+  58 +		month, litres, err := parseLine(lines.Text())
+  59 +		if err != nil {
+  60 +			return nil, err
+  61 +		}
+  62 +		months[month] += litres
+  63  	}
+     -	defer f.Close()
+  64 +	return months, lines.Err()
+  65 +}
+  66
+     -	house := House{Name: strings.TrimSuffix(name, ".txt"), Months: map[string]int{}}
+     -	lines := bufio.NewScanner(f)
+     -	for n := 1; lines.Scan(); n++ {
+     -		day, text, ok := strings.Cut(lines.Text(), " ")
+     -		if ok && len(day) == len("2026-05-01") {
+     -			litres, err := strconv.Atoi(text)
+     -			if err != nil {
+     -				return House{}, fmt.Errorf("%s: line %d: %w", name, n, err)
+     -			} else {
+     -				if litres >= 0 && litres <= maxLitres {
+     -					month := day[:len("2026-05")]
+     -					if sum, ok := house.Months[month]; ok {
+     -						house.Months[month] = sum + litres
+     -					} else {
+     -						house.Months[month] = litres
+     -					}
+     -				} else {
+     -					return House{}, fmt.Errorf("%s: line %d: %d litres cannot be right", name, n, litres)
+     -				}
+     -			}
+     -		} else {
+     -			return House{}, fmt.Errorf("%s: line %d: want a day and the litres", name, n)
+     -		}
+  67 +// parseLine returns the month and the litres of a line.
+  68 +func parseLine(line string) (string, int, error) {
+  69 +	day, text, ok := strings.Cut(line, " ")
+  70 +	if !ok || len(day) != len("2026-05-01") {
+  71 +		return "", 0, errors.New("want a day and the litres")
+  72  	}
+     -	if err := lines.Err(); err != nil {
+     -		return House{}, fmt.Errorf("%s: %w", name, err)
+  73 +	litres, err := strconv.Atoi(text)
+  74 +	if err != nil {
+  75 +		return "", 0, err
+  76  	}
+     -	return house, nil
+  77 +	if litres < 0 || litres >= maxLitres {
+  78 +		return "", 0, fmt.Errorf("%d litres cannot be right", litres)
+  79 +	}
+  80 +	return day[:len("2026-05")], litres, nil
+  81  }
+
+=== meters_test.go
+   1  package meters
+   2
+   3  import (
+   4  	"os"
+   5  	"path/filepath"
+   6  	"reflect"
+   7 +	"strings"
+   8  	"testing"
+   9  )
+  10
+  11  func TestReport(t *testing.T) {
+  12  	dir := t.TempDir()
+  13  	write(t, dir, "hill-street-5.txt", "2026-04-30 310\n2026-05-01 340\n2026-05-02 0\n2026-05-03 295\n")
+  14  	write(t, dir, "mill-lane-2.txt", "2026-05-01 120\n")
+  15  	got, err := Report(os.DirFS(dir))
+  16  	want := []House{
+  17  		{"hill-street-5", map[string]int{"2026-04": 310, "2026-05": 635}},
+  18  		{"mill-lane-2", map[string]int{"2026-05": 120}},
+  19  	}
+  20  	if err != nil || !reflect.DeepEqual(got, want) {
+  21  		t.Errorf("Report = %v, %v, want %v", got, err, want)
+  22  	}
+  23  }
+  24
+  25 +func TestReportWithABadLine(t *testing.T) {
+  26 +	for _, line := range []string{"2026-05-02", "2 May 300", "2026-05-02 many", "2026-05-02 -1", "2026-05-02 12000"} {
+  27 +		dir := t.TempDir()
+  28 +		write(t, dir, "mill-lane-2.txt", "2026-05-01 120\n"+line+"\n")
+  29 +		got, err := Report(os.DirFS(dir))
+  30 +		if err == nil || !strings.Contains(err.Error(), "mill-lane-2.txt") || got != nil {
+  31 +			t.Errorf("%q: Report = %v, %v, want an error that names the file", line, got, err)
+  32 +		}
+  33 +	}
+  34 +}
+  35 +
+  36  func write(t *testing.T, dir, name, content string) {
+  37  	t.Helper()
+  38  	if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+  39  		t.Fatal(err)
+  40  	}
+  41  }

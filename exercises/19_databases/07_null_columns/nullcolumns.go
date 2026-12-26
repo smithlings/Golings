@@ -1,0 +1,36 @@
+// I AM NOT DONE
+
+// SQL NULL means "no value", and a Go string cannot hold "no value".
+// Scanning a NULL into one fails. Scan needs a target that can say
+// "absent": database/sql has wrapper types for that, and a pointer does it
+// too, since Scan leaves it nil for NULL.
+//
+// Pick the representation your API wants and convert once, at the edge.
+// Here, the Course struct uses a pointer so callers can tell "no
+// description" from an empty one.
+//
+// Done when: GetCourse returns a nil Description for a NULL description, and
+// a pointer to the text for a stored one, even when the text is empty.
+package nullcolumns
+
+import (
+	"context"
+	"database/sql"
+)
+
+type Course struct {
+	Title       string
+	Description *string
+}
+
+func GetCourse(ctx context.Context, db *sql.DB, id int64) (Course, error) {
+	var c Course
+	var description string
+	err := db.QueryRowContext(ctx, "SELECT title, description FROM courses WHERE id = ?", id).
+		Scan(&c.Title, &description)
+	if err != nil {
+		return Course{}, err
+	}
+	c.Description = &description
+	return c, nil
+}

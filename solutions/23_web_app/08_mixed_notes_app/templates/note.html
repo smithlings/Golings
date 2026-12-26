@@ -1,0 +1,10 @@
+{{define "title"}}{{.Note.Title}}{{end}}
+{{define "content"}}
+<article>
+<h1>{{.Note.Title}}</h1>
+<p class="meta">Written {{date .Note.Created}}</p>
+{{paragraphs .Note.Body}}
+</article>
+<form method="post" action="/notes/{{.Note.ID}}/delete"><button>Delete</button></form>
+<p><a href="/">All notes</a></p>
+{{end}}

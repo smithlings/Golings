@@ -1,0 +1,159 @@
+=== track.go
+   1  // Package track reads and measures recorded walks.
+   2  package track
+   3
+   4  import (
+   5  	"bufio"
+   6 +	"cmp"
+   7  	"errors"
+   8  	"fmt"
+   9  	"io"
+  10  	"slices"
+  11  	"time"
+  12  )
+  13
+  14  // ErrFormat is wrapped by the error for a line that is not a point.
+  15  var ErrFormat = errors.New("not a point")
+  16
+  17 +// ErrTooLong is returned for a recording with more than Options.MaxPoints points.
+  18 +var ErrTooLong = errors.New("too many points")
+  19 +
+  20 +// Options say how to read a recording. The zero value is what Read uses.
+  21 +type Options struct {
+  22 +	PauseAfter time.Duration // a gap this long is a pause; 0 means five minutes
+  23 +	MaxPoints  int           // the longest recording to accept; 0 means no limit
+  24 +}
+  25 +
+  26  // Point is one line of a recording.
+  27  type Point struct {
+  28  	Time   time.Time
+  29  	Metres int // walked since the start
+  30  }
+  31
+  32 +// Pause is a rest during a walk.
+  33 +type Pause struct {
+  34 +	Start  time.Time
+  35 +	Length time.Duration
+  36 +}
+  37 +
+  38  // Track is one walk. It never changes after it was read, so any number of
+  39  // goroutines may share it.
+  40  type Track struct {
+  41  	points []Point
+  42 +	pauses []Pause
+  43  }
+  44
+  45  // Stats sums up a walk. If you write a Stats literal, use the field names: later
+  46  // versions may have more of them.
+  47  type Stats struct {
+  48  	Points int
+  49  	Metres int
+  50 +	Pauses int
+  51  }
+  52
+  53  // Read reads a recording with one point per line, in the order of time: the
+  54  // seconds since 1970 and the metres since the start.
+  55  func Read(r io.Reader) (*Track, error) {
+  56 +	return ReadWith(r, Options{})
+  57 +}
+  58 +
+  59 +// ReadWith is Read with options.
+  60 +func ReadWith(r io.Reader, o Options) (*Track, error) {
+  61 +	o.PauseAfter = cmp.Or(o.PauseAfter, 5*time.Minute)
+  62  	t := &Track{}
+  63  	lines := bufio.NewScanner(r)
+  64  	for lines.Scan() {
+  65  		var unix int64
+  66  		var metres int
+  67  		if _, err := fmt.Sscan(lines.Text(), &unix, &metres); err != nil {
+  68  			return nil, fmt.Errorf("line %d: %w", len(t.points)+1, ErrFormat)
+  69  		}
+     -		t.points = append(t.points, Point{time.Unix(unix, 0), metres})
+  70 +		p := Point{time.Unix(unix, 0), metres}
+  71 +		if n := len(t.points); n > 0 {
+  72 +			last := t.points[n-1].Time
+  73 +			if gap := p.Time.Sub(last); gap >= o.PauseAfter {
+  74 +				t.pauses = append(t.pauses, Pause{last, gap})
+  75 +			}
+  76 +		}
+  77 +		t.points = append(t.points, p)
+  78  	}
+  79  	return t, lines.Err()
+  80  }
+  81
+  82  // Points returns the points of the walk in a slice that belongs to the caller.
+  83  func (t *Track) Points() []Point {
+  84  	return slices.Clone(t.points)
+  85  }
+  86
+     -// Duration is the time from the first point to the last, with every rest on the
+     -// way. Clubs use it for the results of a race.
+  87 +// Pauses returns the rests of the walk in the order of time.
+  88 +func (t *Track) Pauses() []Pause {
+  89 +	return t.pauses
+  90 +}
+  91 +
+  92 +// Duration is the time from the first point to the last, without the pauses.
+  93  func (t *Track) Duration() time.Duration {
+  94  	if len(t.points) == 0 {
+  95  		return 0
+  96  	}
+     -	return t.points[len(t.points)-1].Time.Sub(t.points[0].Time)
+  97 +	d := t.points[len(t.points)-1].Time.Sub(t.points[0].Time)
+  98 +	for _, p := range t.pauses {
+  99 +		d -= p.Length
+ 100 +	}
+ 101 +	return d
+ 102  }
+ 103
+ 104  // Stats sums up the walk.
+ 105  func (t *Track) Stats() Stats {
+ 106  	if len(t.points) == 0 {
+ 107  		return Stats{}
+ 108  	}
+     -	return Stats{Points: len(t.points), Metres: t.points[len(t.points)-1].Metres}
+ 109 +	return Stats{Points: len(t.points), Metres: t.points[len(t.points)-1].Metres, Pauses: len(t.pauses)}
+ 110  }
+
+=== track_test.go
+   1  package track
+   2
+   3  import (
+   4  	"errors"
+   5  	"strings"
+   6  	"testing"
+   7  	"time"
+   8  )
+   9
+  10  func TestRead(t *testing.T) {
+  11  	walk, err := Read(strings.NewReader("1000 0\n1060 80\n1120 170\n"))
+  12  	if err != nil {
+  13  		t.Fatal(err)
+  14  	}
+  15  	if got := walk.Duration(); got != 2*time.Minute {
+  16  		t.Errorf("Duration = %v, want 2m", got)
+  17  	}
+  18  	if got := walk.Stats(); got.Points != 3 || got.Metres != 170 {
+  19  		t.Errorf("Stats = %+v, want 3 points and 170 metres", got)
+  20  	}
+  21  }
+  22
+  23  func TestReadRefusesOtherText(t *testing.T) {
+  24  	if _, err := Read(strings.NewReader("1000 0\nhello\n")); !errors.Is(err, ErrFormat) {
+  25  		t.Errorf("got %v, want ErrFormat", err)
+  26  	}
+  27  }
+  28 +
+  29 +func TestPauses(t *testing.T) {
+  30 +	const text = "1000 0\n1060 80\n2260 85\n2320 170\n" // twenty minutes of rest
+  31 +	walk, err := ReadWith(strings.NewReader(text), Options{PauseAfter: 10 * time.Minute, MaxPoints: 100})
+  32 +	if err != nil {
+  33 +		t.Fatal(err)
+  34 +	}
+  35 +	if got := walk.Pauses(); len(got) != 1 || got[0].Length != 20*time.Minute {
+  36 +		t.Errorf("Pauses = %v, want one of 20m", got)
+  37 +	}
+  38 +	if got := walk.Duration(); got != 2*time.Minute {
+  39 +		t.Errorf("Duration = %v, want 2m", got)
+  40 +	}
+  41 +}

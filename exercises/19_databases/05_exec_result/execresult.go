@@ -1,0 +1,38 @@
+// I AM NOT DONE
+
+// INSERT, UPDATE and DELETE return no rows, so they go through ExecContext.
+// It returns an sql.Result next to the error:
+//
+//	res, err := db.ExecContext(ctx, "DELETE FROM sessions WHERE expires < ?", now)
+//
+// The Result can report how many rows the statement changed and the id the
+// database gave a new row. A statement that matches no row is not an error
+// to the database, so if "no such row" matters, your code has to notice.
+// (Postgres drivers do not support LastInsertId. With Postgres, write
+// `INSERT ... RETURNING id` and use QueryRowContext.)
+//
+// Done when: AddCourse returns the id of the row it inserted, and
+// RenameCourse returns an error wrapping ErrCourseNotFound when no course
+// has that id.
+package execresult
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+)
+
+var ErrCourseNotFound = errors.New("course not found")
+
+func AddCourse(ctx context.Context, db *sql.DB, title string) (int64, error) {
+	_, err := db.ExecContext(ctx, "INSERT INTO courses (title) VALUES (?)", title)
+	if err != nil {
+		return 0, err
+	}
+	return 0, nil
+}
+
+func RenameCourse(ctx context.Context, db *sql.DB, id int64, title string) error {
+	_, err := db.ExecContext(ctx, "UPDATE courses SET title = ? WHERE id = ?", title, id)
+	return err
+}

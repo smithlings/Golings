@@ -1,0 +1,192 @@
+=== hall.go
+   1  // Package hall is the website of a village hall.
+   2  package hall
+   3
+   4  import (
+   5  	"bytes"
+   6  	"html/template"
+   7  	"log/slog"
+   8  	"maps"
+   9  	"net/http"
+  10 +	"strings"
+  11  	"sync"
+  12  	"time"
+  13  )
+  14
+  15  // Booking is one day in the hall.
+  16  type Booking struct {
+     -	Name string
+  17 +	Name     string
+  18 +	Messages []string // for the caretaker, oldest first
+  19  }
+  20
+  21  // App holds the bookings by day, such as "2026-05-04".
+  22  type App struct {
+  23  	now  func() time.Time
+  24  	mu   sync.Mutex
+  25  	days map[string]Booking
+  26  }
+  27
+  28  // NewApp returns an App without bookings. now is time.Now, except in tests.
+  29  func NewApp(now func() time.Time) *App {
+  30  	return &App{now: now, days: map[string]Booking{}}
+  31  }
+  32
+  33  // Routes returns the whole website.
+  34  func (a *App) Routes() http.Handler {
+  35  	mux := http.NewServeMux()
+  36  	mux.HandleFunc("GET /{$}", a.show)
+  37  	mux.HandleFunc("POST /book", a.book)
+  38 +	mux.HandleFunc("POST /move", a.move)
+  39 +	mux.HandleFunc("POST /message", a.message)
+  40  	return http.NewCrossOriginProtection().Handler(mux)
+  41  }
+  42
+     -var page = template.Must(template.New("page").Parse(`<h1>Village hall</h1>
+  43 +var page = template.Must(template.New("page").Funcs(template.FuncMap{"lines": lines}).Parse(`<h1>Village hall</h1>
+  44  {{range $day, $b := .}}<h2>{{$day}}: {{$b.Name}}</h2>
+     -{{end}}`))
+  45 +{{range $b.Messages}}<p>{{lines .}}</p>
+  46 +{{end}}{{end}}`))
+  47
+  48 +// lines keeps the line breaks of a message.
+  49 +func lines(text string) template.HTML {
+  50 +	safe := template.HTMLEscapeString(text)
+  51 +	return template.HTML(strings.ReplaceAll(safe, "\n", "<br>"))
+  52 +}
+  53 +
+  54  func (a *App) show(w http.ResponseWriter, r *http.Request) {
+  55  	a.mu.Lock()
+  56  	days := maps.Clone(a.days)
+  57  	a.mu.Unlock()
+  58  	var buf bytes.Buffer
+  59  	if err := page.Execute(&buf, days); err != nil {
+  60  		slog.Error("show the bookings", "err", err)
+  61  		http.Error(w, "cannot show the bookings", http.StatusInternalServerError)
+  62  		return
+  63  	}
+  64  	buf.WriteTo(w)
+  65  }
+  66
+  67  // ahead reports whether day is a date from today on.
+  68  func (a *App) ahead(day string) bool {
+  69  	_, err := time.Parse(time.DateOnly, day)
+  70  	return err == nil && day >= a.now().Format(time.DateOnly)
+  71  }
+  72
+  73  func (a *App) book(w http.ResponseWriter, r *http.Request) {
+  74  	day, name := r.PostFormValue("day"), r.PostFormValue("name")
+  75  	if !a.ahead(day) || name == "" {
+  76  		http.Error(w, "please give a coming day and your name", http.StatusUnprocessableEntity)
+  77  		return
+  78  	}
+  79  	a.mu.Lock()
+  80  	defer a.mu.Unlock()
+  81  	if _, taken := a.days[day]; taken {
+  82  		http.Error(w, "the hall is taken on "+day, http.StatusConflict)
+  83  		return
+  84  	}
+  85  	a.days[day] = Booking{Name: name}
+  86  	http.Redirect(w, r, "/", http.StatusSeeOther)
+  87  }
+  88 +
+  89 +func (a *App) booked(day string) bool {
+  90 +	a.mu.Lock()
+  91 +	defer a.mu.Unlock()
+  92 +	_, taken := a.days[day]
+  93 +	return taken
+  94 +}
+  95 +
+  96 +func (a *App) move(w http.ResponseWriter, r *http.Request) {
+  97 +	from, to := r.PostFormValue("from"), r.PostFormValue("to")
+  98 +	if a.booked(to) {
+  99 +		http.Error(w, "the hall is taken on "+to, http.StatusConflict)
+ 100 +		return
+ 101 +	}
+ 102 +	if !a.ahead(to) {
+ 103 +		http.Error(w, "please give a coming day", http.StatusUnprocessableEntity)
+ 104 +		return
+ 105 +	}
+ 106 +	a.mu.Lock()
+ 107 +	defer a.mu.Unlock()
+ 108 +	b, ok := a.days[from]
+ 109 +	if !ok {
+ 110 +		http.Error(w, "there is no booking on "+from, http.StatusNotFound)
+ 111 +		return
+ 112 +	}
+ 113 +	a.days[to] = b
+ 114 +	delete(a.days, from)
+ 115 +	http.Redirect(w, r, "/", http.StatusSeeOther)
+ 116 +}
+ 117 +
+ 118 +func (a *App) message(w http.ResponseWriter, r *http.Request) {
+ 119 +	day, text := r.PostFormValue("day"), strings.TrimSpace(r.PostFormValue("text"))
+ 120 +	if len(text) > 200 {
+ 121 +		text = text[:200]
+ 122 +	}
+ 123 +	a.mu.Lock()
+ 124 +	b, ok := a.days[day]
+ 125 +	if ok && text != "" {
+ 126 +		b.Messages = append(b.Messages, text)
+ 127 +		a.days[day] = b
+ 128 +	}
+ 129 +	a.mu.Unlock()
+ 130 +	if !ok {
+ 131 +		http.Error(w, "there is no booking on "+day, http.StatusNotFound)
+ 132 +		return
+ 133 +	}
+ 134 +	a.show(w, r)
+ 135 +}
+
+=== hall_test.go
+   1  package hall
+   2
+   3  import (
+   4  	"net/http"
+   5  	"net/http/httptest"
+   6  	"net/url"
+   7  	"strings"
+   8  	"testing"
+   9  	"time"
+  10  )
+  11
+  12  func newSite() http.Handler {
+  13  	return NewApp(func() time.Time { return time.Date(2026, 5, 1, 9, 0, 0, 0, time.UTC) }).Routes()
+  14  }
+  15
+  16  // send posts a form, or gets the page if form is nil.
+  17  func send(site http.Handler, path string, form url.Values) *httptest.ResponseRecorder {
+  18  	r := httptest.NewRequest("GET", path, nil)
+  19  	if form != nil {
+  20  		r = httptest.NewRequest("POST", path, strings.NewReader(form.Encode()))
+  21  		r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+  22  	}
+  23  	w := httptest.NewRecorder()
+  24  	site.ServeHTTP(w, r)
+  25  	return w
+  26  }
+  27
+  28  func TestBook(t *testing.T) {
+  29  	site := newSite()
+  30  	if w := send(site, "/book", url.Values{"day": {"2026-05-04"}, "name": {"Ana"}}); w.Code != 303 {
+  31  		t.Fatalf("status %d, want 303", w.Code)
+  32  	}
+  33  	if w := send(site, "/book", url.Values{"day": {"2026-05-04"}, "name": {"Tom"}}); w.Code != 409 {
+  34  		t.Errorf("a taken day: status %d, want 409", w.Code)
+  35  	}
+  36  	if w := send(site, "/", nil); !strings.Contains(w.Body.String(), "2026-05-04: Ana") {
+  37  		t.Errorf("page:\n%s", w.Body)
+  38  	}
+  39  }
+  40 +
+  41 +func TestMoveAndMessage(t *testing.T) {
+  42 +	site := newSite()
+  43 +	send(site, "/book", url.Values{"day": {"2026-05-04"}, "name": {"Ana"}})
+  44 +	if w := send(site, "/move", url.Values{"from": {"2026-05-04"}, "to": {"2026-05-05"}}); w.Code != 303 {
+  45 +		t.Fatalf("move: status %d, want 303", w.Code)
+  46 +	}
+  47 +	w := send(site, "/message", url.Values{"day": {"2026-05-05"}, "text": {"40 more chairs\nand a <big> pot"}})
+  48 +	if want := "<p>40 more chairs<br>and a &lt;big&gt; pot</p>"; !strings.Contains(w.Body.String(), want) {
+  49 +		t.Errorf("page:\n%s\nwant %s", w.Body, want)
+  50 +	}
+  51 +}

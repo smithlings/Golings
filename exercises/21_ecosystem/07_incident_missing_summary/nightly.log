@@ -1,0 +1,25 @@
+Collected on Thursday, 10 December.
+
+The log of the import:
+
+  Sun 02:00:00 INFO  import started  suppliers=38
+  Sun 02:41:19 INFO  import finished suppliers=38 took=41m19s
+  Mon 02:00:00 INFO  import started  suppliers=38
+  Mon 02:05:41 ERROR import failed   took=5m41s err="send summary: context canceled"
+  Tue 02:00:00 INFO  import started  suppliers=38
+  Tue 02:05:38 ERROR import failed   took=5m38s err="send summary: context canceled"
+  Wed 02:00:00 INFO  import started  suppliers=38
+  Wed 02:05:44 ERROR import failed   took=5m44s err="send summary: context canceled"
+  Thu 02:00:00 INFO  import started  suppliers=38
+  Thu 02:05:39 ERROR import failed   took=5m39s err="send summary: context canceled"
+
+The status page of our mail provider:
+
+  Mon 01:35 to 03:10  Mails were accepted late or not at all.
+  No other disturbance in December.
+
+Released on Sunday afternoon, all in one go:
+
+  - Suppliers are asked at the same time, no longer one after the other.
+  - The mail provider gets 30 seconds, no longer as long as it likes.
+  - A mail says how many prices came from each supplier.

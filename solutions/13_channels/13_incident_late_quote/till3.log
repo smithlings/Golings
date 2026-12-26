@@ -1,0 +1,27 @@
+Collected on Friday, 11 December.
+
+What till 3 showed, and what the price list says:
+
+  time      product   screen   price list
+  10:44:31  flour       0.89         0.89
+  10:44:36  butter      2.49         2.49
+  10:44:44  coffee         ?         8.90
+  10:44:52  coffee      8.90         8.90
+  10:45:03  milk        8.90         1.19
+  10:45:09  sugar       1.19         1.05
+  10:45:15  sugar       1.05         1.05
+  10:45:22  eggs        1.05         3.15
+  10:45:40  switched off and on
+  10:46:58  eggs        3.15         3.15
+  10:47:04  milk        1.19         1.19
+
+The price server:
+
+  10:43:58 INFO  new price list: import started
+  10:44:47 INFO  new price list: import finished rows=18204 changed=611
+  10:44:49 WARN  slow lookup product=coffee took=5.2s
+
+The tills:
+
+  Tills 1, 2 and 4 use the same price server and the same program. Nobody has
+  complained about them.

@@ -1,0 +1,109 @@
+=== nursery.go
+   1  // Package nursery sells plants to garden centres. It writes the price list that their
+   2  // programs fetch, and reads the orders that those programs send. About forty firms
+   3  // have written one, and nobody here can see their code.
+   4  package nursery
+   5
+   6  import (
+   7  	"crypto/sha256"
+   8  	"encoding/hex"
+     -	"encoding/json"
+   9 +	"encoding/json/v2"
+  10  	"errors"
+  11  	"fmt"
+  12  )
+  13
+  14  // Plant is one entry of the price list. A plant that is sold out is not in the list.
+  15  type Plant struct {
+  16  	Name  string   `json:"name"`
+  17  	Latin string   `json:"latin,omitempty"`
+  18  	Cents int      `json:"cents"`
+  19  	Pots  []string `json:"pots"`           // the programs read null and [] alike
+  20  	Left  int      `json:"left,omitempty"` // for rare plants only, 0 if we do not count
+  21  }
+  22
+  23  // List returns the price list. A program lets nobody order more than what is left.
+  24  func List(plants []Plant) ([]byte, error) {
+     -	out := make([]Plant, len(plants))
+     -	for i, p := range plants {
+     -		if p.Pots == nil {
+     -			p.Pots = []string{}
+     -		}
+     -		out[i] = p
+     -	}
+     -	return json.Marshal(out)
+  25 +	return json.Marshal(plants)
+  26  }
+  27
+  28  // Version changes when a price does. The programs ask for it every minute, and
+  29  // fetch the whole list again, with all photos, if it is not the one they know.
+  30  func Version(cents map[string]int) (string, error) {
+  31  	data, err := json.Marshal(cents)
+  32  	if err != nil {
+  33  		return "", err
+  34  	}
+  35  	sum := sha256.Sum256(data)
+  36  	return hex.EncodeToString(sum[:8]), nil
+  37  }
+  38
+  39  // Order is what a garden centre wants. Some of the programs leave out the count when it
+  40  // is 1, and two of them write "Count".
+  41  type Order struct {
+  42  	Plant string `json:"plant"`
+  43  	Count int    `json:"count"`
+  44  }
+  45
+  46  // ReadOrder reads an order. All programs send valid JSON in UTF-8.
+  47  func ReadOrder(data []byte) (Order, error) {
+  48  	var o Order
+  49  	if err := json.Unmarshal(data, &o); err != nil {
+  50  		return Order{}, fmt.Errorf("read order: %w", err)
+  51  	}
+  52  	if o.Plant == "" {
+  53  		return Order{}, errors.New("read order: no plant")
+  54  	}
+  55  	if o.Count == 0 {
+  56  		o.Count = 1
+  57  	}
+  58  	return o, nil
+  59  }
+
+=== nursery_test.go
+   1  package nursery
+   2
+   3  import "testing"
+   4
+   5  func TestList(t *testing.T) {
+   6  	got, err := List([]Plant{
+   7  		{Name: "Olive tree", Latin: "Olea europaea", Cents: 8900, Pots: []string{"30 cm", "50 cm"}, Left: 7},
+   8 +		{Name: "Bonsai", Cents: 4500, Left: 2},
+   9  	})
+     -	want := `[{"name":"Olive tree","latin":"Olea europaea","cents":8900,"pots":["30 cm","50 cm"],"left":7}]`
+  10 +	want := `[{"name":"Olive tree","latin":"Olea europaea","cents":8900,"pots":["30 cm","50 cm"],"left":7},{"name":"Bonsai","cents":4500,"pots":[],"left":2}]`
+  11  	if string(got) != want || err != nil {
+  12  		t.Errorf("List = %s, %v\nwant %s", got, err, want)
+  13  	}
+  14  }
+  15
+  16 +func TestVersion(t *testing.T) {
+  17 +	old, _ := Version(map[string]int{"Ivy": 390})
+  18 +	same, _ := Version(map[string]int{"Ivy": 390})
+  19 +	dearer, _ := Version(map[string]int{"Ivy": 420})
+  20 +	if old != same || old == dearer {
+  21 +		t.Errorf("versions %s and %s for one price, %s for another", old, same, dearer)
+  22 +	}
+  23 +}
+  24 +
+  25  func TestReadOrder(t *testing.T) {
+  26  	for data, want := range map[string]Order{
+  27  		`{"plant":"Ivy","count":40}`: {"Ivy", 40},
+  28  		`{"plant":"Ivy"}`:            {"Ivy", 1},
+  29  	} {
+  30  		if got, err := ReadOrder([]byte(data)); got != want || err != nil {
+  31  			t.Errorf("ReadOrder(%s) = %v, %v, want %v", data, got, err, want)
+  32  		}
+  33  	}
+  34  	if _, err := ReadOrder([]byte(`{"count":40}`)); err == nil {
+  35  		t.Error("an order without a plant was taken")
+  36  	}
+  37  }

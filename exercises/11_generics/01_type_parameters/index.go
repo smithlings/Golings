@@ -1,0 +1,36 @@
+// I AM NOT DONE
+
+// Type parameters (Go 1.18) let one function work for many types and stay
+// type-checked. They go in square brackets before the normal parameters,
+// each with a constraint: any allows every type, comparable allows the ones
+// usable with == and as map keys.
+//
+//	func Last[T any](s []T) (T, bool) {
+//		var zero T
+//		if len(s) == 0 {
+//			return zero, false
+//		}
+//		return s[len(s)-1], true
+//	}
+//
+// Callers rarely write the types out. In Last(ports), Go infers T from ports.
+//
+// Read the compiler error: IndexBy only accepts []User.
+//
+// Done when: IndexBy indexes each User by their email and products by their
+// int ID, using whatever key function the caller passes.
+package index
+
+type User struct {
+	Email string
+	Name  string
+}
+
+// IndexBy builds a map from key(item) to item.
+func IndexBy(items []User, key func(User) string) map[string]User {
+	m := make(map[string]User, len(items))
+	for _, item := range items {
+		m[key(item)] = item
+	}
+	return m
+}

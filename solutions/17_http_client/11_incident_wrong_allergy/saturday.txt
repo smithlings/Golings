@@ -1,0 +1,32 @@
+Collected on Sunday, 13 December.
+
+The answer of the booking service, saved on Saturday at 17:00:
+
+  [
+    {"name": "Ada",  "table": 7, "dishes": ["soup", "fish"]},
+    {"name": "Mara", "table": 2, "allergy": "nuts", "dishes": ["salad"]},
+    {"name": "Bell", "table": 4, "dishes": ["stew"]},
+    {"name": "Ivo",  "table": 1, "allergy": "milk", "dishes": ["cake", "juice", "bread", "olives", "sorbet"]},
+    {"name": "Tom",  "table": 9, "dishes": ["stew", "olives"]},
+    {"name": "Kim",  "table": 3},
+    {"name": "Zoe",  "table": 5, "dishes": ["pasta"]}
+  ]
+
+Kim has not chosen yet. The booking service leaves out what is not known. It
+has done so for two years.
+
+The list in the kitchen, printed a minute later:
+
+  table 1  Ivo    pasta, olives, bread, olives, sorbet  !! MILK
+  table 2  Mara   cake  !! NUTS
+  table 3  Kim    pasta, olives  !! MILK
+  table 4  Bell   cake  !! NUTS
+  table 5  Zoe    pasta  !! MILK
+  table 7  Ada    cake, juice
+  table 9  Tom    pasta, olives  !! MILK
+
+Released on Friday, all in one go:
+
+  - The list is sorted by table. Before, it was in the order of the bookings.
+  - The bookings are read one by one, no longer all at once, to save memory.
+  - Allergies are printed in capital letters.

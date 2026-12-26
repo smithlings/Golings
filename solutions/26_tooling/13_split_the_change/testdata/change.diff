@@ -1,0 +1,47 @@
+diff --git a/main.go b/main.go
+index 14e530a..e4526a7 100644
+--- a/main.go
++++ b/main.go
+@@ -8,8 +8,15 @@ import (
+ )
+ 
+ func main() {
++	fmt.Println("DEBUG", os.Args)
++	if len(os.Args) == 3 && os.Args[1] == "-week" {
++		for _, name := range week(number(os.Args[2])) {
++			fmt.Println(name)
++		}
++		return
++	}
+ 	if len(os.Args) != 2 {
+-		fmt.Fprintln(os.Stderr, "usage: dishes DAY")
++		fmt.Fprintln(os.Stderr, "usage: dishes [-week] DAY")
+ 		os.Exit(2)
+ 	}
+ 	fmt.Println(turn(number(os.Args[1])))
+diff --git a/rota.go b/rota.go
+index a3b699d..02bc6b8 100644
+--- a/rota.go
++++ b/rota.go
+@@ -2,7 +2,7 @@ package main
+ 
+ // turn returns who washes up on this day. The first name has day 1.
+ func turn(day int) string {
+-	return names[day%len(names)]
++	return names[(day-1)%len(names)]
+ }
+ 
+ // names holds everybody in the flat, in the order of their turns.
+@@ -12,3 +12,12 @@ var names = []string{
+ 	"Caro",
+ 	"Emre",
+ }
++
++// week returns who washes up on this day and on the six after it.
++func week(first int) []string {
++	var list []string
++	for day := first; day < first+7; day++ {
++		list = append(list, turn(day))
++	}
++	return list
++}

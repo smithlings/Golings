@@ -1,0 +1,116 @@
+=== settings.go
+   1  // Package settings reads and writes the shop's settings file.
+   2  package settings
+   3
+   4  import (
+   5  	"bufio"
+   6  	"errors"
+   7  	"fmt"
+   8  	"io"
+   9  	"io/fs"
+  10  	"os"
+  11  	"strconv"
+  12  	"strings"
+  13  )
+  14
+  15  // ErrMissing is wrapped by the error from Load when there is no file.
+  16  // The setup page checks for it with errors.Is.
+  17  var ErrMissing = errors.New("no settings file")
+  18
+  19  // Settings are the values the shop owner can change.
+  20  type Settings struct {
+  21  	Currency         string
+  22  	FreeShippingFrom int // in cents; 0 means shipping is always free
+  23  }
+  24
+  25  // Load reads the settings at path. A key that is not in the file keeps its
+  26  // default: EUR, and free shipping from 50.00.
+  27  func Load(path string) (Settings, error) {
+  28  	f, err := os.Open(path)
+  29  	if errors.Is(err, fs.ErrNotExist) {
+     -		return Settings{}, ErrMissing
+  30 +		return Settings{}, fmt.Errorf("load %s: %v", path, ErrMissing)
+  31  	}
+  32  	if err != nil {
+     -		return Settings{}, err
+  33 +		return Settings{}, fmt.Errorf("load %s: %w", path, err)
+  34  	}
+  35  	defer f.Close()
+  36  	return parse(f)
+  37  }
+  38
+  39 +// Save writes the settings to w and closes it.
+  40 +func Save(w io.WriteCloser, s Settings) error {
+  41 +	defer w.Close()
+  42 +	var ln strings.Builder
+  43 +	fmt.Fprintf(&ln, "currency=%s\n", s.Currency)
+  44 +	if s.FreeShippingFrom != 0 {
+  45 +		fmt.Fprintf(&ln, "free_shipping_from=%d\n", s.FreeShippingFrom)
+  46 +	}
+  47 +	if _, err := io.WriteString(w, ln.String()); err != nil {
+  48 +		return fmt.Errorf("save settings: %w", err)
+  49 +	}
+  50 +	return nil
+  51 +}
+  52 +
+  53  func parse(r io.Reader) (Settings, error) {
+  54  	s := Settings{Currency: "EUR", FreeShippingFrom: 5000}
+  55  	lines := bufio.NewScanner(r)
+  56  	for lines.Scan() {
+  57  		key, value, _ := strings.Cut(lines.Text(), "=")
+  58  		switch key {
+  59  		case "currency":
+  60  			s.Currency = value
+  61  		case "free_shipping_from":
+  62  			n, err := strconv.Atoi(value)
+  63  			if err != nil {
+  64  				return Settings{}, fmt.Errorf("free_shipping_from: %w", err)
+  65  			}
+  66  			s.FreeShippingFrom = n
+  67  		}
+  68  	}
+  69  	return s, lines.Err()
+  70  }
+
+=== settings_test.go
+   1  package settings
+   2
+   3  import (
+   4  	"os"
+   5  	"path/filepath"
+   6 +	"strings"
+   7  	"testing"
+   8  )
+   9
+  10  func TestLoad(t *testing.T) {
+  11  	path := filepath.Join(t.TempDir(), "settings")
+  12  	if err := os.WriteFile(path, []byte("currency=CHF\n"), 0o644); err != nil {
+  13  		t.Fatal(err)
+  14  	}
+  15  	got, err := Load(path)
+  16  	if want := (Settings{Currency: "CHF", FreeShippingFrom: 5000}); err != nil || got != want {
+  17  		t.Errorf("Load = %+v, %v, want %+v", got, err, want)
+  18  	}
+  19  }
+  20 +
+  21 +func TestLoadMissingNamesTheFile(t *testing.T) {
+  22 +	_, err := Load("nowhere/settings")
+  23 +	if err == nil || !strings.Contains(err.Error(), "nowhere/settings") {
+  24 +		t.Errorf("got %v, want an error that names the file", err)
+  25 +	}
+  26 +}
+  27 +
+  28 +func TestSaveThenLoad(t *testing.T) {
+  29 +	path := filepath.Join(t.TempDir(), "settings")
+  30 +	want := Settings{Currency: "CHF", FreeShippingFrom: 8000}
+  31 +	f, err := os.Create(path)
+  32 +	if err != nil {
+  33 +		t.Fatal(err)
+  34 +	}
+  35 +	if err := Save(f, want); err != nil {
+  36 +		t.Fatal(err)
+  37 +	}
+  38 +	if got, err := Load(path); err != nil || got != want {
+  39 +		t.Errorf("Load after Save = %+v, %v, want %+v", got, err, want)
+  40 +	}
+  41 +}

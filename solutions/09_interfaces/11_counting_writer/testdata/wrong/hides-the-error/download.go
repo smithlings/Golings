@@ -1,0 +1,21 @@
+// Wrong: the caller believes that everything arrived.
+
+package download
+
+import (
+	"bytes"
+	"io"
+)
+
+// Download is the way to the visitor's browser.
+type Download struct {
+	io.WriteCloser       // the connection
+	Sent           int64 // bytes that arrived there
+}
+
+// Write sends p with Windows line ends.
+func (d *Download) Write(p []byte) (int, error) {
+	sent, _ := d.WriteCloser.Write(bytes.ReplaceAll(p, []byte("\n"), []byte("\r\n")))
+	d.Sent += int64(sent)
+	return len(p), nil // all of p was used, however long it became
+}

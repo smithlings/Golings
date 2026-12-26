@@ -166,11 +166,11 @@ The idioms and instinct chapters check judgement as well as code, and so do
 single exercises in other chapters. Each judgement exercise is checked by a
 test or by the runner, never by notes the runner does not read.
 
-- **Code that works.** An idiom exercise may ship code that compiles and
+- Code that works: an idiom exercise may ship code that compiles and
   mostly works. It still fails as shipped: a test parses the file with
   `go/ast` and reports the habit, and a table case catches the bug the
   untidy code hides. The message names the problem, not the fix.
-- **Hints.** Every exercise has `solutions/<path>/HINTS.md`: a line of
+- Hints: every exercise has `solutions/<path>/HINTS.md`: a line of
   instructions, then 2 to 4 `## ` sections. `golings hint <name>` shows one
   more each time. They go from far to near: the first says where to look
   or which idea applies, the middle ones explain the mechanism, and only
@@ -178,10 +178,10 @@ test or by the runner, never by notes the runner does not read.
   the hint in a few words; the text under it says more. A recall
   exercise's first hint must not name the recalled idea, only the
   symptom; a judging exercise's hints cover the code, never the choice.
-- **Recall.** Chapters 08 to 27 end with one or two exercises that bring back
+- Recall: chapters 08 to 27 end with one or two exercises that bring back
   an earlier idea without naming it. [recall.md](recall.md) has the rules and
   the plan.
-- **Predictions.** Put a `PREDICT.md` next to the code: a line or two of
+- Predictions: put a `PREDICT.md` next to the code: a line or two of
   instructions, then one `## ` heading per question. The runner runs
   nothing while a heading has no text under it, and it keeps the first
   filled-in copy in `.golings/predictions/` to show next to later runs.
@@ -191,10 +191,10 @@ test or by the runner, never by notes the runner does not read.
   is filled in with the reference answers and a yes. The runner shows them next
   to the learner's once the tests pass, so each one says what really happens and
   why, in a few plain sentences.
-- **Minimising.** The test proves the bug is still there across several
+- Minimising: the test proves the bug is still there across several
   inputs, so that hard-coding a result fails, and counts lines of code with
   `go/scanner` (25_instinct/01_minimise_repro has the helper).
-- **Stages.** Stage 1 is the plain `_test.go` file. Stage N is
+- Stages: stage 1 is the plain `_test.go` file. Stage N is
   `<name>_stageN_test.go`, starting with `//go:build stageN` and then a
   comment that gives the stage's instructions; the runner prints that
   comment when the stage opens, and again on each failed run if it has at most
@@ -212,11 +212,11 @@ test or by the runner, never by notes the runner does not read.
   stage N has to pass stage N and open the next one.
   A file that the learner writes and that is not code, such as
   an `ANSWER`, comes from the solution.
-- **A stage that one system cannot test.** Its tests call `t.Skip` there, and its
+- A stage that one system cannot test. Its tests call `t.Skip` there, and its
   opening comment has a line `// Skipped on windows: <why>`. The runner prints that
   when the exercise passes, because `go test` does not show it. Stage 1 has to fail as
   shipped on every system.
-- **Cost is not a grade.** `testdata/reference/stageN/WHY.md`, from stage 2 on, says in
+- Cost is not a grade. `testdata/reference/stageN/WHY.md`, from stage 2 on, says in
   one or two sentences why the reference's change was this size. It does not stand in the
   test file, because it gives the design away and the learner has that file open.
   The runner shows it with the reference's diff once the stage has passed, and tells the learner to
@@ -226,7 +226,7 @@ test or by the runner, never by notes the runner does not read.
   knowing the later stages. Hindsight in the reference makes the
   comparison unfair. When the learner hands in a `result.bundle`, the runner
   compares nothing, and the stage needs no such file.
-- **Speed and memory.** A staged exercise with a `Benchmark` function in its
+- Speed and memory: a staged exercise with a `Benchmark` function in its
   tests also gets a performance report. When a stage first passes, the
   runner runs the benchmarks on the learner's code and, through
   `go test -overlay`, on the reference copy for that stage. It reports the
@@ -234,7 +234,7 @@ test or by the runner, never by notes the runner does not read.
   result in `.golings/`. Add a benchmark only where the stages create a
   real tradeoff, such as `[]rune` allocating where byte slicing does not.
 
-- **Choosing between designs.** A judging exercise has a `CHOOSE.md` and a
+- Choosing between designs: a judging exercise has a `CHOOSE.md` and a
   `compare/` directory under its `solutions/<path>/`, so the answers are not beside
   the exercise. Once the tests pass, the runner shows `compare/a` and `compare/b` as
   A and B, in a random order it keeps in `.golings/choices/`. A file that is the
@@ -257,10 +257,8 @@ test or by the runner, never by notes the runner does not read.
 
 ## Exercises without code to fix
 
-In every other exercise something is broken, and a learner who has done two
-hundred of them has learned that there is always a bug. Triage, review and
-first-move exercises ask the question that comes before the fix: is anything
-wrong here, and where would you look? They have no Go file, no test and no
+In every other exercise something is broken, so learners start to expect a bug everywhere. Triage, review and
+first-move exercises ask whether anything is wrong, and where you would look. They have no Go file, no test and no
 marker. The learner answers in a Markdown file, and the runner compares the first
 answers with `solutions/<path>/KEY.md`. Copy the format from these three:
 
@@ -270,39 +268,39 @@ answers with `solutions/<path>/KEY.md`. Copy the format from these three:
 | Review: comment on a pull request | `REVIEW.md`, `change.diff` | 10_errors/13_review_settings |
 | First move: which check first, and what will it show? | `FIRST.md` | 13_channels/10_first_restart_every_week |
 
-- **The key is proven.** A wrong key teaches a wrong instinct. Each triage case
+- The key is proven. Each triage case
   has a package `solutions/<path>/testdata/proof/cNN/` that holds the snippet
   line for line, with a test that passes when the key is right: for a broken
   snippet it asserts the wrong result. A review keeps the code in
   `testdata/before/` and `testdata/after/`, where `after` passes its own tests,
   and proves every problem and every fine line in `testdata/proof/`.
-- **`change.diff` is generated** with `go run ./cmd/golings render <name>`.
-- **25% to 45% of the cases are fine**, and some of those look wrong. In a review
+- `change.diff` is generated with `go run ./cmd/golings render <name>`.
+- 25% to 45% of the cases are fine, and some of those look wrong. In a review
   at least one line looks odd and is fine. A learner who flags everything has to
   lose points.
-- **The titles, the text and the hints give nothing away.** The text above a
+- The titles, the text and the hints give nothing away. The text above a
   snippet states what it is for, where its input comes from and what is promised,
   so that the verdict follows from facts and not from guessing what the author
   had in mind. For "depends", leave out
   the one fact that decides it, and state the others. For "broken", state the fact
   that makes the failure happen, unless the code fails every time. The runner asks a
   learner who said "broken" to a "depends" for exactly that sentence.
-- **Only earlier chapters.** A learner must be able to judge each case with what
+- Only earlier chapters. A learner must be able to judge each case with what
   they have met so far.
-- **The explanation is the lesson.** Say what gave it away, what would make the
+- The explanation says what gave it away, what would make the
   opposite answer right, and how the real thing looks messier. Use the numbers of
   the case, not general advice.
-- **No pattern to guess.** Vary the number of "depends" from 0 to 3 from set to set.
+- No pattern to guess. Vary the number of "depends" from 0 to 3 from set to set.
   Put pairs of cases that differ in a few characters into a set, some cases
   apart, and do not let the second one always flip the verdict. No phrase may
   stand with one verdict only: "you have not seen its code" belongs above some
   fine and broken cases too.
-- **A proof never needs luck.** Hold the goroutines between the two steps with a
+- A proof never needs luck. Hold the goroutines between the two steps with a
   channel, or use `testing/synctest`, so that the proof also passes with
   `GOMAXPROCS=1`.
-- **Each case stands alone**, because `drill` shows it alone. Never refer to
+- Each case stands alone, because `drill` shows it alone. Never refer to
   another case by its number.
-- **`KEY.md` is read by the runner.** Its headings are `## 3` in a triage,
+- `KEY.md` is read by the runner. Its headings are `## 3` in a triage,
   `## stock.go:50` or `## stock.go:61-63` in a review, and `## a`, `## cause 1` and
   `## order` in a first move. The fields stand right below the heading, one per line,
   as `name: value`. Write the values bare, without braces, quotes or backticks:
@@ -315,7 +313,7 @@ answers with `solutions/<path>/KEY.md`. Copy the format from these three:
   ```
 
   `verify judgement` names the file, the line and each entry that it cannot read.
-- **A fair comment is not a miss.** In a review key, `also: 50, 61-63` adds lines that
+- A fair comment is not a miss. In a review key, `also: 50, 61-63` adds lines that
   count for an entry, and `also: 50, reminders.go:31-32` adds lines in another file of
   the change. Use that when the problem is in one file and its cause in another, such as
   a test that defends a mistake in the code. `verify judgement` refuses a file that
@@ -325,10 +323,10 @@ answers with `solutions/<path>/KEY.md`. Copy the format from these three:
   A line may stand under several problems. A comment there counts for one of them,
   and the runner lists the others as "to check". No line may belong to a problem and
   to a fine entry.
-- **Causes in a first move are all plausible**, and the key says which evidence
+- Causes in a first move are all plausible, and the key says which evidence
   rules each one out. Checks have a price. A check that finds the answer at fifty
   times the cost is listed, and the key says what it would have cost.
-- **Every case has a cue** from [instincts.md](instincts.md). Add the exercise to
+- Every case has a cue from [instincts.md](instincts.md). Add the exercise to
   the cue's row. Each cue needs four exercises in three chapters.
 - They go near the end of a chapter, after its mixed exercise and before its recall
   exercises, but not right after an exercise on the same idea.
@@ -400,7 +398,7 @@ and never make a test pass by ignoring an error.
   [latest-stdlib.md](latest-stdlib.md).
 - 29_on_your_own comes last and has no mixed and no recall exercise. No list, guide
   or README says more about 29_on_your_own/01_last_searches than its change request
-  does. What a learner has to notice there is the exercise.
+  does. The learner has to notice the rest alone.
 
 ## Checking it
 
@@ -441,23 +439,22 @@ it fails for the reason its `Done when:` line implies.
 
 ## Definition of done
 
-The commands above check what a machine can see. An exercise is done when all of
-this is true as well:
+The commands above cannot check these. An exercise is done when all of them are true:
 
-1. **One idea.** You can say in one sentence what the learner can do afterwards,
+1. One idea. You can say in one sentence what the learner can do afterwards,
    and no other exercise already teaches it.
-2. **Nothing assumed.** Every name, form and word that the learner needs was
+2. Nothing assumed. Every name, form and word that the learner needs was
    shown in an earlier exercise, or is in this header, the chapter README or a
    hint. Ask of each step: where did the course tell me this?
-3. **Nothing hidden.** `Done when` states everything the tests demand,
+3. Nothing hidden. `Done when` states everything the tests demand,
    including an exact message or form.
-4. **The likely mistake was tried.** You ran the most natural wrong answer. The
+4. The likely mistake was tried. You ran the most natural wrong answer. The
    failure names its cause, and the answer is stored under `wrong/`.
-5. **The hints work.** Followed literally and in order, they lead to a passing
+5. The hints work. Followed literally and in order, they lead to a passing
    test. No early hint, message or stage gives a later one away.
-6. **Other good answers pass.** The tests check behaviour, not your way of
+6. Other good answers pass. The tests check behaviour, not your way of
    writing it. If there is a second sound design, it is stored under `sound/`.
-7. **Somebody else solved it.** A person who did not write it got through with
+7. Somebody else solved it. A person who did not write it got through with
    the text and the hints alone, and what stopped them is fixed.
 
 A chapter is done when its exercises are, when they build on each other in order,

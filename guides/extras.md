@@ -140,21 +140,21 @@ replaces it after a yes, never before.
 
 ### Nothing is stopped or deleted unless it is ours
 
-A port, a file and a process number prove nothing. Each can belong to somebody else by now.
+A port, a file or a process number is no proof, because each can belong to another program by now.
 
-- **A server is ours** when it takes our password and runs on our data folder. To find that out, golings makes an
+- A server is ours when it takes our password and runs on our data folder. To find that out, golings makes an
   empty file with a random name in our data folder and asks the server for it (`pg_stat_file`). Only a server on this
   very folder sees it. The path in `data_directory` proves nothing and is only for the message: after a rename the server goes on
   naming the old path, and a copy of the repo can be there by now. If the login or the question fails, or `psql` is
   missing, the server is not ours.
-- **Tests that are started by hand** check a server from the programs in the same way. For a container they check
+- Tests that are started by hand check a server from the programs in the same way. For a container they check
   only the password. The runner looks at the labels too.
-- **`pg_ctl stop` runs only** for a server that is ours at that moment, and only when the number in
+- `pg_ctl stop` runs only for a server that is ours at that moment, and only when the number in
   `postmaster.pid` is its process. `pg_ctl` sends a signal to that number and checks nothing. The proof: the
   process that answers our login is a child of it (`pg_backend_pid()`, then `ps -o ppid=`). Windows has no `ps`, so
   there the start time and the name of the program have to match. That is untested.
-- **Without a readable `server.json`** there is no proof, so `pg_ctl stop` never runs.
-- **Our folder is deleted** only when no server can be running on it. That is so when `postmaster.pid` is
+- Without a readable `server.json` there is no proof, so `pg_ctl stop` never runs.
+- Our folder is deleted only when no server can be running on it. That is so when `postmaster.pid` is
   missing, names the folder of another copy whose `postmaster.pid` has the same number, or has the number of no
   process or of a program that is not Postgres. Otherwise nothing is stopped or deleted, and the learner gets one command, `rm` for this
   `postmaster.pid`. No other program notices that. A server on this folder ends by itself within two
@@ -163,11 +163,11 @@ A port, a file and a process number prove nothing. Each can belong to somebody e
   The message says how to stop that server, if one runs there, and then how to delete the link. Setup refuses too.
 - If `.golings`, `extras`, or the folder of a pack in one of them is a link, setup and `--remove` do nothing, for every pack. Otherwise
   they would write and delete in a folder of somebody else.
-- **A container is ours** when it has the name in `server.json` and two labels: `golings.pack=postgres` and
+- A container is ours when it has the name in `server.json` and two labels: `golings.pack=postgres` and
   `golings.folder=<the full path of .golings/extras/postgres>`. The name is `golings-postgres-` and 12 random
   letters or digits. Any other container is left alone. If Docker does not answer, nothing is removed, because the
   container would be forgotten.
-- **A copied repo** has the same `server.json`. The folder and the label tell the two apart, so the copy never
+- A copied repo has the same `server.json`. The folder and the label tell the two apart, so the copy never
   uses or stops the server of the original.
 
 If an old `postmaster.pid` has the number of a running program, Postgres refuses to start. Step 4 then names

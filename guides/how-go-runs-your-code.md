@@ -1,7 +1,6 @@
 # How Go runs your code
 
-This guide is for the time after chapter 13, when your programs work and you wonder why.
-Each section takes one question and has a small program. Guess what it prints before you
+Read this after chapter 13. Each section takes one question and has a small program. Guess what it prints before you
 open the answer. To try one, copy it into a `main.go` of
 [your own](getting-started.md#10-a-program-of-your-own) and start it with `go run main.go`, or with
 `go run -race main.go` to let the race detector watch.
@@ -146,17 +145,15 @@ func main() {
 }
 ```
 
-This printed `"Robi"` in some runs and `"Emmatruesyncfil"` in others. Nobody wrote either of
-them. A string consists of two parts, where the text is and how long it is, and the reader got
+This printed `"Robi"` in some runs and `"Emmatruesyncfil"` in others. Neither is a title in the program. A string consists of two parts, where the text is and how long it is, and the reader got
 one part from each title. The same can happen with a slice, and a write through such a slice
 changes memory that belongs to something else.
 
 </details>
 
 - Guaranteed: a race is a bug in the program, whatever it prints. A read of one number that
-  fits a machine word gives a value that somebody wrote, though it may be an old one, and
-  nobody promises that the new one ever arrives. For strings, slices, maps and interfaces
-  not even that holds. Go may also stop a program when it notices a race.
+  fits a machine word gives a value that somebody wrote, though it may be an old one, and the new one may never arrive. For strings, slices, maps and
+  interfaces even that is not guaranteed. Go may also stop a program when it notices a race.
 - Today: this compiler leaves out this loop. Another version may keep it.
 - Practised in `12_goroutines/02_mutex` and `26_tooling/04_race_witness`.
 - Read more: [The Go Memory Model](https://go.dev/ref/mem#restrictions), "Implementation

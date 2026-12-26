@@ -4,6 +4,19 @@ A pack is a part of the course beside the core. Most need something installed. I
 sets it up. The Go and the TypeScript course have the same commands, words and behaviour. Where
 this page says `golings`, the other course has its own name and command.
 
+## The packs
+
+- `tracing`: three exercises for after chapter 18. Spans, one request through two services, and
+  what never belongs in a trace. It needs only Go modules. Nothing is sent anywhere.
+- `deploy`: three exercises for after chapter 18. Secrets from outside, "alive" and "ready", and
+  stopping without lost work. It needs only Go. Its README shows a Dockerfile that has never been built.
+- `postgres`: five exercises for after chapter 19. A move from SQLite, bad rows in one
+  transaction, isolation, changing a busy table, and reading a query plan. It starts a server of its own
+  and leaves other databases alone. Tested only with the Postgres 17 programs on Linux.
+
+`go run ./cmd/golings setup postgres` shows each step with its command and asks before it does
+anything. `setup postgres --remove` undoes it.
+
 ## Layout
 
 ```

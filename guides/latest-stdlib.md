@@ -31,8 +31,8 @@ directory keeps its name.
 Using Go 1.28 as the example.
 
 1. Install Go 1.28 and change the `go` line in `go.mod` to `go 1.28`. Update
-   the Go version in `.github/workflows/ci.yml` and in the README's
-   requirements.
+   the Go version in `.github/workflows/ci.yml` in the README and
+   in `guides/getting-started.md`.
 2. Change the `toolchain` line in `go.mod` and `Release` in
    `internal/gotool/gotool.go` to the new release (the test in that package
    fails until both agree). Then redo the answer that depends on the

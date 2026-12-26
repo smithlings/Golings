@@ -211,8 +211,8 @@ go run ./cmd/golings watch 05_slices
 You may leave an exercise open for ever. Nothing later asks whether it is done. Only `watch` without a name begins at the first
 open one again.
 
-A later exercise uses what the chapters before it have taught. The table in the
-[README](../README.md#chapters) says what each one is about.
+A later exercise uses what the chapters before it have taught. The table in
+[Chapters](chapters.md) says what each one is about.
 
 ## 6. Get updates
 
@@ -276,8 +276,11 @@ The commits stay on your computer. You cannot push them to our repository. To ke
 [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) on
 GitHub.
 
-If you use lefthook, as the README describes, it only tells you about new versions. Its checks for commits are
-off, so you can write any message you like.
+If you use [lefthook](https://github.com/evilmartians/lefthook) (`lefthook install`), it prints a line after a
+checkout or merge when your branch is behind its upstream, and it refuses a push from a branch that is behind.
+It only fetches: it never pulls or changes your files, and offline it does nothing. To push anyway, use
+`git push --no-verify` or `LEFTHOOK_EXCLUDE=behind git push`. Its checks for commits are off, so you can write any
+message you like.
 
 ## 8. Start again
 

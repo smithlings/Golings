@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	github.com/google/go-cmp v0.7.0
 	github.com/google/jsonschema-go v0.4.4
-	github.com/graph-gophers/graphql-go v1.11.2
+	github.com/graph-gophers/graphql-go v1.11.3
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
 	github.com/vektah/gqlparser/v2 v2.5.67
